@@ -1,0 +1,9 @@
+{
+  "name": "Noor-e-Bakshish",
+  "short_name": "Noor-e-Bakshish",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#075b3d",
+  "description": "Naat-o-Manqabat Digital Library"
+}

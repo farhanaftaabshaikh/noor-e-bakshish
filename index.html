@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075b3d">
+<title>Noor-e-Bakshish</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--green:#075b3d;--deep:#043d2a;--gold:#d7b45a;--cream:#fffaf0}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#183329;font-family:Georgia,serif}
+header{background:linear-gradient(140deg,var(--deep),var(--green));color:white;padding:30px 20px 26px;text-align:center;border-bottom:4px solid var(--gold)}
+header .orn{color:var(--gold);font-size:24px;letter-spacing:7px}h1{margin:9px 0 5px;font-size:29px;color:#f5d987}header p{margin:5px 0;color:#e5eee9;font:14px Arial,sans-serif}
+main{max-width:760px;margin:22px auto;padding:0 15px}.card{background:white;border:1px solid #e2e9e3;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 14px #173d2b0d}
+h2{color:var(--green);margin:0 0 12px;font-size:20px}.muted{color:#66756c;font:13px Arial,sans-serif;line-height:1.5}
+button,.filebtn{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font: bold 14px Arial,sans-serif}
+button.secondary{background:#f4edda;color:#5b4612;border:1px solid #e4d29c}
+button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap}
+input[type=password],input[type=text],input[type=file]{width:100%;margin:8px 0 12px;padding:11px;border:1px solid #cbd8ce;border-radius:9px}
+#reader{width:100%;height:70vh;border:1px solid #d6dfd8;border-radius:10px;background:#fafafa}
+.hidden{display:none!important}.tag{display:inline-block;background:#f4edda;color:#705817;border-radius:30px;padding:5px 10px;font:12px Arial,sans-serif}
+footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
+</style>
+</head>
+<body>
+<header>
+ <div class="orn">✦ ۞ ✦</div>
+ <h1>Noor-e-Bakshish</h1>
+ <p>Naat-o-Manqabat Digital Library</p>
+ <p>By Mohammed Farhan Raza Qadri</p>
+</header>
+<main>
+ <section class="card">
+  <span class="tag">Digital Kitaab</span>
+  <h2 style="margin-top:12px">Kitab Padhein</h2>
+  <p id="bookStatus" class="muted">Abhi kitab upload nahi hui hai. Admin PDF upload karega to yahan nazar aayegi.</p>
+  <div class="actions">
+   <button id="readBtn" disabled>Read Book</button>
+   <button id="downloadBtn" class="secondary" disabled>Download PDF</button>
+  </div>
+ </section>
+ <section id="readerCard" class="card hidden">
+  <div class="actions" style="justify-content:space-between;align-items:center">
+   <h2>PDF Reader</h2><button id="closeReader" class="secondary">Close</button>
+  </div>
+  <iframe id="reader" title="Naat book PDF"></iframe>
+  <p class="muted">Offline reading ke liye PDF is browser/device par save rahegi.</p>
+ </section>
+ <section class="card">
+  <h2>About Author</h2>
+  <p><b>Mohammed Farhan Raza Qadri</b></p>
+  <p class="muted">Noor-e-Bakshish — Naat aur Manqabat padhne ke liye ek digital library.</p>
+ </section>
+ <section class="card">
+  <h2>Admin Panel</h2>
+  <p class="muted">Demo version: PDF is device/browser mein save hoti hai. Public ke sabhi phones par ek saath update karne ke liye baad mein secure online storage aur admin login connect karna hoga.</p>
+  <label for="adminPass" class="muted">Admin password</label>
+  <input id="adminPass" type="password" placeholder="Demo password">
+  <button id="loginBtn">Admin Login</button>
+  <div id="adminArea" class="hidden">
+   <p class="muted">PDF upload ya replace karein:</p>
+   <input id="pdfFile" type="file" accept="application/pdf">
+   <div class="actions">
+    <button id="uploadBtn">Save PDF</button>
+    <button id="removeBtn" class="secondary">Remove PDF</button>
+   </div>
+   <p id="adminMessage" class="muted"></p>
+  </div>
+ </section>
+</main>
+<footer>© Noor-e-Bakshish · Green & Gold Edition</footer>
+<script>
+const DB='noorBakshishDB', STORE='books';
+let db, currentUrl=null;
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function saveBlob(blob){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(blob,'mainPdf');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function getBlob(){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction(STORE).objectStore(STORE).get('mainPdf');r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});}
+async function deleteBlob(){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).delete('mainPdf');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function refresh(){const b=await getBlob();document.getElementById('bookStatus').textContent=b?'Aapki kitab ready hai. Internet ke bina bhi isi device par padh sakte hain.':'Abhi kitab upload nahi hui hai. Admin PDF upload karega to yahan nazar aayegi.';document.getElementById('readBtn').disabled=!b;document.getElementById('downloadBtn').disabled=!b;}
+document.getElementById('loginBtn').onclick=()=>{if(document.getElementById('adminPass').value==='NoorAdmin2026'){document.getElementById('adminArea').classList.remove('hidden');document.getElementById('adminMessage').textContent='Demo admin panel open ho gaya.';}else alert('Demo password galat hai.');};
+document.getElementById('uploadBtn').onclick=async()=>{const f=document.getElementById('pdfFile').files[0];if(!f){alert('Pehle PDF select karein.');return;}if(f.type!=='application/pdf'){alert('Sirf PDF file upload karein.');return;}await saveBlob(f);document.getElementById('adminMessage').textContent='PDF is device par save ho gayi.';await refresh();};
+document.getElementById('removeBtn').onclick=async()=>{await deleteBlob();document.getElementById('adminMessage').textContent='PDF remove kar di gayi.';await refresh();};
+document.getElementById('readBtn').onclick=async()=>{const b=await getBlob();if(!b)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(b);document.getElementById('reader').src=currentUrl;document.getElementById('readerCard').classList.remove('hidden');window.scrollTo({top:document.getElementById('readerCard').offsetTop-10,behavior:'smooth'});};
+document.getElementById('closeReader').onclick=()=>{document.getElementById('readerCard').classList.add('hidden');document.getElementById('reader').src='about:blank';};
+document.getElementById('downloadBtn').onclick=async()=>{const b=await getBlob();if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='Noor-e-Bakshish.pdf';a.click();URL.revokeObjectURL(u);};
+refresh();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body></html>
