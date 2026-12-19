@@ -47,6 +47,18 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
   <p class="muted">Offline reading ke liye PDF is browser/device par save rahegi.</p>
  </section>
  <section class="card">
+  <h2>Reader Account</h2>
+  <p class="muted">Kitab padhne ke liye apna account banayein ya login karein.</p>
+  <input id="readerEmail" type="text" placeholder="Email address">
+  <input id="readerPassword" type="password" placeholder="Password">
+  <div class="actions">
+    <button id="signupBtn">Sign Up</button>
+    <button id="readerLoginBtn" class="secondary">Login</button>
+    <button id="readerLogoutBtn" class="secondary hidden">Logout</button>
+  </div>
+  <p id="authMessage" class="muted"></p>
+ </section>
+ <section class="card">
   <h2>About Author</h2>
   <p><b>Mohammed Farhan Raza Qadri</b></p>
   <p class="muted">Noor-e-Bakshish — Naat aur Manqabat padhne ke liye ek digital library.</p>
@@ -75,5 +87,26 @@ const SUPABASE_URL = "https://dqzwxhqgqhczavdqoxis.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 console.log("Supabase connected");
+const emailInput = document.getElementById("readerEmail");
+const passwordInput = document.getElementById("readerPassword");
+const authMessage = document.getElementById("authMessage");
+document.getElementById("signupBtn").onclick = async () => {
+  const { error } = await supabaseClient.auth.signUp({
+    email: emailInput.value.trim(),
+    password: passwordInput.value
+  });
+  authMessage.textContent = error ? error.message : "Account ban gaya! Email check karein.";
+};
+document.getElementById("readerLoginBtn").onclick = async () => {
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: emailInput.value.trim(),
+    password: passwordInput.value
+  });
+  authMessage.textContent = error ? error.message : "Login successful!";
+};
+document.getElementById("readerLogoutBtn").onclick = async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  authMessage.textContent = error ? error.message : "Logout successful!";
+};
 </script>
 </body></html>
