@@ -79,25 +79,24 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
   <p><b>Mohammed Farhan Raza Qadri</b></p>
   <p class="muted">Noor-e-Bakshish — Naat aur Manqabat padhne ke liye ek digital library.</p>
  </section>
- <section class="card">
+
+<section class="card hidden" id="adminCard">
   <h2>Admin Panel</h2>
-  <p class="muted">Demo version: PDF is device/browser mein save hoti hai. Public ke sabhi phones par ek saath update karne ke liye baad mein secure online storage aur admin login connect karna hoga.</p>
-  <label for="adminPass" class="muted">Admin password</label>
-  <input id="adminPass" type="password" placeholder="Demo password">
-  <button id="loginBtn">Admin Login</button>
-  <div id="adminArea" class="hidden">
-   <p class="muted">PDF upload ya replace karein:</p>
-   <input id="pdfFile" type="file" accept="application/pdf">
-   <div class="actions">
-    <button id="uploadBtn">Save PDF</button>
-    <button id="removeBtn" class="secondary">Remove PDF</button>
-   </div>
-   <p id="adminMessage" class="muted"></p>
+
+  <p class="muted">PDF upload, replace aur delete karein.</p>
+
+  <div id="adminArea">
+    <input id="pdfFile" type="file" accept="application/pdf">
+
+    <div class="actions">
+      <button id="uploadBtn">Save PDF</button>
+      <button id="removeBtn" class="secondary">Remove PDF</button>
+    </div>
+
+    <p id="adminMessage" class="muted"></p>
   </div>
- </section>
-</main>
-<footer>© Noor-e-Bakshish · Green & Gold Edition</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</section>
+
 <script>
 const SUPABASE_URL = "https://dqzwxhqgqhczavdqoxis.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
@@ -337,5 +336,17 @@ document.querySelectorAll("#languageBoxes button").forEach(btn => {
   };
 });
 changeLanguage(localStorage.getItem("appLanguage") || "en");
+const ADMIN_UID = "25f5c57c-8652-4ab6-ad54-d769038d75e0";
+
+function showAdminPanel(session) {
+  const adminCard = document.getElementById("adminCard");
+  const isAdmin = session?.user?.id === ADMIN_UID;
+
+  adminCard.classList.toggle("hidden", !isAdmin);
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  showAdminPanel(session);
+});
 </script>
 </body></html>
