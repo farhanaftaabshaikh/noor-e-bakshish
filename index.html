@@ -89,7 +89,7 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
     <input id="pdfFile" type="file" accept="application/pdf">
 
     <div class="actions">
-      <button id="uploadBtn">Save PDF</button>
+      <button id="uploadBtn">Save</button>
       <button id="removeBtn" class="secondary">Remove PDF</button>
     </div>
     <p id="adminMessage" class="muted"></p>
@@ -337,16 +337,50 @@ document.querySelectorAll("#languageBoxes button").forEach(btn => {
 });
 changeLanguage(localStorage.getItem("appLanguage") || "en");
 const ADMIN_UID = "25f5c57c-8652-4ab6-ad54-d769038d75e0";
-
 function showAdminPanel(session) {
   const adminCard = document.getElementById("adminCard");
   const isAdmin = session?.user?.id === ADMIN_UID;
-
   adminCard.classList.toggle("hidden", !isAdmin);
 }
-
 supabaseClient.auth.onAuthStateChange((event, session) => {
   showAdminPanel(session);
 });
+ const uploadBtn = document.getElementById("uploadBtn");
+const pdfFile = document.getElementById("pdfFile");
+const adminMessage = document.getElementById("adminMessage");
+uploadBtn.onclick = async () => {
+  const file = pdfFile.files[0];
+  if (!file) {
+    adminMessage.textContent = "Pehle PDF select karein.";
+    return;
+  }
+  if (file.type !== "application/pdf") {
+    adminMessage.textContent = "Sirf PDF file upload karein.";
+    return;
+  }
+  uploadBtn.disabled = true;
+  adminMessage.textContent = "PDF upload ho rahi hai...";
+  try {
+    const { data: sessionData } =
+      await supabaseClient.auth.getSession();
+    const session = sessionData.session;
+    if (!session || session.user.id !== ADMIN_UID) {
+      throw new Error("Admin login zaroori hai.");
+    }
+    const { error } = await supabaseClient
+      .storage
+      .from("naat-books")
+      .upload("books/main.pdf", file, {
+        upsert: true,
+        contentType: "application/pdf"
+      });
+    if (error) throw error;
+    adminMessage.textContent = "PDF successfully save ho gayi!";
+  } catch (error) {
+    adminMessage.textContent = "Error: " + error.message;
+  } finally {
+    uploadBtn.disabled = false;
+  }
+};
 </script>
 </body></html>
