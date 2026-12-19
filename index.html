@@ -160,25 +160,181 @@ document.getElementById("resetPasswordBtn").onclick = async () => {
     : "Password change ho gaya!";
 };
 const translations = {
-  en: ["Reader Account", "Sign Up", "Login", "Logout", "Read Book", "Download PDF"],
-  hi: ["पाठक खाता", "खाता बनाएं", "लॉगिन", "लॉगआउट", "किताब पढ़ें", "PDF डाउनलोड करें"],
-  ur: ["قاری کا اکاؤنٹ", "اکاؤنٹ بنائیں", "لاگ ان", "لاگ آؤٹ", "کتاب پڑھیں", "پی ڈی ایف ڈاؤن لوڈ"],
-  hinglish: ["Reader Account", "Account Banayein", "Login", "Logout", "Kitab Padhein", "PDF Download"]
+  en: {
+    language: "Select Language",
+    book: "Digital Book",
+    heading: "Read the Book",
+    read: "Read Book",
+    download: "Download PDF",
+    reader: "Reader Account",
+    intro: "Create an account or log in to read the book.",
+    email: "Email address",
+    password: "Password",
+    signup: "Sign Up",
+    login: "Login",
+    logout: "Logout",
+    forgot: "Forgot Password",
+    pdf: "PDF Reader",
+    close: "Close",
+    author: "About Author",
+    bio: "A digital library for reading Naat and Manqabat.",
+    admin: "Admin Panel",
+    adminPass: "Admin password",
+    upload: "Save PDF",
+    remove: "Remove PDF",
+    newPass: "New Password",
+    save: "Save Password",
+    status: "No book has been uploaded yet."
+  },
+  hi: {
+    language: "भाषा चुनें",
+    book: "डिजिटल किताब",
+    heading: "किताब पढ़ें",
+    read: "किताब पढ़ें",
+    download: "PDF डाउनलोड करें",
+    reader: "पाठक खाता",
+    intro: "किताब पढ़ने के लिए खाता बनाएं या लॉगिन करें।",
+    email: "ईमेल पता",
+    password: "पासवर्ड",
+    signup: "खाता बनाएं",
+    login: "लॉगिन",
+    logout: "लॉगआउट",
+    forgot: "पासवर्ड भूल गए?",
+    pdf: "PDF रीडर",
+    close: "बंद करें",
+    author: "लेखक के बारे में",
+    bio: "नात और मनक़बत पढ़ने के लिए एक डिजिटल लाइब्रेरी।",
+    admin: "एडमिन पैनल",
+    adminPass: "एडमिन पासवर्ड",
+    upload: "PDF सेव करें",
+    remove: "PDF हटाएं",
+    newPass: "नया पासवर्ड",
+    save: "पासवर्ड सेव करें",
+    status: "अभी कोई किताब अपलोड नहीं हुई है।"
+  },
+  ur: {
+    language: "زبان منتخب کریں",
+    book: "ڈیجیٹل کتاب",
+    heading: "کتاب پڑھیں",
+    read: "کتاب پڑھیں",
+    download: "پی ڈی ایف ڈاؤن لوڈ کریں",
+    reader: "قاری کا اکاؤنٹ",
+    intro: "کتاب پڑھنے کے لیے اکاؤنٹ بنائیں یا لاگ ان کریں۔",
+    email: "ای میل پتہ",
+    password: "پاس ورڈ",
+    signup: "اکاؤنٹ بنائیں",
+    login: "لاگ ان",
+    logout: "لاگ آؤٹ",
+    forgot: "پاس ورڈ بھول گئے؟",
+    pdf: "پی ڈی ایف ریڈر",
+    close: "بند کریں",
+    author: "مصنف کے بارے میں",
+    bio: "نعت اور منقبت پڑھنے کے لیے ایک ڈیجیٹل لائبریری۔",
+    admin: "ایڈمن پینل",
+    adminPass: "ایڈمن پاس ورڈ",
+    upload: "پی ڈی ایف محفوظ کریں",
+    remove: "پی ڈی ایف ہٹائیں",
+    newPass: "نیا پاس ورڈ",
+    save: "پاس ورڈ محفوظ کریں",
+    status: "ابھی کوئی کتاب اپ لوڈ نہیں ہوئی ہے۔"
+  },
+  hinglish: {
+    language: "Language Chunein",
+    book: "Digital Kitab",
+    heading: "Kitab Padhein",
+    read: "Kitab Padhein",
+    download: "PDF Download Karein",
+    reader: "Reader Account",
+    intro: "Kitab padhne ke liye account banayein ya login karein.",
+    email: "Email Address",
+    password: "Password",
+    signup: "Account Banayein",
+    login: "Login",
+    logout: "Logout",
+    forgot: "Password Bhool Gaye?",
+    pdf: "PDF Reader",
+    close: "Band Karein",
+    author: "Author Ke Baare Mein",
+    bio: "Naat aur Manqabat padhne ke liye ek digital library.",
+    admin: "Admin Panel",
+    adminPass: "Admin Password",
+    upload: "PDF Save Karein",
+    remove: "PDF Hatayein",
+    newPass: "Naya Password",
+    save: "Password Save Karein",
+    status: "Abhi koi kitab upload nahi hui hai."
+  }
 };
 function changeLanguage(lang) {
-  const t = translations[lang];
-  if (!t) return;
-  document.querySelector("#readerEmail").closest("section")
-    .querySelector("h2").textContent = t[0];
-  ["signupBtn","readerLoginBtn","readerLogoutBtn","readBtn","downloadBtn"]
-    .forEach((id,i) => {
-      document.getElementById(id).textContent = t[i+1];
-    });
+  const t = translations[lang] || translations.en;
+  const setText = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el) el.textContent = value;
+  };
+  const setPlaceholder = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = value;
+  };
+  const langTitle = document.querySelector("#languageBoxes")
+    ?.parentElement.querySelector("h2");
+  if (langTitle) langTitle.textContent = t.language;
+  setText(".tag", t.book);
+  setText("#bookStatus", t.status);
+  const bookHeading = document.querySelector("#bookStatus")
+    ?.previousElementSibling;
+  if (bookHeading) bookHeading.textContent = t.heading;
+  const reader = document.getElementById("readerEmail")
+    ?.closest("section");
+  if (reader) {
+    const heading = reader.querySelector("h2");
+    if (heading) heading.textContent = t.reader;
+    const intro = reader.querySelector("p");
+    if (intro) intro.textContent = t.intro;
+  }
+  const labels = {
+    readBtn: t.read,
+    downloadBtn: t.download,
+    signupBtn: t.signup,
+    readerLoginBtn: t.login,
+    readerLogoutBtn: t.logout,
+    forgotPasswordBtn: t.forgot,
+    closeReader: t.close,
+    uploadBtn: t.upload,
+    removeBtn: t.remove,
+    resetPasswordBtn: t.save
+  };
+  Object.entries(labels).forEach(([id, value]) => {
+    setText("#" + id, value);
+  });
+  setText("#readerCard h2", t.pdf);
+  setText("#resetCard h2", t.newPass);
+  setText("label[for='adminPass']", t.adminPass);
+  document.querySelectorAll("main section").forEach(section => {
+    const h = section.querySelector("h2");
+    if (!h) return;
+    if (section.querySelector("#adminPass")) {
+      h.textContent = t.admin;
+    }
+    if (section.querySelector("b") &&
+        !section.querySelector("#adminPass")) {
+      h.textContent = t.author;
+      const bio = section.querySelector(".muted");
+      if (bio) bio.textContent = t.bio;
+    }
+  });
+  setPlaceholder("readerEmail", t.email);
+  setPlaceholder("readerPassword", t.password);
+  setPlaceholder("adminPass", t.adminPass);
+  setPlaceholder("newPassword", t.newPass);
+  document.documentElement.lang =
+    lang === "hinglish" ? "hi-Latn" : lang;
 }
 document.querySelectorAll("#languageBoxes button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    changeLanguage(btn.dataset.lang);
-  });
+  btn.onclick = () => {
+    const lang = btn.dataset.lang;
+    localStorage.setItem("appLanguage", lang);
+    changeLanguage(lang);
+  };
 });
 changeLanguage(localStorage.getItem("appLanguage") || "en");
 </script>
