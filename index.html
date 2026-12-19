@@ -131,11 +131,28 @@ document.getElementById("signupBtn").onclick = async () => {
   authMessage.textContent = error ? error.message : "Account ban gaya! Email check karein.";
 };
 document.getElementById("readerLoginBtn").onclick = async () => {
- const { error } = await supabaseClient.auth.signInWithPassword({
-    email: emailInput.value.trim(),
-    password: passwordInput.value
-  });
-  authMessage.textContent = error ? error.message : "Login successful!";
+  authMessage.textContent = "Login ho raha hai...";
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email: emailInput.value.trim(),
+      password: passwordInput.value
+    });
+
+    authMessage.textContent = error
+      ? error.message
+      : "Login successful!";
+  } catch (error) {
+    authMessage.textContent = error.message;
+  }
+};
+
+    if (error) throw error;
+
+    authMessage.textContent = "Login successful!";
+  } catch (error) {
+    authMessage.textContent = "Error: " + error.message;
+  }
 };
 document.getElementById("readerLogoutBtn").onclick = async () => {
   const { error } = await supabaseClient.auth.signOut();
