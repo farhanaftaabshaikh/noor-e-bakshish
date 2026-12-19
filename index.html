@@ -432,17 +432,6 @@ downloadBtn.onclick = async () => {
     bookStatus.textContent = error.message;
   }
 };
-};
-  try {
-    const url = await getBookPDF();
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "Noor-e-Bakshish.pdf";
-    link.click();
-  } catch (error) {
-    bookStatus.textContent = error.message;
-  }
-};
 document.getElementById("closeReader").onclick = () => {
   readerCard.classList.add("hidden");
   reader.src = "about:blank";
