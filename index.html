@@ -354,10 +354,10 @@ uploadBtn.onclick = async () => {
     adminMessage.textContent = "Pehle PDF select karein.";
     return;
   }
-  if (file.type !== "application/pdf") {
-    adminMessage.textContent = "Sirf PDF file upload karein.";
-    return;
-  }
+  if (!file.name.toLowerCase().endsWith(".pdf")) {
+  adminMessage.textContent = "Sirf PDF file upload karein.";
+  return;
+}
   uploadBtn.disabled = true;
   adminMessage.textContent = "PDF upload ho rahi hai...";
   try {
