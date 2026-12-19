@@ -70,20 +70,9 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
 </main>
 <footer>© Noor-e-Bakshish · Green & Gold Edition</footer>
 <script>
-const DB='noorBakshishDB', STORE='books';
-let db, currentUrl=null;
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-async function saveBlob(blob){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(blob,'mainPdf');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
-async function getBlob(){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction(STORE).objectStore(STORE).get('mainPdf');r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});}
-async function deleteBlob(){const d=await openDB();return new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).delete('mainPdf');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
-async function refresh(){const b=await getBlob();document.getElementById('bookStatus').textContent=b?'Aapki kitab ready hai. Internet ke bina bhi isi device par padh sakte hain.':'Abhi kitab upload nahi hui hai. Admin PDF upload karega to yahan nazar aayegi.';document.getElementById('readBtn').disabled=!b;document.getElementById('downloadBtn').disabled=!b;}
-document.getElementById('loginBtn').onclick=()=>{if(document.getElementById('adminPass').value==='NoorAdmin2026'){document.getElementById('adminArea').classList.remove('hidden');document.getElementById('adminMessage').textContent='Demo admin panel open ho gaya.';}else alert('Demo password galat hai.');};
-document.getElementById('uploadBtn').onclick=async()=>{const f=document.getElementById('pdfFile').files[0];if(!f){alert('Pehle PDF select karein.');return;}if(f.type!=='application/pdf'){alert('Sirf PDF file upload karein.');return;}await saveBlob(f);document.getElementById('adminMessage').textContent='PDF is device par save ho gayi.';await refresh();};
-document.getElementById('removeBtn').onclick=async()=>{await deleteBlob();document.getElementById('adminMessage').textContent='PDF remove kar di gayi.';await refresh();};
-document.getElementById('readBtn').onclick=async()=>{const b=await getBlob();if(!b)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(b);document.getElementById('reader').src=currentUrl;document.getElementById('readerCard').classList.remove('hidden');window.scrollTo({top:document.getElementById('readerCard').offsetTop-10,behavior:'smooth'});};
-document.getElementById('closeReader').onclick=()=>{document.getElementById('readerCard').classList.add('hidden');document.getElementById('reader').src='about:blank';};
-document.getElementById('downloadBtn').onclick=async()=>{const b=await getBlob();if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='Noor-e-Bakshish.pdf';a.click();URL.revokeObjectURL(u);};
-refresh();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+const SUPABASE_URL = "https://dqzwxhqgqhczavdqoxis.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 </script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body></html>
