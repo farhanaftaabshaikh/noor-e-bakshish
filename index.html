@@ -108,5 +108,23 @@ document.getElementById("readerLogoutBtn").onclick = async () => {
   const { error } = await supabaseClient.auth.signOut();
   authMessage.textContent = error ? error.message : "Logout successful!";
 };
+ const resetCard = document.getElementById("resetCard");
+const resetMessage = document.getElementById("resetMessage");
+
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    resetCard.classList.remove("hidden");
+  }
+});
+document.getElementById("resetPasswordBtn").onclick = async () => {
+  const password = document.getElementById("newPassword").value;
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: password
+  });
+  resetMessage.textContent = error
+    ? error.message
+    : "Password change ho gaya!";
+};
 </script>
 </body></html>
