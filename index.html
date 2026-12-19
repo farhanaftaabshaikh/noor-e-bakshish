@@ -54,6 +54,7 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
   <div class="actions">
     <button id="signupBtn">Sign Up</button>
     <button id="readerLoginBtn" class="secondary">Login</button>
+   <button id="forgotPasswordBtn" class="secondary">Forgot Password</button>
     <button id="readerLogoutBtn" class="secondary hidden">Logout</button>
   </div>
   <p id="authMessage" class="muted"></p>
@@ -93,6 +94,18 @@ const SUPABASE_URL = "https://dqzwxhqgqhczavdqoxis.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 console.log("Supabase connected");
+ document.getElementById("forgotPasswordBtn").onclick = async () => {
+  const email = document.getElementById("readerEmail").value.trim();
+  const msg = document.getElementById("authMessage");
+  if (!email) {
+    msg.textContent = "Pehle apna email likhein.";
+    return;
+  }
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://farhanaftaabshaikh.github.io/noor-e-bakshish/"
+  });
+  msg.textContent = error ? error.message : "Password reset ke liye email check karein.";
+};
 const emailInput = document.getElementById("readerEmail");
 const passwordInput = document.getElementById("readerPassword");
 const authMessage = document.getElementById("authMessage");
