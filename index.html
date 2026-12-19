@@ -30,6 +30,15 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
  <p>By Mohammed Farhan Raza Qadri</p>
 </header>
 <main>
+<section class="card">
+  <h2 style="text-align:center">Select Language</h2>
+  <div id="languageBoxes" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <button data-lang="hi">हिंदी</button>
+    <button data-lang="en">English</button>
+    <button data-lang="ur">اردو</button>
+    <button data-lang="hinglish">Hinglish</button>
+  </div>
+</section>
  <section class="card">
   <span class="tag">Digital Kitaab</span>
   <h2 style="margin-top:12px">Kitab Padhein</h2>
@@ -94,6 +103,12 @@ const SUPABASE_URL = "https://dqzwxhqgqhczavdqoxis.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 console.log("Supabase connected");
+ document.querySelectorAll("#languageBoxes button").forEach(btn => {
+  btn.onclick = () => {
+    localStorage.setItem("appLanguage", btn.dataset.lang);
+    alert("Language selected!");
+  };
+});
  document.getElementById("forgotPasswordBtn").onclick = async () => {
   const email = document.getElementById("readerEmail").value.trim();
   const msg = document.getElementById("authMessage");
@@ -129,7 +144,6 @@ document.getElementById("readerLogoutBtn").onclick = async () => {
 };
  const resetCard = document.getElementById("resetCard");
 const resetMessage = document.getElementById("resetMessage");
-
 supabaseClient.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
     resetCard.classList.remove("hidden");
@@ -145,5 +159,27 @@ document.getElementById("resetPasswordBtn").onclick = async () => {
     ? error.message
     : "Password change ho gaya!";
 };
+const translations = {
+  en: ["Reader Account", "Sign Up", "Login", "Logout", "Read Book", "Download PDF"],
+  hi: ["पाठक खाता", "खाता बनाएं", "लॉगिन", "लॉगआउट", "किताब पढ़ें", "PDF डाउनलोड करें"],
+  ur: ["قاری کا اکاؤنٹ", "اکاؤنٹ بنائیں", "لاگ ان", "لاگ آؤٹ", "کتاب پڑھیں", "پی ڈی ایف ڈاؤن لوڈ"],
+  hinglish: ["Reader Account", "Account Banayein", "Login", "Logout", "Kitab Padhein", "PDF Download"]
+};
+function changeLanguage(lang) {
+  const t = translations[lang];
+  if (!t) return;
+  document.querySelector("#readerEmail").closest("section")
+    .querySelector("h2").textContent = t[0];
+  ["signupBtn","readerLoginBtn","readerLogoutBtn","readBtn","downloadBtn"]
+    .forEach((id,i) => {
+      document.getElementById(id).textContent = t[i+1];
+    });
+}
+document.querySelectorAll("#languageBoxes button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    changeLanguage(btn.dataset.lang);
+  });
+});
+changeLanguage(localStorage.getItem("appLanguage") || "en");
 </script>
 </body></html>
