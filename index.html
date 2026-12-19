@@ -131,7 +131,8 @@ document.getElementById("signupBtn").onclick = async () => {
   authMessage.textContent = error ? error.message : "Account ban gaya! Email check karein.";
 };
 document.getElementById("readerLoginBtn").onclick = async () => {
-  const { error } = await supabaseClient.auth.signInWithPassword({
+alert("Login button clicked!");
+ const { error } = await supabaseClient.auth.signInWithPassword({
     email: emailInput.value.trim(),
     password: passwordInput.value
   });
