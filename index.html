@@ -421,8 +421,28 @@ readBtn.onclick = async () => {
     bookStatus.textContent = error.message;
   }
 };
-
 downloadBtn.onclick = async () => {
+  try {
+    const url = await getBookPDF();
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("PDF download nahi hui.");
+
+    const blob = await response.blob();
+    const blobUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = "Noor-e-Bakshish.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+  } catch (error) {
+    bookStatus.textContent = "Error: " + error.message;
+  }
+};
   try {
     const url = await getBookPDF();
     const link = document.createElement("a");
