@@ -382,5 +382,60 @@ uploadBtn.onclick = async () => {
     uploadBtn.disabled = false;
   }
 };
+const readBtn = document.getElementById("readBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const bookStatus = document.getElementById("bookStatus");
+const readerCard = document.getElementById("readerCard");
+const reader = document.getElementById("reader");
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  readBtn.disabled = !session?.user;
+  downloadBtn.disabled = !session?.user;
+});
+
+async function getBookPDF() {
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    throw new Error("Pehle login karein.");
+  }
+
+  const { data, error } = await supabaseClient
+    .storage
+    .from("naat-books")
+    .createSignedUrl("books/main.pdf", 3600);
+
+  if (error) throw error;
+
+  return data.signedUrl;
+}
+
+readBtn.onclick = async () => {
+  try {
+    const url = await getBookPDF();
+    reader.src = url;
+    readerCard.classList.remove("hidden");
+    readerCard.scrollIntoView({ behavior: "smooth" });
+  } catch (error) {
+    bookStatus.textContent = error.message;
+  }
+};
+
+downloadBtn.onclick = async () => {
+  try {
+    const url = await getBookPDF();
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Noor-e-Bakshish.pdf";
+    link.click();
+  } catch (error) {
+    bookStatus.textContent = error.message;
+  }
+};
+document.getElementById("closeReader").onclick = () => {
+  readerCard.classList.add("hidden");
+  reader.src = "about:blank";
+};
 </script>
 </body></html>
