@@ -52,7 +52,13 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
   <div class="actions" style="justify-content:space-between;align-items:center">
    <h2>PDF Reader</h2><button id="closeReader" class="secondary">Close</button>
   </div>
-  <iframe id="reader" title="Naat book PDF"></iframe>
+<div class="actions" style="gap:8px;margin-bottom:12px">
+  <input id="pdfSearchInput" type="text" placeholder="Naat ya lafz search karein..." style="flex:1;min-width:180px;margin:0">
+  <button type="button" id="pdfSearchBtn">Search</button>
+</div>
+<p id="pdfSearchStatus" class="muted"></p>
+<div id="pdfSearchResults" class="muted"></div>
+<iframe id="reader" title="Naat book PDF"></iframe>
   <p class="muted">Offline reading ke liye PDF is browser/device par save rahegi.</p>
  </section>
  <section class="card">
