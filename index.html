@@ -146,14 +146,6 @@ document.getElementById("readerLoginBtn").onclick = async () => {
     authMessage.textContent = error.message;
   }
 };
-
-    if (error) throw error;
-
-    authMessage.textContent = "Login successful!";
-  } catch (error) {
-    authMessage.textContent = "Error: " + error.message;
-  }
-};
 document.getElementById("readerLogoutBtn").onclick = async () => {
   const { error } = await supabaseClient.auth.signOut();
   authMessage.textContent = error ? error.message : "Logout successful!";
