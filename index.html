@@ -583,13 +583,22 @@ nextPageBtn.onclick = async () => {
   }
 };
 readBtn.onclick = async () => {
+  bookStatus.textContent = "PDF load ho rahi hai...";
+  readBtn.disabled = true;
   try {
     const url = await getBookPDF();
+   readerCard.classList.remove("hidden");
+    reader.textContent = "PDF load ho rahi hai...";
     await showPDFPage(url, 1);
+    bookStatus.textContent = "Book open ho gayi!";
+    readerCard.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
-    bookStatus.textContent = error.message;
+    bookStatus.textContent = "Error: " + error.message;
+    readerCard.classList.add("hidden");
+  } finally {
+    readBtn.disabled = false;
   }
-};
+}
 downloadBtn.onclick = async () => {
   try {
     downloadBtn.disabled = true;
