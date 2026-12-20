@@ -673,9 +673,11 @@ const msg = document.getElementById("reviewMessage");
 const list = document.getElementById("reviewList");
 
 async function loadReviews(){
+const {data:{session}} = await supabaseClient.auth.getSession();
+
 const {data,error} = await supabaseClient
 .from("book_reviews")
-.select("rating,review")
+.select("id,user_id,rating,review")
 .order("created_at",{ascending:false});
 
 if(error){
@@ -687,19 +689,52 @@ list.innerHTML = "";
 const reviews = data || [];
 
 const average = reviews.length
-? (reviews.reduce((sum,r)=>sum+Number(r.rating),0)
- / reviews.length).toFixed(1)
+? (reviews.reduce((s,r)=>s+Number(r.rating),0)/reviews.length).toFixed(1)
 : "0";
 
 const heading = document.createElement("h3");
-heading.textContent =
-"⭐ "+average+"/5 · "+reviews.length+" Reviews";
+heading.textContent = "⭐ "+average+"/5 · "+reviews.length+" Reviews";
 list.appendChild(heading);
 
 reviews.forEach(r=>{
 const p = document.createElement("p");
 p.textContent = "⭐".repeat(r.rating)+" — "+r.review;
 list.appendChild(p);
+
+if(session && session.user.id === r.user_id){
+
+const edit = document.createElement("button");
+edit.textContent = "Edit Review";
+edit.onclick = ()=>{
+document.getElementById("reviewRating").value = r.rating;
+document.getElementById("reviewText").value = r.review;
+msg.textContent = "Review change karke Submit Review dabayein.";
+document.getElementById("reviewText").focus();
+};
+
+const del = document.createElement("button");
+del.textContent = "Delete Review";
+del.onclick = async ()=>{
+if(!confirm("Apna review delete karna hai?")) return;
+
+const {error} = await supabaseClient
+.from("book_reviews")
+.delete()
+.eq("id",r.id)
+.eq("user_id",session.user.id);
+
+if(error){
+msg.textContent = error.message;
+return;
+}
+
+msg.textContent = "Review deleted!";
+await loadReviews();
+};
+
+list.appendChild(edit);
+list.appendChild(del);
+}
 });
 }
 document.getElementById("submitReview").onclick = async function(){
