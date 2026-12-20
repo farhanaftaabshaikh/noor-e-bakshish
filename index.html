@@ -58,7 +58,8 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
 </div>
 <p id="pdfSearchStatus" class="muted"></p>
 <div id="pdfSearchResults" class="muted"></div>
-<iframe id="reader" title="Naat book PDF"></iframe>
+<div id="reader" style="overflow:auto;height:70vh;">
+</div>
   <p class="muted">Offline reading ke liye PDF is browser/device par save rahegi.</p>
  </section>
  <section class="card">
@@ -503,11 +504,13 @@ pdfSearchBtn.onclick = async () => {
         result.style.margin = "6px 0";
         result.textContent = "Page " + pageNo + " — " + snippet;
 
-        result.onclick = () => {
-          reader.src = url + "#page=" + pageNo;
-          readerCard.classList.remove("hidden");
-          readerCard.scrollIntoView({ behavior: "smooth" });
-        };
+result.onclick = async () => {
+  try {
+    await showPDFPage(url, pageNo);
+  } catch (error) {
+    pdfSearchStatus.textContent = error.message;
+  }
+};
 
         pdfSearchResults.appendChild(result);
       }
@@ -523,12 +526,34 @@ pdfSearchBtn.onclick = async () => {
     pdfSearchBtn.disabled = false;
   }
 };
+async function showPDFPage(url, pageNo) {
+  const pdf = await pdfjsLib.getDocument(url).promise;
+  const page = await pdf.getPage(pageNo);
+  const viewport = page.getViewport({ scale: 1.5 });
+
+  reader.replaceChildren();
+
+  const canvas = document.createElement("canvas");
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
+  canvas.style.width = "100%";
+  canvas.style.height = "auto";
+
+  reader.appendChild(canvas);
+
+  await page.render({
+    canvasContext: canvas.getContext("2d"),
+    viewport: viewport
+  }).promise;
+
+  readerCard.classList.remove("hidden");
+  readerCard.scrollIntoView({ behavior: "smooth" });
+}
+
 readBtn.onclick = async () => {
   try {
     const url = await getBookPDF();
-    reader.src = url;
-    readerCard.classList.remove("hidden");
-    readerCard.scrollIntoView({ behavior: "smooth" });
+    await showPDFPage(url, 1);
   } catch (error) {
     bookStatus.textContent = error.message;
   }
@@ -567,7 +592,10 @@ downloadBtn.onclick = async () => {
 };
 document.getElementById("closeReader").onclick = () => {
   readerCard.classList.add("hidden");
-  reader.src = "about:blank";
+  reader.replaceChildren();
+  pdfSearchResults.replaceChildren();
+  pdfSearchInput.value = "";
+  pdfSearchStatus.textContent = "";
 };
 </script>
 </body></html>
