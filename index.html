@@ -386,6 +386,40 @@ uploadBtn.onclick = async () => {
     uploadBtn.disabled = false;
   }
 };
+ document.getElementById("removeBtn").onclick = async () => {
+  const removeBtn = document.getElementById("removeBtn");
+
+  if (!confirm("Kya aap PDF remove karna chahte hain?")) {
+    return;
+  }
+
+  removeBtn.disabled = true;
+  adminMessage.textContent = "PDF remove ho rahi hai...";
+
+  try {
+    const { data: sessionData } =
+      await supabaseClient.auth.getSession();
+
+    const session = sessionData.session;
+
+    if (!session || session.user.id !== ADMIN_UID) {
+      throw new Error("Admin login zaroori hai.");
+    }
+    const { error } = await supabaseClient
+      .storage
+      .from("naat-books")
+      .remove(["books/main.pdf"]);
+    if (error) throw error;
+    adminMessage.textContent = "PDF successfully remove ho gayi!";
+    reader.src = "about:blank";
+    readerCard.classList.add("hidden");
+
+  } catch (error) {
+    adminMessage.textContent = "Error: " + error.message;
+  } finally {
+    removeBtn.disabled = false;
+  }
+};
 const readBtn = document.getElementById("readBtn");
 const downloadBtn = document.getElementById("downloadBtn");
 const bookStatus = document.getElementById("bookStatus");
