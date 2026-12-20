@@ -147,6 +147,7 @@ footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
   </div>
 </section>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
  <script>
 const SUPABASE_URL = "https://dqzwxhqgqhczavdqoxis.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
@@ -992,15 +993,54 @@ document.getElementById("closeReader").onclick = () => {
   readerCard.classList.add("hidden");
   reader.src = "about:blank";
 };
-document.getElementById("searchBookBtn").onclick = () => {
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+document.getElementById("searchBookBtn").onclick = async () => {
   const word = document.getElementById("bookSearch").value.trim();
+  const message = document.getElementById("searchMessage");
+
   if (!word) {
-    document.getElementById("searchMessage").textContent =
-      "Pehle search ke liye lafz likhein.";
+    message.textContent = "Pehle koi lafz likhein.";
     return;
   }
-  document.getElementById("searchMessage").textContent =
-    "PDF reader mein search icon 🔍 dabakar '" + word + "' search karein.";
+
+  message.textContent = "Kitab mein search ho raha hai...";
+
+  try {
+    const url = await getBookPDF();
+    const pdf = await pdfjsLib.getDocument(url).promise;
+    const results = [];
+
+    for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
+      const page = await pdf.getPage(pageNo);
+      const content = await page.getTextContent();
+
+      const pageText = content.items
+        .map(item => item.str)
+        .join(" ");
+
+      if (pageText.toLowerCase().includes(word.toLowerCase())) {
+        results.push(pageNo);
+      }
+    }
+    message.textContent = results.length
+      ? "Lafz " + results.length + " pages par mila:"
+      : "Ye lafz kitab mein nahi mila.";
+    results.forEach(pageNo => {
+      const button = document.createElement("button");
+    button.textContent = "Page " + pageNo;
+      button.style.margin = "5px";
+      button.onclick = async () => {
+        const url = await getBookPDF();
+        reader.src = url + "#page=" + pageNo;
+        readerCard.classList.remove("hidden");
+      };
+      message.appendChild(button);
+    });
+  } catch (error) {
+    message.textContent = "Search error: " + error.message;
+  }
 };
 </script>
 </body></html>
