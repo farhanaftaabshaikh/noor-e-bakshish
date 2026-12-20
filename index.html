@@ -684,14 +684,24 @@ return;
 }
 
 list.innerHTML = "";
+const reviews = data || [];
 
-(data || []).forEach(r=>{
+const average = reviews.length
+? (reviews.reduce((sum,r)=>sum+Number(r.rating),0)
+ / reviews.length).toFixed(1)
+: "0";
+
+const heading = document.createElement("h3");
+heading.textContent =
+"⭐ "+average+"/5 · "+reviews.length+" Reviews";
+list.appendChild(heading);
+
+reviews.forEach(r=>{
 const p = document.createElement("p");
 p.textContent = "⭐".repeat(r.rating)+" — "+r.review;
 list.appendChild(p);
 });
 }
-
 document.getElementById("submitReview").onclick = async function(){
 
 const {data:{session}} = await supabaseClient.auth.getSession();
