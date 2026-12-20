@@ -456,6 +456,73 @@ async function getBookPDF() {
   return data.signedUrl;
 }
 
+const pdfSearchInput = document.getElementById("pdfSearchInput");
+const pdfSearchBtn = document.getElementById("pdfSearchBtn");
+const pdfSearchStatus = document.getElementById("pdfSearchStatus");
+const pdfSearchResults = document.getElementById("pdfSearchResults");
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+pdfSearchBtn.onclick = async () => {
+  const query = pdfSearchInput.value.trim();
+
+  if (!query) {
+    pdfSearchStatus.textContent = "Pehle search word likhein.";
+    return;
+  }
+
+  pdfSearchBtn.disabled = true;
+  pdfSearchStatus.textContent = "PDF mein search ho raha hai...";
+  pdfSearchResults.replaceChildren();
+
+  try {
+    const url = await getBookPDF();
+    const pdf = await pdfjsLib.getDocument(url).promise;
+    let found = 0;
+
+    for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
+      const page = await pdf.getPage(pageNo);
+      const content = await page.getTextContent();
+      const pageText = content.items.map(item => item.str).join(" ");
+
+      const position = pageText.toLowerCase().indexOf(query.toLowerCase());
+
+      if (position !== -1) {
+        found++;
+        const snippet = pageText.slice(
+          Math.max(0, position - 45),
+          position + query.length + 70
+        );
+
+        const result = document.createElement("button");
+        result.type = "button";
+        result.className = "secondary";
+        result.style.display = "block";
+        result.style.width = "100%";
+        result.style.margin = "6px 0";
+        result.textContent = "Page " + pageNo + " — " + snippet;
+
+        result.onclick = () => {
+          reader.src = url + "#page=" + pageNo;
+          readerCard.classList.remove("hidden");
+          readerCard.scrollIntoView({ behavior: "smooth" });
+        };
+
+        pdfSearchResults.appendChild(result);
+      }
+    }
+
+    pdfSearchStatus.textContent = found
+      ? found + " page(s) par lafz mila."
+      : "Ye lafz PDF mein nahi mila.";
+
+  } catch (error) {
+    pdfSearchStatus.textContent = "Error: " + error.message;
+  } finally {
+    pdfSearchBtn.disabled = false;
+  }
+};
 readBtn.onclick = async () => {
   try {
     const url = await getBookPDF();
