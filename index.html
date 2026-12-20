@@ -639,4 +639,96 @@ document.getElementById("closeReader").onclick = () => {
   pdfSearchStatus.textContent = "";
 };
 </script>
+<section style="padding:20px;background:#075b3d;color:white;border-radius:15px;margin:15px;">
+<h2 style="color:#d7b45a;">⭐ Book Review</h2>
+
+<select id="reviewRating" style="width:100%;padding:10px;">
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+</select>
+
+<textarea id="reviewText"
+placeholder="Apna review likhein..."
+maxlength="1000"
+style="width:100%;padding:10px;margin-top:10px;box-sizing:border-box;"></textarea>
+
+<button id="submitReview"
+style="background:#d7b45a;color:black;padding:12px;border:0;border-radius:8px;margin-top:10px;">
+Submit Review
+</button>
+
+<p id="reviewMessage"></p>
+
+<h3>Public Reviews</h3>
+<div id="reviewList"></div>
+</section>
+
+<script>
+(async function(){
+
+const msg = document.getElementById("reviewMessage");
+const list = document.getElementById("reviewList");
+
+async function loadReviews(){
+const {data,error} = await supabaseClient
+.from("book_reviews")
+.select("rating,review")
+.order("created_at",{ascending:false});
+
+if(error){
+msg.textContent = error.message;
+return;
+}
+
+list.innerHTML = "";
+
+(data || []).forEach(r=>{
+const p = document.createElement("p");
+p.textContent = "⭐".repeat(r.rating)+" — "+r.review;
+list.appendChild(p);
+});
+}
+
+document.getElementById("submitReview").onclick = async function(){
+
+const {data:{session}} = await supabaseClient.auth.getSession();
+
+if(!session){
+msg.textContent = "Pehle login karein.";
+return;
+}
+
+const review = document.getElementById("reviewText").value.trim();
+
+if(!review){
+msg.textContent = "Review likhein.";
+return;
+}
+
+const {error} = await supabaseClient
+.from("book_reviews")
+.upsert({
+user_id:session.user.id,
+rating:Number(document.getElementById("reviewRating").value),
+review:review
+},{onConflict:"user_id"});
+
+if(error){
+msg.textContent = error.message;
+return;
+}
+
+msg.textContent = "Review saved successfully!";
+document.getElementById("reviewText").value = "";
+await loadReviews();
+
+};
+
+await loadReviews();
+
+})();
+</script>
 </body></html>
