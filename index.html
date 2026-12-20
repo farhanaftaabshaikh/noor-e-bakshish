@@ -526,30 +526,58 @@ result.onclick = async () => {
     pdfSearchBtn.disabled = false;
   }
 };
+let currentPDF = null;
+let currentURL = "";
+let currentPage = 1;
+let renderVersion = 0;
+const pageControls = document.createElement("div");
+pageControls.className = "actions";
+pageControls.style.margin = "12px 0";
+const prevPageBtn = document.createElement("button");
+prevPageBtn.textContent = "Previous";
+const pageNumber = document.createElement("span");
+const nextPageBtn = document.createElement("button");
+nextPageBtn.textContent = "Next";
+pageControls.append(prevPageBtn, pageNumber, nextPageBtn);
+reader.before(pageControls);
 async function showPDFPage(url, pageNo) {
-  const pdf = await pdfjsLib.getDocument(url).promise;
+  const version = ++renderVersion;
+  if (!currentPDF || currentURL !== url) {
+    currentPDF = await pdfjsLib.getDocument(url).promise;
+    currentURL = url;
+  }
+  if (version !== renderVersion) return;
+  const pdf = currentPDF;
   const page = await pdf.getPage(pageNo);
-  const viewport = page.getViewport({ scale: 1.5 });
-
-  reader.replaceChildren();
-
-  const canvas = document.createElement("canvas");
+  const viewport = page.getViewport({ scale: 2 });
+const canvas = document.createElement("canvas");
   canvas.width = viewport.width;
   canvas.height = viewport.height;
   canvas.style.width = "100%";
   canvas.style.height = "auto";
-
-  reader.appendChild(canvas);
-
   await page.render({
     canvasContext: canvas.getContext("2d"),
-    viewport: viewport
+    viewport
   }).promise;
-
+  if (version !== renderVersion) return;
+  currentPage = pageNo;
+  reader.replaceChildren(canvas);
+  reader.scrollTop = 0;
+  pageNumber.textContent = pageNo + " / " + pdf.numPages;
+  prevPageBtn.disabled = pageNo <= 1;
+  nextPageBtn.disabled = pageNo >= pdf.numPages;
   readerCard.classList.remove("hidden");
-  readerCard.scrollIntoView({ behavior: "smooth" });
 }
-
+prevPageBtn.onclick = async () => {
+  if (currentPage > 1) {
+    await showPDFPage(currentURL, currentPage - 1);
+  }
+};
+nextPageBtn.onclick = async () => {
+  if (currentPDF && currentPage < currentPDF.numPages) {
+    await showPDFPage(currentURL, currentPage + 1);
+  }
+};
 readBtn.onclick = async () => {
   try {
     const url = await getBookPDF();
