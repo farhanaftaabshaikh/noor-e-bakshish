@@ -579,13 +579,30 @@ pdfSearchStatus.textContent = "";
 </script>
 <section style="padding:20px;background:#075b3d;color:white;border-radius:15px;margin:15px;">
 <h2 style="color:#d7b45a;"> Book Review</h2>
-<select id="reviewRating" style="width:100%;padding:10px;">
-<option value="5"> </option>
-<option value="4"> </option>
-<option value="3"> </option>
-<option value="2"> </option>
-<option value="1"> </option>
-</select>
+<div id="starPicker" role="group" aria-label="Choose rating" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+<button type="button" class="rateStar" data-value="1" aria-label="1 stars" aria-pressed="false">★</button>
+<button type="button" class="rateStar" data-value="2" aria-label="2 stars" aria-pressed="false">★</button>
+<button type="button" class="rateStar" data-value="3" aria-label="3 stars" aria-pressed="false">★</button>
+<button type="button" class="rateStar" data-value="4" aria-label="4 stars" aria-pressed="false">★</button>
+<button type="button" class="rateStar" data-value="5" aria-label="5 stars" aria-pressed="false">★</button>
+</div>
+<input type="hidden" id="reviewRating" value="0">
+<p id="ratingLabel" style="margin:6px 0;color:#f5d987">0 / 5</p>
+<style>
+#starPicker .rateStar{background:transparent;color:#a6b4ac;border:0;padding:2px 4px;font-size:38px;line-height:1;min-height:44px;cursor:pointer}
+#starPicker .rateStar.chosen{color:#ffd34e}
+</style>
+<script>
+(function(){
+ const input=document.getElementById('reviewRating');
+ const stars=[...document.querySelectorAll('#starPicker .rateStar')];
+ function paint(){const n=Number(input.value);stars.forEach(b=>{const v=Number(b.dataset.value);b.classList.toggle('chosen',v<=n);b.setAttribute('aria-pressed',String(v===n));});document.getElementById('ratingLabel').textContent=n+' / 5';}
+ stars.forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.value;paint();}));
+ input.addEventListener('change',paint);
+ window.setReviewStars=function(n){input.value=n;paint();};
+ paint();
+})();
+</script>
 <textarea id="reviewText"
 placeholder="Apna review likhein..."
 maxlength="1000"
@@ -622,19 +639,19 @@ heading.textContent = " "+average+"/5 · "+reviews.length+" Reviews";
 list.appendChild(heading);
 reviews.forEach(r=>{
 const p = document.createElement("p");
-p.textContent = " ".repeat(r.rating)+" — "+r.review;
+p.textContent = "★".repeat(Math.max(0,Math.min(5,Number(r.rating))))+" — "+r.review;
 list.appendChild(p);
 if(session && session.user.id === r.user_id){
 const edit = document.createElement("button");
-edit.textContent = "Edit Review";
+edit.dataset.action="edit"; edit.textContent = "Edit Review";
 edit.onclick = ()=>{
-document.getElementById("reviewRating").value = r.rating;
+window.setReviewStars(r.rating);
 document.getElementById("reviewText").value = r.review;
 msg.textContent = "Review change karke Submit Review dabayein.";
 document.getElementById("reviewText").focus();
 };
 const del = document.createElement("button");
-del.textContent = "Delete Review";
+del.dataset.action="delReview"; del.textContent = "Delete Review";
 del.onclick = async ()=>{
 if(!confirm("Apna review delete karna hai?")) return;
 const {error} = await supabaseClient
@@ -660,12 +677,14 @@ if(!session){
 msg.textContent = "Pehle login karein.";
 return;
 }
+if (!Number(document.getElementById("reviewRating").value)) { msg.textContent="Please select stars."; return; }
+if (!document.getElementById("reviewText").value.trim()) { msg.textContent="Please write a review."; return; }
 const {error} = await supabaseClient
 .from("book_reviews")
 .upsert({
 user_id:session.user.id,
 rating:Number(document.getElementById("reviewRating").value),
-review:review
+review:document.getElementById("reviewText").value.trim()
 },{onConflict:"user_id"});
 if(error){
 msg.textContent = error.message;
@@ -673,8 +692,10 @@ return;
 }
 msg.textContent = "Review saved successfully!";
 document.getElementById("reviewText").value = "";
+window.setReviewStars(0);
 await loadReviews();
 };
+supabaseClient.auth.onAuthStateChange(() => { setTimeout(loadReviews, 0); });
 await loadReviews();
 })();
 </script>
@@ -709,7 +730,7 @@ row.style.cssText = "padding:10px 0;border-bottom:1px solid #e2e9e3";
 const name = document.createElement("p");
 name.textContent = title(f.name);
 const play = document.createElement("button");
-play.textContent = " Play";
+play.dataset.action="play"; play.textContent = " Play";
 play.onclick = async () => {
 const version = ++playVersion;
 try {
@@ -730,7 +751,7 @@ if (admin) {
 const del = document.createElement("button");
 del.className = "secondary";
 del.style.marginLeft = "8px";
-del.textContent = "Delete";
+del.dataset.action="del"; del.textContent = "Delete";
 del.onclick = async () => {
 if (!confirm("Ye audio delete karna hai?")) return;
 try {
@@ -790,7 +811,7 @@ throw new Error("Sirf audio file select karein: " + f.name);
  const name = Date.now() + "-" + Math.random().toString(36).slice(2,9) + 
 "-" + f.name.replace(/[\/\\]/g, "_");
 status.textContent = "Upload " + (count+1) + "/" + selected.length;
- const {error} = await bucket.upload(name, f, {contentType:f.type || "audio/ mpeg", upsert:false});
+ const {error} = await bucket.upload(name, f, {contentType:f.type || "audio/mpeg", upsert:false});
 if (error) throw error;
 count++;
 }
@@ -807,6 +828,118 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 setTimeout(() => load(session), 0);
 });
 supabaseClient.auth.getSession().then(({data}) => load(data.session));
+})();
+</script>
+
+<style>
+body{padding-bottom:85px}
+.app-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#043d2a;border-top:2px solid #d7b45a;display:flex;justify-content:center;padding:5px 3px max(5px,env(safe-area-inset-bottom));box-shadow:0 -3px 12px #0002}
+.app-nav button{background:transparent;color:#fff;flex:1;max-width:125px;min-width:0;padding:6px 2px;font:11px Arial,sans-serif;border-radius:8px;display:flex;align-items:center;flex-direction:column;gap:3px}
+.app-nav button.active{background:#d7b45a;color:#043d2a}
+.app-nav .symbol{font-size:21px;line-height:1.2}
+.app-page[hidden]{display:none!important}
+.home-hero{padding:24px 16px;text-align:center;background:linear-gradient(135deg,#075b3d,#043d2a);color:#fff;border-radius:18px;border:1px solid #d7b45a}
+.home-hero h2{color:#f5d987}
+.home-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.home-links button{min-height:75px;border:1px solid #d7b45a;background:#fffef9;color:#075b3d}
+#reviewRating,#reviewText{font:16px Arial,sans-serif;border:1px solid #d6c794;border-radius:8px}
+#reviewList p{overflow-wrap:anywhere}
+</style>
+<script>
+(()=>{
+const main=document.querySelector("main");
+const sections=[...main.querySelectorAll(":scope > section")];
+const langSec=sections[0], book=sections[1], readerSec=document.getElementById("readerCard");
+const account=sections.find(x=>x.querySelector("#readerEmail"));
+const reset=document.getElementById("resetCard");
+const author=sections.find(x=>x.querySelector("b"));
+const admin=document.getElementById("adminCard");
+const audio=document.getElementById("audioCard");
+const review=document.getElementById("reviewRating").closest("section");
+const pages={home:[],books:[book,readerSec],audio:[audio],account:[account,reset],admin:[admin],reviews:[review]};
+const containers={};
+for(const [id,els] of Object.entries(pages)){
+ const el=document.createElement("div");el.className="app-page";el.id="page-"+id;el.hidden=true;main.append(el);containers[id]=el;
+ els.forEach(x=>el.append(x));
+}
+containers.home.append(langSec,author);
+const hero=document.createElement("div");hero.className="home-hero";
+hero.innerHTML='<h2>Noor-e-Bakshish</h2><p id="homeIntro"></p>';
+containers.home.prepend(hero);
+const links=document.createElement("div");links.className="home-links";containers.home.insertBefore(links,langSec);
+const nav=document.createElement("nav");nav.className="app-nav";nav.setAttribute("aria-label","App navigation");document.body.append(nav);
+const words={
+en:{home:"Home",books:"Book Library",audio:"Audio Library",account:"Account",admin:"Admin",reviews:"Rating & Reviews",intro:"Read Naat and Manqabat or listen to audio.",review:"Book Review",public:"Public Reviews",submit:"Submit Review",reviewph:"Write your review...",audioTitle:"Naat Audio Library",audioIntro:"Log in to listen to Naat.",search:"Search Naat...",upload:"Upload Audio",audioAdmin:"Admin – Audio Upload",multi:"Select multiple audio files.",count:"Uploaded audio",save:"Save",play:"Play",del:"Delete",edit:"Edit Review",delReview:"Delete Review"},
+hi:{home:"होम",books:"किताब लाइब्रेरी",audio:"ऑडियो लाइब्रेरी",account:"खाता",admin:"एडमिन",reviews:"रेटिंग और समीक्षा",intro:"नात और मनक़बत पढ़ें या ऑडियो सुनें।",review:"किताब की समीक्षा",public:"सार्वजनिक समीक्षाएं",submit:"समीक्षा भेजें",reviewph:"अपनी समीक्षा लिखें...",audioTitle:"नात ऑडियो लाइब्रेरी",audioIntro:"नात सुनने के लिए लॉगिन करें।",search:"नात खोजें...",upload:"ऑडियो अपलोड करें",audioAdmin:"एडमिन – ऑडियो अपलोड",multi:"कई ऑडियो फ़ाइलें चुनें।",count:"अपलोड किए गए ऑडियो",save:"सेव करें",play:"चलाएं",del:"हटाएं",edit:"समीक्षा बदलें",delReview:"समीक्षा हटाएं"},
+ur:{home:"ہوم",books:"کتاب لائبریری",audio:"آڈیو لائبریری",account:"اکاؤنٹ",admin:"ایڈمن",reviews:"ریٹنگ اور تبصرے",intro:"نعت اور منقبت پڑھیں یا آڈیو سنیں۔",review:"کتاب پر تبصرہ",public:"عوامی تبصرے",submit:"تبصرہ بھیجیں",reviewph:"اپنا تبصرہ لکھیں...",audioTitle:"نعت آڈیو لائبریری",audioIntro:"نعت سننے کے لیے لاگ ان کریں۔",search:"نعت تلاش کریں...",upload:"آڈیو اپ لوڈ کریں",audioAdmin:"ایڈمن – آڈیو اپ لوڈ",multi:"کئی آڈیو فائلیں منتخب کریں۔",count:"اپ لوڈ شدہ آڈیو",save:"محفوظ کریں",play:"چلائیں",del:"ہٹائیں",edit:"تبصرہ بدلیں",delReview:"تبصرہ حذف کریں"},
+hinglish:{home:"Home",books:"Kitab Library",audio:"Audio Library",account:"Account",admin:"Admin",reviews:"Rating & Reviews",intro:"Naat aur Manqabat padhein ya audio sunein.",review:"Book Review",public:"Public Reviews",submit:"Review Submit Karein",reviewph:"Apna review likhein...",audioTitle:"Naat Audio Library",audioIntro:"Naat sunne ke liye login karein.",search:"Naat search karein...",upload:"Audio Upload Karein",audioAdmin:"Admin – Audio Upload",multi:"Ek saath kai audio select karein.",count:"Uploaded Audio",save:"Save",play:"Play",del:"Delete",edit:"Review Edit Karein",delReview:"Review Delete Karein"}
+};
+let lang=localStorage.getItem("appLanguage")||"en", current="home", isAdmin=false;
+const icons={home:"⌂",books:"▤",audio:"♫",account:"♙",admin:"⚙",reviews:"★"};
+const w=()=>words[lang]||words.en;
+function show(id){
+ if(id==="admin"&&!isAdmin) id="account";
+ current=id;Object.entries(containers).forEach(([k,v])=>v.hidden=k!==id);
+ nav.querySelectorAll("button").forEach(b=>{b.classList.toggle("active",b.dataset.page===id);b.setAttribute("aria-current",b.dataset.page===id?"page":"false");});
+ window.scrollTo(0,0);
+}
+function makeButton(id,navMode){
+ const b=document.createElement("button");b.type="button";b.dataset.page=id;
+ if(navMode){const icon=document.createElement("span");icon.className="symbol";icon.textContent=icons[id];b.append(icon);}
+ const label=document.createElement("span");label.textContent=w()[id];b.append(label);b.onclick=()=>show(id);return b;
+}
+function navRender(){
+ nav.replaceChildren();
+ ["home","books","audio","account",...(isAdmin?["admin"]:[]),"reviews"].forEach(id=>nav.append(makeButton(id,true)));
+ links.replaceChildren();["books","audio","account","reviews"].forEach(id=>links.append(makeButton(id,false)));
+ nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.page===current));
+}
+
+const audioAdmin=document.getElementById("audioAdmin");
+admin.append(audioAdmin);
+const adminAudioList=document.createElement("div");admin.append(adminAudioList);
+const adminPdfCount=document.createElement("p");admin.append(adminPdfCount);
+function syncAudio(){
+ const t=w();const rows=[...document.querySelectorAll("#audioList > div")];
+ adminAudioList.replaceChildren();
+ const h=document.createElement("h3");h.textContent=t.count+" ("+rows.length+")";adminAudioList.append(h);
+ rows.forEach(row=>{const p=document.createElement("p");p.textContent=row.querySelector("p")?.textContent||"";
+ const del=row.querySelector('[data-action="del"]');if(del){const b=document.createElement("button");b.textContent=t.del;b.onclick=()=>del.click();p.append(" ",b);}adminAudioList.append(p);});
+}
+new MutationObserver(syncAudio).observe(document.getElementById("audioList"),{childList:true});
+async function pdfCount(){
+ try{const {data:{session}}=await supabaseClient.auth.getSession();if(session?.user?.id!==ADMIN_UID)return;
+ const {data,error}=await supabaseClient.storage.from("naat-books").list("books",{search:"main.pdf"});
+ if(error)throw error;adminPdfCount.textContent="PDF: "+(data||[]).filter(f=>f.name==="main.pdf").length;
+ }catch(e){adminPdfCount.textContent=e.message;}
+}
+document.getElementById("uploadBtn").addEventListener("click",()=>setTimeout(pdfCount,2000));
+document.getElementById("removeBtn").addEventListener("click",()=>setTimeout(pdfCount,2000));
+supabaseClient.auth.onAuthStateChange(()=>setTimeout(pdfCount,0));
+const oldChange=changeLanguage;
+changeLanguage=function(l){
+ oldChange(l);lang=l;const t=w();
+ document.getElementById("homeIntro").textContent=t.intro;
+ review.querySelector("h2").textContent=t.review;
+ review.querySelector("h3").textContent=t.public;
+ document.getElementById("submitReview").textContent=t.submit;
+ document.getElementById("reviewText").placeholder=t.reviewph;
+ audio.querySelector("h2").textContent=t.audioTitle;
+ audio.querySelector("p").textContent=t.audioIntro;
+ document.getElementById("audioSearch").placeholder=t.search;
+ document.getElementById("audioAdmin").querySelector("h3").textContent=t.audioAdmin;
+ document.getElementById("audioAdmin").querySelector("p").textContent=t.multi;
+ document.getElementById("audioUpload").textContent=t.upload;
+ document.getElementById("uploadBtn").textContent=t.save;
+ navRender();syncAudio();
+ document.querySelectorAll("#audioList button").forEach(b=>{if(b.dataset.action)b.textContent=t[b.dataset.action];});
+ document.querySelectorAll("#reviewList button").forEach(b=>{if(b.dataset.action)b.textContent=t[b.dataset.action];});
+};
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ isAdmin=session?.user?.id===ADMIN_UID;
+ setTimeout(()=>{navRender();if(!isAdmin&&current==="admin")show("account");},0);
+});
+changeLanguage(lang);show("home");
 })();
 </script>
 </body></html>
