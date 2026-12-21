@@ -942,4 +942,32 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
 changeLanguage(lang);show("home");
 })();
 </script>
+<style>
+#entryGate{position:fixed;inset:0;z-index:1000;overflow:auto;background:radial-gradient(ellipse at top,#14754f,#043d2a 70%);color:#fff;padding:24px 14px;display:flex;align-items:center;flex-direction:column;gap:10px}
+#entryGate[hidden]{display:none!important}#entryGate .entryBrand{text-align:center;color:#f5d987;margin:18px 0}#entryGate .card{width:min(100%,460px);margin:4px 0;color:#183329}#entryGate button{border:1px solid #d7b45a}#entryGate .active{background:#d7b45a;color:#043d2a}body.entryLocked{overflow:hidden}
+</style>
+<script>
+(()=>{
+const gate=document.createElement('div');gate.id='entryGate';gate.innerHTML='<div class="entryBrand"><div style="font-size:36px">۞</div><h1>Noor-e-Bakshish</h1><p>Naat-o-Manqabat Digital Library</p></div>';document.body.append(gate);
+const language=document.getElementById('languageBoxes').closest('section');
+const account=document.getElementById('readerEmail').closest('section');
+const langPlace=document.createComment('language');language.before(langPlace);
+const accPlace=document.createComment('account');account.before(accPlace);
+let selected=false, signed=false;
+const next=document.createElement('button');next.type='button';next.textContent='Continue';language.append(next);
+const labels={en:'Continue',hi:'आगे बढ़ें',ur:'آگے بڑھیں',hinglish:'Aage Badhein'};
+function loginStep(){selected=true;language.hidden=true;account.hidden=false;gate.append(account);}
+next.onclick=loginStep;
+const back=document.createElement('button');back.type='button';back.textContent='←';back.setAttribute('aria-label','Change language');account.append(back);back.onclick=()=>{selected=false;account.hidden=true;language.hidden=false;};
+document.querySelectorAll('#languageBoxes button').forEach(b=>b.addEventListener('click',()=>{next.textContent=labels[b.dataset.lang];}));
+function lock(){signed=false;gate.hidden=false;document.body.classList.add('entryLocked');language.hidden=false;account.hidden=true;gate.append(language,account);selected=false;}
+function unlock(){signed=true;gate.hidden=true;document.body.classList.remove('entryLocked');langPlace.after(language);accPlace.after(account);language.hidden=false;account.hidden=false;}
+lock();
+if(typeof supabaseClient!=='undefined'){
+ supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='PASSWORD_RECOVERY'){gate.hidden=true;document.body.classList.remove('entryLocked');langPlace.after(language);accPlace.after(account);language.hidden=false;account.hidden=false;return;}if(session){unlock();}else if(signed){lock();}},0);});
+ supabaseClient.auth.getSession().then(({data})=>{if(data.session)unlock();}).catch(()=>{});
+}
+})();
+</script>
+
 </body></html>
