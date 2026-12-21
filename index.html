@@ -8,527 +8,542 @@
 <link rel="manifest" href="manifest.json">
 <style>
 :root{--green:#075b3d;--deep:#043d2a;--gold:#d7b45a;--cream:#fffaf0}
-*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#183329;font-family:Georgia,serif}
-header{background:linear-gradient(140deg,var(--deep),var(--green));color:white;padding:30px 20px 26px;text-align:center;border-bottom:4px solid var(--gold)}
-header .orn{color:var(--gold);font-size:24px;letter-spacing:7px}h1{margin:9px 0 5px;font-size:29px;color:#f5d987}header p{margin:5px 0;color:#e5eee9;font:14px Arial,sans-serif}
-main{max-width:760px;margin:22px auto;padding:0 15px}.card{background:white;border:1px solid #e2e9e3;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 14px #173d2b0d}
-h2{color:var(--green);margin:0 0 12px;font-size:20px}.muted{color:#66756c;font:13px Arial,sans-serif;line-height:1.5}
-button,.filebtn{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font: bold 14px Arial,sans-serif}
-button.secondary{background:#f4edda;color:#5b4612;border:1px solid #e4d29c}
-button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap}
-input[type=password],input[type=text],input[type=file]{width:100%;margin:8px 0 12px;padding:11px;border:1px solid #cbd8ce;border-radius:9px}
-#reader{width:100%;height:70vh;border:1px solid #d6dfd8;border-radius:10px;background:#fafafa}
-.hidden{display:none!important}.tag{display:inline-block;background:#f4edda;color:#705817;border-radius:30px;padding:5px 10px;font:12px Arial,sans-serif}
-footer{text-align:center;color:#78857d;font:12px Arial,sans-serif;padding:22px}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#183329;font-family:Georgia,serif}
+header{background:linear-gradient(140deg,var(--deep),var(--
+green));color:white;padding:30px 20px 26px;text-align:center;border-
+bottom:4px solid var(--gold)}
+header .orn{color:var(--gold);font-size:24px;letter-spacing:7px}h1{margin:9px 
+0 5px;font-size:29px;color:#f5d987}header p{margin:5px 
+0;color:#e5eee9;font:14px Arial,sans-serif}
+main{max-width:760px;margin:22px auto;padding:0 
+15px}.card{background:white;border:1px solid #e2e9e3;border-
+radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 14px #173d2b0d}
+h2{color:var(--green);margin:0 0 12px;font-
+size:20px}.muted{color:#66756c;font:13px Arial,sans-serif;line-height:1.5}
+button,.filebtn{background:var(--green);color:white;border:0;border-
+radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font: bold 14px 
+Arial,sans-serif}
+button.secondary{background:#f4edda;color:#5b4612;border:1px solid 
+#e4d29c}
+button:disabled{opacity:.45;cursor:not-
+allowed}.actions{display:flex;gap:10px;flex-wrap:wrap}
+input[type=password],input[type=text],input[type=file]{width:100%;margin:8px 
+0 12px;padding:11px;border:1px solid #cbd8ce;border-radius:9px}
+#reader{width:100%;height:70vh;border:1px solid #d6dfd8;border-
+radius:10px;background:#fafafa}
+.hidden{display:none!important}.tag{display:inline-
+block;background:#f4edda;color:#705817;border-radius:30px;padding:5px 
+10px;font:12px Arial,sans-serif}
+footer{text-align:center;color:#78857d;font:12px Arial,sans-
+serif;padding:22px}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/
+pdf.min.js"></script>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/
+ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 </script>
 </head>
 <body>
 <header>
- <div class="orn">✦ ۞ ✦</div>
- <h1>Noor-e-Bakshish</h1>
- <p>Naat-o-Manqabat Digital Library</p>
- <p>By Mohammed Farhan Raza Qadri</p>
+<div class="orn"> ۞ </div>
+<h1>Noor-e-Bakshish</h1>
+<p>Naat-o-Manqabat Digital Library</p>
+<p>By Mohammed Farhan Raza Qadri</p>
 </header>
 <main>
 <section class="card">
-  <h2 style="text-align:center">Select Language</h2>
-  <div id="languageBoxes" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-    <button data-lang="hi">हिंदी</button>
-    <button data-lang="en">English</button>
-    <button data-lang="ur">اردو</button>
-    <button data-lang="hinglish">Hinglish</button>
-  </div>
+<h2 style="text-align:center">Select Language</h2>
+ <div id="languageBoxes" style="display:grid;grid-template-columns:1fr 
+1fr;gap:12px;">
+<button data-lang="hi">हद</button>
+<button data-lang="en">English</button>
+ <button data-lang="ur"> ودرا> /button>
+<button data-lang="hinglish">Hinglish</button>
+</div>
 </section>
- <section class="card">
-  <span class="tag">Digital Kitaab</span>
-  <h2 style="margin-top:12px">Kitab Padhein</h2>
-  <p id="bookStatus" class="muted">Abhi kitab upload nahi hui hai. Admin PDF upload karega to yahan nazar aayegi.</p>
-  <div class="actions">
-   <button id="readBtn" disabled>Read Book</button>
-   <button id="downloadBtn" class="secondary" disabled>Download PDF</button>
-  </div>
- </section>
- <section id="readerCard" class="card hidden">
-  <div class="actions" style="justify-content:space-between;align-items:center">
-   <h2>PDF Reader</h2><button id="closeReader" class="secondary">Close</button>
-  </div>
+<section class="card">
+<span class="tag">Digital Kitaab</span>
+<h2 style="margin-top:12px">Kitab Padhein</h2>
+ <p id="bookStatus" class="muted">Abhi kitab upload nahi hui hai. Admin 
+PDF upload karega to yahan nazar aayegi.</p>
+<div class="actions">
+<button id="readBtn" disabled>Read Book</button>
+ <button id="downloadBtn" class="secondary" disabled>Download PDF</
+button>
+</div>
+</section>
+<section id="readerCard" class="card hidden">
+ <div class="actions" style="justify-content:space-between;align-
+items:center">
+ <h2>PDF Reader</h2><button id="closeReader" class="secondary">Close</
+button>
+</div>
 <div class="actions" style="gap:8px;margin-bottom:12px">
-  <input id="pdfSearchInput" type="text" placeholder="Naat ya lafz search karein..." style="flex:1;min-width:180px;margin:0">
-  <button type="button" id="pdfSearchBtn">Search</button>
+ <input id="pdfSearchInput" type="text" placeholder="Naat ya lafz search 
+karein..." style="flex:1;min-width:180px;margin:0">
+<button type="button" id="pdfSearchBtn">Search</button>
 </div>
 <p id="pdfSearchStatus" class="muted"></p>
 <div id="pdfSearchResults" class="muted"></div>
 <div id="reader" style="overflow:auto;height:70vh;">
 </div>
-  <p class="muted">Offline reading ke liye PDF is browser/device par save rahegi.</p>
- </section>
- <section class="card">
-  <h2>Reader Account</h2>
-  <p class="muted">Kitab padhne ke liye apna account banayein ya login karein.</p>
-  <input id="readerEmail" type="text" placeholder="Email address">
-  <input id="readerPassword" type="password" placeholder="Password">
-  <div class="actions">
-    <button id="signupBtn">Sign Up</button>
-<button type="button" id="readerLoginBtn" class="secondary">Login</button>
-   <button id="forgotPasswordBtn" class="secondary">Forgot Password</button>
-    <button id="readerLogoutBtn" class="secondary hidden">Logout</button>
-  </div>
-  <p id="authMessage" class="muted"></p>
- </section>
-  <section id="resetCard" class="card hidden">
-  <h2>New Password</h2>
-  <input id="newPassword" type="password" placeholder="Naya password">
-  <button id="resetPasswordBtn">Save Password</button>
-  <p id="resetMessage" class="muted"></p>
-  </section>
- <section class="card">
-  <h2>About Author</h2>
-  <p><b>Mohammed Farhan Raza Qadri</b></p>
-  <p class="muted">Noor-e-Bakshish — Naat aur Manqabat padhne ke liye ek digital library.</p>
- </section>
-<section class="card hidden" id="adminCard">
-  <h2>Admin Panel</h2>
-  <p class="muted">PDF upload, replace aur delete karein.</p>
-  <div id="adminArea">
-    <input id="pdfFile" type="file" accept="application/pdf">
-    <div class="actions">
-      <button id="uploadBtn">Save</button>
-      <button id="removeBtn" class="secondary">Remove PDF</button>
-    </div>
-    <p id="adminMessage" class="muted"></p>
-  </div>
+ <p class="muted">Offline reading ke liye PDF is browser/device par save 
+rahegi.</p>
 </section>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
- <script>
+<section class="card">
+<h2>Reader Account</h2>
+<p class="muted">Kitab padhne ke liye apna account banayein ya login 
+karein.</p>
+<input id="readerEmail" type="text" placeholder="Email address">
+<input id="readerPassword" type="password" placeholder="Password">
+<div class="actions">
+<button id="signupBtn">Sign Up</button>
+<button type="button" id="readerLoginBtn" class="secondary">Login</button>
+ <button id="forgotPasswordBtn" class="secondary">Forgot Password</
+button>
+<button id="readerLogoutBtn" class="secondary hidden">Logout</button>
+</div>
+<p id="authMessage" class="muted"></p>
+</section>
+<section id="resetCard" class="card hidden">
+<h2>New Password</h2>
+<input id="newPassword" type="password" placeholder="Naya password">
+<button id="resetPasswordBtn">Save Password</button>
+<p id="resetMessage" class="muted"></p>
+</section>
+<section class="card">
+<h2>About Author</h2>
+<p><b>Mohammed Farhan Raza Qadri</b></p>
+ <p class="muted">Noor-e-Bakshish — Naat aur Manqabat padhne ke liye ek 
+digital library.</p>
+</section>
+<section class="card hidden" id="adminCard">
+<h2>Admin Panel</h2>
+<p class="muted">PDF upload, replace aur delete karein.</p>
+<div id="adminArea">
+<input id="pdfFile" type="file" accept="application/pdf">
+<div class="actions">
+<button id="uploadBtn">Save</button>
+<button id="removeBtn" class="secondary">Remove PDF</button>
+</div>
+<p id="adminMessage" class="muted"></p>
+</div>
+</section>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></
+script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/
+pdf.min.js"></script>
+<script>
 const SUPABASE_URL = "https://dqzwxhqgqhczavdqoxis.supabase.co";
-const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-
+FWOg_6qeYBgx2";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, 
+SUPABASE_KEY);
 console.log("Supabase connected");
  document.querySelectorAll("#languageBoxes button").forEach(btn => {
-  btn.onclick = () => {
-    localStorage.setItem("appLanguage", btn.dataset.lang);
-    alert("Language selected!");
-  };
+btn.onclick = () => {
+localStorage.setItem("appLanguage", btn.dataset.lang);
+alert("Language selected!");
+};
 });
- document.getElementById("forgotPasswordBtn").onclick = async () => {
-  const email = document.getElementById("readerEmail").value.trim();
-  const msg = document.getElementById("authMessage");
-  if (!email) {
-    msg.textContent = "Pehle apna email likhein.";
-    return;
-  }
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: "https://farhanaftaabshaikh.github.io/noor-e-bakshish/"
-  });
-  msg.textContent = error ? error.message : "Password reset ke liye email check karein.";
+document.getElementById("forgotPasswordBtn").onclick = async () => {
+const email = document.getElementById("readerEmail").value.trim();
+const msg = document.getElementById("authMessage");
+if (!email) {
+msg.textContent = "Pehle apna email likhein.";
+return;
+}
+const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+redirectTo: "https://farhanaftaabshaikh.github.io/noor-e-bakshish/"
+});
+ msg.textContent = error ? error.message : "Password reset ke liye email 
+check karein.";
 };
 const emailInput = document.getElementById("readerEmail");
 const passwordInput = document.getElementById("readerPassword");
 const authMessage = document.getElementById("authMessage");
 document.getElementById("signupBtn").onclick = async () => {
-  const { error } = await supabaseClient.auth.signUp({
-    email: emailInput.value.trim(),
-    password: passwordInput.value
-  });
-  authMessage.textContent = error ? error.message : "Account ban gaya! Email check karein.";
+const { error } = await supabaseClient.auth.signUp({
+email: emailInput.value.trim(),
+password: passwordInput.value
+});
+ authMessage.textContent = error ? error.message : "Account ban gaya! 
+Email check karein.";
 };
 document.getElementById("readerLoginBtn").onclick = async () => {
-  authMessage.textContent = "Login ho raha hai...";
-
-  try {
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email: emailInput.value.trim(),
-      password: passwordInput.value
-    });
-
-    authMessage.textContent = error
-      ? error.message
-      : "Login successful!";
-  } catch (error) {
-    authMessage.textContent = error.message;
-  }
+authMessage.textContent = "Login ho raha hai...";
+try {
+const { error } = await supabaseClient.auth.signInWithPassword({
+email: emailInput.value.trim(),
+password: passwordInput.value
+});
+authMessage.textContent = error
+? error.message
+: "Login successful!";
+} catch (error) {
+authMessage.textContent = error.message;
+}
 };
 document.getElementById("readerLogoutBtn").onclick = async () => {
-  const { error } = await supabaseClient.auth.signOut();
-  authMessage.textContent = error ? error.message : "Logout successful!";
+const { error } = await supabaseClient.auth.signOut();
+authMessage.textContent = error ? error.message : "Logout successful!";
 };
- const resetCard = document.getElementById("resetCard");
+const resetCard = document.getElementById("resetCard");
 const resetMessage = document.getElementById("resetMessage");
 supabaseClient.auth.onAuthStateChange((event) => {
-  if (event === "PASSWORD_RECOVERY") {
-    resetCard.classList.remove("hidden");
-  }
+if (event === "PASSWORD_RECOVERY") {
+resetCard.classList.remove("hidden");
+}
 });
 document.getElementById("resetPasswordBtn").onclick = async () => {
-  const password = document.getElementById("newPassword").value;
-
-  const { error } = await supabaseClient.auth.updateUser({
-    password: password
-  });
-  resetMessage.textContent = error
-    ? error.message
-    : "Password change ho gaya!";
+const password = document.getElementById("newPassword").value;
+const { error } = await supabaseClient.auth.updateUser({
+password: password
+});
+resetMessage.textContent = error
+? error.message
+: "Password change ho gaya!";
 };
 const translations = {
-  en: {
-    language: "Select Language",
-    book: "Digital Book",
-    heading: "Read the Book",
-    read: "Read Book",
-    download: "Download PDF",
-    reader: "Reader Account",
-    intro: "Create an account or log in to read the book.",
-    email: "Email address",
-    password: "Password",
-    signup: "Sign Up",
-    login: "Login",
-    logout: "Logout",
-    forgot: "Forgot Password",
-    pdf: "PDF Reader",
-    close: "Close",
-    author: "About Author",
-    bio: "A digital library for reading Naat and Manqabat.",
-    admin: "Admin Panel",
-    adminPass: "Admin password",
-    upload: "Save PDF",
-    remove: "Remove PDF",
-    newPass: "New Password",
-    save: "Save Password",
-    status: "No book has been uploaded yet."
-  },
-  hi: {
-    language: "भाषा चुनें",
-    book: "डिजिटल किताब",
-    heading: "किताब पढ़ें",
-    read: "किताब पढ़ें",
-    download: "PDF डाउनलोड करें",
-    reader: "पाठक खाता",
-    intro: "किताब पढ़ने के लिए खाता बनाएं या लॉगिन करें।",
-    email: "ईमेल पता",
-    password: "पासवर्ड",
-    signup: "खाता बनाएं",
-    login: "लॉगिन",
-    logout: "लॉगआउट",
-    forgot: "पासवर्ड भूल गए?",
-    pdf: "PDF रीडर",
-    close: "बंद करें",
-    author: "लेखक के बारे में",
-    bio: "नात और मनक़बत पढ़ने के लिए एक डिजिटल लाइब्रेरी।",
-    admin: "एडमिन पैनल",
-    adminPass: "एडमिन पासवर्ड",
-    upload: "PDF सेव करें",
-    remove: "PDF हटाएं",
-    newPass: "नया पासवर्ड",
-    save: "पासवर्ड सेव करें",
-    status: "अभी कोई किताब अपलोड नहीं हुई है।"
-  },
-  ur: {
-    language: "زبان منتخب کریں",
-    book: "ڈیجیٹل کتاب",
-    heading: "کتاب پڑھیں",
-    read: "کتاب پڑھیں",
-    download: "پی ڈی ایف ڈاؤن لوڈ کریں",
-    reader: "قاری کا اکاؤنٹ",
-    intro: "کتاب پڑھنے کے لیے اکاؤنٹ بنائیں یا لاگ ان کریں۔",
-    email: "ای میل پتہ",
-    password: "پاس ورڈ",
-    signup: "اکاؤنٹ بنائیں",
-    login: "لاگ ان",
-    logout: "لاگ آؤٹ",
-    forgot: "پاس ورڈ بھول گئے؟",
-    pdf: "پی ڈی ایف ریڈر",
-    close: "بند کریں",
-    author: "مصنف کے بارے میں",
-    bio: "نعت اور منقبت پڑھنے کے لیے ایک ڈیجیٹل لائبریری۔",
-    admin: "ایڈمن پینل",
-    adminPass: "ایڈمن پاس ورڈ",
-    upload: "پی ڈی ایف محفوظ کریں",
-    remove: "پی ڈی ایف ہٹائیں",
-    newPass: "نیا پاس ورڈ",
-    save: "پاس ورڈ محفوظ کریں",
-    status: "ابھی کوئی کتاب اپ لوڈ نہیں ہوئی ہے۔"
-  },
-  hinglish: {
-    language: "Language Chunein",
-    book: "Digital Kitab",
-    heading: "Kitab Padhein",
-    read: "Kitab Padhein",
-    download: "PDF Download Karein",
-    reader: "Reader Account",
-    intro: "Kitab padhne ke liye account banayein ya login karein.",
-    email: "Email Address",
-    password: "Password",
-    signup: "Account Banayein",
-    login: "Login",
-    logout: "Logout",
-    forgot: "Password Bhool Gaye?",
-    pdf: "PDF Reader",
-    close: "Band Karein",
-    author: "Author Ke Baare Mein",
-    bio: "Naat aur Manqabat padhne ke liye ek digital library.",
-    admin: "Admin Panel",
-    adminPass: "Admin Password",
-    upload: "PDF Save Karein",
-    remove: "PDF Hatayein",
-    newPass: "Naya Password",
-    save: "Password Save Karein",
-    status: "Abhi koi kitab upload nahi hui hai."
-  }
+en: {
+language: "Select Language",
+book: "Digital Book",
+heading: "Read the Book",
+read: "Read Book",
+download: "Download PDF",
+reader: "Reader Account",
+intro: "Create an account or log in to read the book.",
+email: "Email address",
+password: "Password",
+signup: "Sign Up",
+login: "Login",
+logout: "Logout",
+forgot: "Forgot Password",
+pdf: "PDF Reader",
+close: "Close",
+author: "About Author",
+bio: "A digital library for reading Naat and Manqabat.",
+admin: "Admin Panel",
+adminPass: "Admin password",
+upload: "Save PDF",
+remove: "Remove PDF",
+newPass: "New Password",
+save: "Save Password",
+status: "No book has been uploaded yet."
+},
+hi: {
+language: "भाषा चुन",
+ book: "
+डजटल 
+कताब",
+heading: "
+कताब पढ़",
+read: "
+कताब पढ़",
+download: "PDF डाउनलोड कर",
+reader: "पाठक खाता",
+intro: "
+कताब पढ़नेकेलए खाता बनाएंया लॉ
+गन कर।",
+email: "ईमेल पता",
+password: "पासवड)",
+signup: "खाता बनाएं",
+login: "लॉ
+गन",
+logout: "लॉगआउट",
+forgot: "पासवड)भूल गए?",
+pdf: "PDF रीडर",
+close: "बंद कर",
+author: "लेखक केबारेम",
+bio: "नात और मनक़बत पढ़नेकेलए एक 
+डजटल लाइ0ेरी।",
+admin: "एड1मन पैनल",
+adminPass: "एड1मन पासवड)",
+upload: "PDF सेव कर",
+remove: "PDF हटाएं",
+newPass: "नया पासवड)",
+save: "पासवड)सेव कर",
+status: "अभी कोई 
+कताब अपलोड नह4 5ई है।"
+},
+ur: {
+," نابز بختنم ںیرک " :language 
+," لٹیجیڈ باتک " :book 
+," باتک ںیھڑپ " :heading 
+," باتک ںیھڑپ " :read 
+," یپ یڈ فیا نؤاڈ ڈول ںیرک " :download 
+," یراق اک ٹنؤاکا " :reader 
+," باتک ےنھڑپ ےک ےیل ٹنؤاکا ںیئانب ای گلا نا ۔ںیرک " :intro 
+," یا لیم ہتپ " :email 
+," ساپ ڈرو " :password 
+," ٹنؤاکا ںیئانب " :signup 
+," گلا نا " :login 
+," گلا ٹؤآ " :logout 
+," ساپ ڈرو لوھب ؟ےئگ " :forgot 
+," یپ یڈ فیا رڈیر " :pdf 
+," دنب ںیرک " :close 
+," فنصم ےک ےراب ںیم " :author 
+," تعن روا تبقنم ےنھڑپ ےک ےیل کیا لٹیجیڈ ۔یریربئلا " :bio 
+," نمڈیا لنیپ " :admin 
+," نمڈیا ساپ ڈرو " :adminPass 
+," یپ یڈ فیا ظوفحم ںیرک " :upload 
+," یپ یڈ فیا ںیئاٹہ " :remove 
+," این ساپ ڈرو " :newPass 
+," ساپ ڈرو ظوفحم ںیرک " :save
+" یھبا یئوک باتک پا ڈول ںیہن یئوہ ۔ےہ " :status 
+},
+hinglish: {
+language: "Language Chunein",
+book: "Digital Kitab",
+heading: "Kitab Padhein",
+read: "Kitab Padhein",
+download: "PDF Download Karein",
+reader: "Reader Account",
+intro: "Kitab padhne ke liye account banayein ya login karein.",
+email: "Email Address",
+password: "Password",
+signup: "Account Banayein",
+login: "Login",
+logout: "Logout",
+forgot: "Password Bhool Gaye?",
+pdf: "PDF Reader",
+close: "Band Karein",
+author: "Author Ke Baare Mein",
+bio: "Naat aur Manqabat padhne ke liye ek digital library.",
+admin: "Admin Panel",
+adminPass: "Admin Password",
+upload: "PDF Save Karein",
+remove: "PDF Hatayein",
+newPass: "Naya Password",
+save: "Password Save Karein",
+status: "Abhi koi kitab upload nahi hui hai."
+}
 };
 function changeLanguage(lang) {
-  const t = translations[lang] || translations.en;
-  const setText = (selector, value) => {
-    const el = document.querySelector(selector);
-    if (el) el.textContent = value;
-  };
-  const setPlaceholder = (id, value) => {
-    const el = document.getElementById(id);
-    if (el) el.placeholder = value;
-  };
-  const langTitle = document.querySelector("#languageBoxes")
-    ?.parentElement.querySelector("h2");
-  if (langTitle) langTitle.textContent = t.language;
-  setText(".tag", t.book);
-  setText("#bookStatus", t.status);
-  const bookHeading = document.querySelector("#bookStatus")
-    ?.previousElementSibling;
-  if (bookHeading) bookHeading.textContent = t.heading;
-  const reader = document.getElementById("readerEmail")
-    ?.closest("section");
-  if (reader) {
-    const heading = reader.querySelector("h2");
-    if (heading) heading.textContent = t.reader;
-    const intro = reader.querySelector("p");
-    if (intro) intro.textContent = t.intro;
-  }
-  const labels = {
-    readBtn: t.read,
-    downloadBtn: t.download,
-    signupBtn: t.signup,
-    readerLoginBtn: t.login,
-    readerLogoutBtn: t.logout,
-    forgotPasswordBtn: t.forgot,
-    closeReader: t.close,
-    uploadBtn: t.upload,
-    removeBtn: t.remove,
-    resetPasswordBtn: t.save
-  };
-  Object.entries(labels).forEach(([id, value]) => {
-    setText("#" + id, value);
-  });
-  setText("#readerCard h2", t.pdf);
-  setText("#resetCard h2", t.newPass);
-  setText("label[for='adminPass']", t.adminPass);
-  document.querySelectorAll("main section").forEach(section => {
-    const h = section.querySelector("h2");
-    if (!h) return;
-    if (section.querySelector("#adminPass")) {
-      h.textContent = t.admin;
-    }
-    if (section.querySelector("b") &&
-        !section.querySelector("#adminPass")) {
-      h.textContent = t.author;
-      const bio = section.querySelector(".muted");
-      if (bio) bio.textContent = t.bio;
-    }
-  });
-  setPlaceholder("readerEmail", t.email);
-  setPlaceholder("readerPassword", t.password);
-  setPlaceholder("adminPass", t.adminPass);
-  setPlaceholder("newPassword", t.newPass);
-  document.documentElement.lang =
-    lang === "hinglish" ? "hi-Latn" : lang;
+const t = translations[lang] || translations.en;
+const setText = (selector, value) => {
+const el = document.querySelector(selector);
+if (el) el.textContent = value;
+};
+const setPlaceholder = (id, value) => {
+const el = document.getElementById(id);
+if (el) el.placeholder = value;
+};
+const langTitle = document.querySelector("#languageBoxes")
+?.parentElement.querySelector("h2");
+if (langTitle) langTitle.textContent = t.language;
+setText(".tag", t.book);
+setText("#bookStatus", t.status);
+const bookHeading = document.querySelector("#bookStatus")
+?.previousElementSibling;
+if (bookHeading) bookHeading.textContent = t.heading;
+const reader = document.getElementById("readerEmail")
+?.closest("section");
+if (reader) {
+const heading = reader.querySelector("h2");
+if (heading) heading.textContent = t.reader;
+const intro = reader.querySelector("p");
+if (intro) intro.textContent = t.intro;
+}
+const labels = {
+readBtn: t.read,
+downloadBtn: t.download,
+signupBtn: t.signup,
+readerLoginBtn: t.login,
+readerLogoutBtn: t.logout,
+forgotPasswordBtn: t.forgot,
+closeReader: t.close,
+uploadBtn: t.upload,
+removeBtn: t.remove,
+resetPasswordBtn: t.save
+};
+Object.entries(labels).forEach(([id, value]) => {
+setText("#" + id, value);
+});
+setText("#readerCard h2", t.pdf);
+setText("#resetCard h2", t.newPass);
+setText("label[for='adminPass']", t.adminPass);
+document.querySelectorAll("main section").forEach(section => {
+const h = section.querySelector("h2");
+if (!h) return;
+if (section.querySelector("#adminPass")) {
+h.textContent = t.admin;
+}
+if (section.querySelector("b") &&
+!section.querySelector("#adminPass")) {
+h.textContent = t.author;
+const bio = section.querySelector(".muted");
+if (bio) bio.textContent = t.bio;
+}
+});
+setPlaceholder("readerEmail", t.email);
+setPlaceholder("readerPassword", t.password);
+setPlaceholder("adminPass", t.adminPass);
+setPlaceholder("newPassword", t.newPass);
+document.documentElement.lang =
+lang === "hinglish" ? "hi-Latn" : lang;
 }
 document.querySelectorAll("#languageBoxes button").forEach(btn => {
-  btn.onclick = () => {
-    const lang = btn.dataset.lang;
-    localStorage.setItem("appLanguage", lang);
-    changeLanguage(lang);
-  };
+btn.onclick = () => {
+const lang = btn.dataset.lang;
+localStorage.setItem("appLanguage", lang);
+changeLanguage(lang);
+};
 });
 changeLanguage(localStorage.getItem("appLanguage") || "en");
 const ADMIN_UID = "25f5c57c-8652-4ab6-ad54-d769038d75e0";
 function showAdminPanel(session) {
-  const adminCard = document.getElementById("adminCard");
-  const isAdmin = session?.user?.id === ADMIN_UID;
-  adminCard.classList.toggle("hidden", !isAdmin);
+const adminCard = document.getElementById("adminCard");
+const isAdmin = session?.user?.id === ADMIN_UID;
+adminCard.classList.toggle("hidden", !isAdmin);
 }
 supabaseClient.auth.onAuthStateChange((event, session) => {
-  showAdminPanel(session);
+showAdminPanel(session);
 });
- const uploadBtn = document.getElementById("uploadBtn");
+const uploadBtn = document.getElementById("uploadBtn");
 const pdfFile = document.getElementById("pdfFile");
 const adminMessage = document.getElementById("adminMessage");
 uploadBtn.onclick = async () => {
-  const file = pdfFile.files[0];
-  if (!file) {
-    adminMessage.textContent = "Pehle PDF select karein.";
-    return;
-  }
-  if (!file.name.toLowerCase().endsWith(".pdf")) {
-  adminMessage.textContent = "Sirf PDF file upload karein.";
-  return;
+const file = pdfFile.files[0];
+if (!file) {
+adminMessage.textContent = "Pehle PDF select karein.";
+return;
 }
-  uploadBtn.disabled = true;
-  adminMessage.textContent = "PDF upload ho rahi hai...";
-  try {
-    const { data: sessionData } =
-      await supabaseClient.auth.getSession();
-    const session = sessionData.session;
-    if (!session || session.user.id !== ADMIN_UID) {
-      throw new Error("Admin login zaroori hai.");
-    }
-    const { error } = await supabaseClient
-      .storage
-      .from("naat-books")
-      .upload("books/main.pdf", file, {
-        upsert: true,
-        contentType: "application/pdf"
-      });
-    if (error) throw error;
-    adminMessage.textContent = "PDF successfully save ho gayi!";
-  } catch (error) {
-    adminMessage.textContent = "Error: " + error.message;
-  } finally {
-    uploadBtn.disabled = false;
-  }
+if (!file.name.toLowerCase().endsWith(".pdf")) {
+adminMessage.textContent = "Sirf PDF file upload karein.";
+return;
+}
+uploadBtn.disabled = true;
+adminMessage.textContent = "PDF upload ho rahi hai...";
+try {
+const { data: sessionData } =
+await supabaseClient.auth.getSession();
+const session = sessionData.session;
+if (!session || session.user.id !== ADMIN_UID) {
+throw new Error("Admin login zaroori hai.");
+}
+const { error } = await supabaseClient
+.storage
+.from("naat-books")
+.upload("books/main.pdf", file, {
+upsert: true,
+contentType: "application/pdf"
+});
+if (error) throw error;
+adminMessage.textContent = "PDF successfully save ho gayi!";
+} catch (error) {
+adminMessage.textContent = "Error: " + error.message;
+} finally {
+uploadBtn.disabled = false;
+}
 };
- document.getElementById("removeBtn").onclick = async () => {
-  const removeBtn = document.getElementById("removeBtn");
-
-  if (!confirm("Kya aap PDF remove karna chahte hain?")) {
-    return;
-  }
-
-  removeBtn.disabled = true;
-  adminMessage.textContent = "PDF remove ho rahi hai...";
-
-  try {
-    const { data: sessionData } =
-      await supabaseClient.auth.getSession();
-
-    const session = sessionData.session;
-
-    if (!session || session.user.id !== ADMIN_UID) {
-      throw new Error("Admin login zaroori hai.");
-    }
-    const { error } = await supabaseClient
-      .storage
-      .from("naat-books")
-      .remove(["books/main.pdf"]);
-    if (error) throw error;
-    adminMessage.textContent = "PDF successfully remove ho gayi!";
-    reader.src = "about:blank";
-    readerCard.classList.add("hidden");
-
-  } catch (error) {
-    adminMessage.textContent = "Error: " + error.message;
-  } finally {
-    removeBtn.disabled = false;
-  }
+document.getElementById("removeBtn").onclick = async () => {
+const removeBtn = document.getElementById("removeBtn");
+if (!confirm("Kya aap PDF remove karna chahte hain?")) {
+return;
+}
+removeBtn.disabled = true;
+adminMessage.textContent = "PDF remove ho rahi hai...";
+try {
+const { data: sessionData } =
+await supabaseClient.auth.getSession();
+const session = sessionData.session;
+if (!session || session.user.id !== ADMIN_UID) {
+throw new Error("Admin login zaroori hai.");
+}
+const { error } = await supabaseClient
+.storage
+.from("naat-books")
+.remove(["books/main.pdf"]);
+if (error) throw error;
+adminMessage.textContent = "PDF successfully remove ho gayi!";
+reader.src = "about:blank";
+readerCard.classList.add("hidden");
+} catch (error) {
+adminMessage.textContent = "Error: " + error.message;
+} finally {
+removeBtn.disabled = false;
+}
 };
 const readBtn = document.getElementById("readBtn");
 const downloadBtn = document.getElementById("downloadBtn");
 const bookStatus = document.getElementById("bookStatus");
 const readerCard = document.getElementById("readerCard");
 const reader = document.getElementById("reader");
-
 supabaseClient.auth.onAuthStateChange((event, session) => {
-  readBtn.disabled = !session?.user;
-  downloadBtn.disabled = !session?.user;
+readBtn.disabled = !session?.user;
+downloadBtn.disabled = !session?.user;
 });
-
 async function getBookPDF() {
-  const { data: sessionData } =
-    await supabaseClient.auth.getSession();
-
-  if (!sessionData.session) {
-    throw new Error("Pehle login karein.");
-  }
-
-  const { data, error } = await supabaseClient
-    .storage
-    .from("naat-books")
-    .createSignedUrl("books/main.pdf", 3600);
-
-  if (error) throw error;
-
-  return data.signedUrl;
+const { data: sessionData } =
+await supabaseClient.auth.getSession();
+if (!sessionData.session) {
+throw new Error("Pehle login karein.");
 }
-
+const { data, error } = await supabaseClient
+.storage
+.from("naat-books")
+.createSignedUrl("books/main.pdf", 3600);
+if (error) throw error;
+return data.signedUrl;
+}
 const pdfSearchInput = document.getElementById("pdfSearchInput");
 const pdfSearchBtn = document.getElementById("pdfSearchBtn");
 const pdfSearchStatus = document.getElementById("pdfSearchStatus");
 const pdfSearchResults = document.getElementById("pdfSearchResults");
-
 pdfjsLib.GlobalWorkerOptions.workerSrc =
-  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 pdfSearchBtn.onclick = async () => {
-  const query = pdfSearchInput.value.trim();
-
-  if (!query) {
-    pdfSearchStatus.textContent = "Pehle search word likhein.";
-    return;
-  }
-
-  pdfSearchBtn.disabled = true;
-  pdfSearchStatus.textContent = "PDF mein search ho raha hai...";
-  pdfSearchResults.replaceChildren();
-
-  try {
-    const url = await getBookPDF();
-    const pdf = await pdfjsLib.getDocument(url).promise;
-    let found = 0;
-
-    for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
-      const page = await pdf.getPage(pageNo);
-      const content = await page.getTextContent();
-      const pageText = content.items.map(item => item.str).join(" ");
-
-      const position = pageText.toLowerCase().indexOf(query.toLowerCase());
-
-      if (position !== -1) {
-        found++;
-        const snippet = pageText.slice(
-          Math.max(0, position - 45),
-          position + query.length + 70
-        );
-
-        const result = document.createElement("button");
-        result.type = "button";
-        result.className = "secondary";
-        result.style.display = "block";
-        result.style.width = "100%";
-        result.style.margin = "6px 0";
-        result.textContent = "Page " + pageNo + " — " + snippet;
-
+const query = pdfSearchInput.value.trim();
+if (!query) {
+pdfSearchStatus.textContent = "Pehle search word likhein.";
+return;
+}
+pdfSearchBtn.disabled = true;
+pdfSearchStatus.textContent = "PDF mein search ho raha hai...";
+pdfSearchResults.replaceChildren();
+try {
+const url = await getBookPDF();
+const pdf = await pdfjsLib.getDocument(url).promise;
+let found = 0;
+for (let pageNo = 1; pageNo <= pdf.numPages; pageNo++) {
+const page = await pdf.getPage(pageNo);
+const content = await page.getTextContent();
+const pageText = content.items.map(item => item.str).join(" ");
+const position = pageText.toLowerCase().indexOf(query.toLowerCase());
+if (position !== -1) {
+found++;
+const snippet = pageText.slice(
+Math.max(0, position - 45),
+position + query.length + 70
+);
+const result = document.createElement("button");
+result.type = "button";
+result.className = "secondary";
+result.style.display = "block";
+result.style.width = "100%";
+result.style.margin = "6px 0";
+result.textContent = "Page " + pageNo + " — " + snippet;
 result.onclick = async () => {
-  try {
-    await showPDFPage(url, pageNo);
-  } catch (error) {
-    pdfSearchStatus.textContent = error.message;
-  }
+try {
+await showPDFPage(url, pageNo);
+} catch (error) {
+pdfSearchStatus.textContent = error.message;
+}
 };
-
-        pdfSearchResults.appendChild(result);
-      }
-    }
-
-    pdfSearchStatus.textContent = found
-      ? found + " page(s) par lafz mila."
-      : "Ye lafz PDF mein nahi mila.";
-
-  } catch (error) {
-    pdfSearchStatus.textContent = "Error: " + error.message;
-  } finally {
-    pdfSearchBtn.disabled = false;
-  }
+pdfSearchResults.appendChild(result);
+}
+}
+pdfSearchStatus.textContent = found
+? found + " page(s) par lafz mila."
+: "Ye lafz PDF mein nahi mila.";
+} catch (error) {
+pdfSearchStatus.textContent = "Error: " + error.message;
+} finally {
+pdfSearchBtn.disabled = false;
+}
 };
 let currentPDF = null;
 let currentURL = "";
@@ -545,164 +560,144 @@ nextPageBtn.textContent = "Next";
 pageControls.append(prevPageBtn, pageNumber, nextPageBtn);
 reader.before(pageControls);
 async function showPDFPage(url, pageNo) {
-  const version = ++renderVersion;
-  if (!currentPDF || currentURL !== url) {
-    currentPDF = await pdfjsLib.getDocument(url).promise;
-    currentURL = url;
-  }
-  if (version !== renderVersion) return;
-  const pdf = currentPDF;
-  const page = await pdf.getPage(pageNo);
-  const viewport = page.getViewport({ scale: 2 });
+const version = ++renderVersion;
+if (!currentPDF || currentURL !== url) {
+currentPDF = await pdfjsLib.getDocument(url).promise;
+currentURL = url;
+}
+if (version !== renderVersion) return;
+const pdf = currentPDF;
+const page = await pdf.getPage(pageNo);
+const viewport = page.getViewport({ scale: 2 });
 const canvas = document.createElement("canvas");
-  canvas.width = viewport.width;
-  canvas.height = viewport.height;
-  canvas.style.width = "100%";
-  canvas.style.height = "auto";
-  await page.render({
-    canvasContext: canvas.getContext("2d"),
-    viewport
-  }).promise;
-  if (version !== renderVersion) return;
-  currentPage = pageNo;
-  reader.replaceChildren(canvas);
-  reader.scrollTop = 0;
-  pageNumber.textContent = pageNo + " / " + pdf.numPages;
-  prevPageBtn.disabled = pageNo <= 1;
-  nextPageBtn.disabled = pageNo >= pdf.numPages;
-  readerCard.classList.remove("hidden");
+canvas.width = viewport.width;
+canvas.height = viewport.height;
+canvas.style.width = "100%";
+canvas.style.height = "auto";
+await page.render({
+canvasContext: canvas.getContext("2d"),
+viewport
+}).promise;
+if (version !== renderVersion) return;
+currentPage = pageNo;
+reader.replaceChildren(canvas);
+reader.scrollTop = 0;
+pageNumber.textContent = pageNo + " / " + pdf.numPages;
+prevPageBtn.disabled = pageNo <= 1;
+nextPageBtn.disabled = pageNo >= pdf.numPages;
+readerCard.classList.remove("hidden");
 }
 prevPageBtn.onclick = async () => {
-  if (currentPage > 1) {
-    await showPDFPage(currentURL, currentPage - 1);
-  }
+if (currentPage > 1) {
+await showPDFPage(currentURL, currentPage - 1);
+}
 };
 nextPageBtn.onclick = async () => {
-  if (currentPDF && currentPage < currentPDF.numPages) {
-    await showPDFPage(currentURL, currentPage + 1);
-  }
+if (currentPDF && currentPage < currentPDF.numPages) {
+await showPDFPage(currentURL, currentPage + 1);
+}
 };
 readBtn.onclick = async () => {
-  bookStatus.textContent = "PDF load ho rahi hai...";
-  readBtn.disabled = true;
-  try {
-    const url = await getBookPDF();
-   readerCard.classList.remove("hidden");
-    reader.textContent = "PDF load ho rahi hai...";
-    await showPDFPage(url, 1);
-    bookStatus.textContent = "Book open ho gayi!";
-    readerCard.scrollIntoView({ behavior: "smooth" });
-  } catch (error) {
-    bookStatus.textContent = "Error: " + error.message;
-    readerCard.classList.add("hidden");
-  } finally {
-    readBtn.disabled = false;
-  }
+bookStatus.textContent = "PDF load ho rahi hai...";
+readBtn.disabled = true;
+try {
+const url = await getBookPDF();
+readerCard.classList.remove("hidden");
+reader.textContent = "PDF load ho rahi hai...";
+await showPDFPage(url, 1);
+bookStatus.textContent = "Book open ho gayi!";
+readerCard.scrollIntoView({ behavior: "smooth" });
+} catch (error) {
+bookStatus.textContent = "Error: " + error.message;
+readerCard.classList.add("hidden");
+} finally {
+readBtn.disabled = false;
+}
 }
 downloadBtn.onclick = async () => {
-  try {
-    downloadBtn.disabled = true;
-    bookStatus.textContent = "PDF download ho rahi hai...";
-
-    const url = await getBookPDF();
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error("PDF download nahi ho payi.");
-    }
-
-    const blob = await response.blob();
-    const blobUrl = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = blobUrl;
-    link.download = "Noor-e-Bakshish.pdf";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-
-    bookStatus.textContent = "PDF download shuru ho gayi!";
-  } catch (error) {
-    bookStatus.textContent = "Error: " + error.message;
-  } finally {
-    downloadBtn.disabled = false;
-  }
+try {
+downloadBtn.disabled = true;
+bookStatus.textContent = "PDF download ho rahi hai...";
+const url = await getBookPDF();
+const response = await fetch(url);
+if (!response.ok) {
+throw new Error("PDF download nahi ho payi.");
+}
+const blob = await response.blob();
+const blobUrl = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = blobUrl;
+link.download = "Noor-e-Bakshish.pdf";
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+bookStatus.textContent = "PDF download shuru ho gayi!";
+} catch (error) {
+bookStatus.textContent = "Error: " + error.message;
+} finally {
+downloadBtn.disabled = false;
+}
 };
 document.getElementById("closeReader").onclick = () => {
-  readerCard.classList.add("hidden");
-  reader.replaceChildren();
-  pdfSearchResults.replaceChildren();
-  pdfSearchInput.value = "";
-  pdfSearchStatus.textContent = "";
+readerCard.classList.add("hidden");
+reader.replaceChildren();
+pdfSearchResults.replaceChildren();
+pdfSearchInput.value = "";
+pdfSearchStatus.textContent = "";
 };
 </script>
-<section style="padding:20px;background:#075b3d;color:white;border-radius:15px;margin:15px;">
-<h2 style="color:#d7b45a;">⭐ Book Review</h2>
-
+<section style="padding:20px;background:#075b3d;color:white;border-
+radius:15px;margin:15px;">
+<h2 style="color:#d7b45a;"> Book Review</h2>
 <select id="reviewRating" style="width:100%;padding:10px;">
-<option value="5">⭐⭐⭐⭐⭐</option>
-<option value="4">⭐⭐⭐⭐</option>
-<option value="3">⭐⭐⭐</option>
-<option value="2">⭐⭐</option>
-<option value="1">⭐</option>
+<option value="5"> </option>
+<option value="4"> </option>
+<option value="3"> </option>
+<option value="2"> </option>
+<option value="1"> </option>
 </select>
-
 <textarea id="reviewText"
 placeholder="Apna review likhein..."
 maxlength="1000"
-style="width:100%;padding:10px;margin-top:10px;box-sizing:border-box;"></textarea>
-
+style="width:100%;padding:10px;margin-top:10px;box-sizing:border-box;"></
+textarea>
 <button id="submitReview"
-style="background:#d7b45a;color:black;padding:12px;border:0;border-radius:8px;margin-top:10px;">
+style="background:#d7b45a;color:black;padding:12px;border:0;border-
+radius:8px;margin-top:10px;">
 Submit Review
 </button>
-
 <p id="reviewMessage"></p>
-
 <h3>Public Reviews</h3>
 <div id="reviewList"></div>
 </section>
-
 <script>
 (async function(){
-
 const msg = document.getElementById("reviewMessage");
 const list = document.getElementById("reviewList");
-
 async function loadReviews(){
 const {data:{session}} = await supabaseClient.auth.getSession();
-
 const {data,error} = await supabaseClient
 .from("book_reviews")
 .select("id,user_id,rating,review")
 .order("created_at",{ascending:false});
-
 if(error){
 msg.textContent = error.message;
 return;
 }
-
 list.innerHTML = "";
 const reviews = data || [];
-
 const average = reviews.length
 ? (reviews.reduce((s,r)=>s+Number(r.rating),0)/reviews.length).toFixed(1)
 : "0";
-
 const heading = document.createElement("h3");
-heading.textContent = "⭐ "+average+"/5 · "+reviews.length+" Reviews";
+heading.textContent = " "+average+"/5 · "+reviews.length+" Reviews";
 list.appendChild(heading);
-
 reviews.forEach(r=>{
 const p = document.createElement("p");
-p.textContent = "⭐".repeat(r.rating)+" — "+r.review;
+p.textContent = " ".repeat(r.rating)+" — "+r.review;
 list.appendChild(p);
-
 if(session && session.user.id === r.user_id){
-
 const edit = document.createElement("button");
 edit.textContent = "Edit Review";
 edit.onclick = ()=>{
@@ -711,48 +706,38 @@ document.getElementById("reviewText").value = r.review;
 msg.textContent = "Review change karke Submit Review dabayein.";
 document.getElementById("reviewText").focus();
 };
-
 const del = document.createElement("button");
 del.textContent = "Delete Review";
 del.onclick = async ()=>{
 if(!confirm("Apna review delete karna hai?")) return;
-
 const {error} = await supabaseClient
 .from("book_reviews")
 .delete()
 .eq("id",r.id)
 .eq("user_id",session.user.id);
-
 if(error){
 msg.textContent = error.message;
 return;
 }
-
 msg.textContent = "Review deleted!";
 await loadReviews();
 };
-
 list.appendChild(edit);
 list.appendChild(del);
 }
 });
 }
 document.getElementById("submitReview").onclick = async function(){
-
 const {data:{session}} = await supabaseClient.auth.getSession();
-
 if(!session){
 msg.textContent = "Pehle login karein.";
 return;
 }
-
 const review = document.getElementById("reviewText").value.trim();
-
 if(!review){
 msg.textContent = "Review likhein.";
 return;
 }
-
 const {error} = await supabaseClient
 .from("book_reviews")
 .upsert({
@@ -760,78 +745,154 @@ user_id:session.user.id,
 rating:Number(document.getElementById("reviewRating").value),
 review:review
 },{onConflict:"user_id"});
-
 if(error){
 msg.textContent = error.message;
 return;
 }
-
 msg.textContent = "Review saved successfully!";
 document.getElementById("reviewText").value = "";
 await loadReviews();
-
 };
-
 await loadReviews();
-
 })();
 </script>
-<section class="card">
-  <h2>🎵 Naat Audio</h2>
-  <p>Munawar Meri Aankhon Ko</p>
-
-  <button id="playNaatBtn">Play Naat</button>
-
-  <audio id="naatPlayer" controls
-    style="width:100%;margin-top:15px">
-  </audio>
-
-  <p id="naatStatus" class="muted"></p>
+<section class="card" id="audioCard">
+<h2> Naat Audio Library</h2>
+<p class="muted">Login karke naat sunein.</p>
+<input id="audioSearch" type="text" placeholder="Naat search karein...">
+<div id="audioList"></div>
+ <audio id="naatPlayer" controls preload="none" style="width:100%;margin-
+top:12px"></audio>
+<p id="naatStatus" class="muted" role="status"></p>
+<div id="audioAdmin" class="hidden">
+<h3>Admin – Audio Upload</h3>
+ <input id="audioFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" 
+multiple>
+<button id="audioUpload">Upload Audio</button>
+<p class="muted">Ek saath kai audio select kar sakte hain.</p>
+</div>
 </section>
-
 <script>
-document.getElementById("playNaatBtn").onclick = async () => {
-  const status = document.getElementById("naatStatus");
-  const player = document.getElementById("naatPlayer");
-
-  try {
-    const { data: session } =
-      await supabaseClient.auth.getSession();
-
-    if (!session.session) {
-      status.textContent = "Pehle login karein.";
-      return;
-    }
-
-    status.textContent = "Naat loading...";
-
-    const { data: files, error } = await supabaseClient
-      .storage.from("naat-audio")
-      .list("", { limit: 100 });
-
-    if (error) throw error;
-
-    const file = files.find(f =>
-      f.name.toLowerCase().startsWith(
-        "munawar meri aankhon ko naat by mohammad farhan ahmed qadri"
-      )
-    );
-
-    if (!file) throw new Error("Audio file nahi mili.");
-
-    const { data, error: err } = await supabaseClient
-      .storage.from("naat-audio")
-      .createSignedUrl(file.name, 3600);
-
-    if (err) throw err;
-
-    player.src = data.signedUrl;
-    status.textContent = "Naat ready! Play karein.";
-    await player.play();
-
-  } catch (e) {
-    status.textContent = e.message;
-  }
+(() => {
+const el = id => document.getElementById(id);
+const bucket = supabaseClient.storage.from("naat-audio");
+const status = el("naatStatus"), list = el("audioList"), player = el("naatPlayer");
+let files = [], admin = false, generation = 0, playVersion = 0;
+ const title = name => name.replace(/^[0-9]{13}-[a-z0-9]+-/, "").replace(/\.
+(mp3|m4a|wav|ogg|aac|webm|flac)$/i, "");
+function render() {
+list.replaceChildren();
+const q = el("audioSearch").value.trim().toLowerCase();
+files.filter(f => title(f.name).toLowerCase().includes(q)).forEach(f => {
+const row = document.createElement("div");
+row.style.cssText = "padding:10px 0;border-bottom:1px solid #e2e9e3";
+const name = document.createElement("p");
+name.textContent = title(f.name);
+const play = document.createElement("button");
+play.textContent = " Play";
+play.onclick = async () => {
+const version = ++playVersion;
+try {
+status.textContent = "Audio load ho raha hai...";
+const {data, error} = await bucket.createSignedUrl(f.name, 3600);
+if (error) throw error;
+if (version !== playVersion) return;
+player.src = data.signedUrl;
+status.textContent = title(f.name);
+try { await player.play(); } catch (_) {
+ if (version === playVersion) status.textContent = "Play karne ke liye 
+audio player ka button dabayein.";
+}
+ } catch (e) { if (version === playVersion) status.textContent = "Error: " +
+e.message; }
 };
+row.append(name, play);
+if (admin) {
+const del = document.createElement("button");
+del.className = "secondary";
+del.style.marginLeft = "8px";
+del.textContent = "Delete";
+del.onclick = async () => {
+if (!confirm("Ye audio delete karna hai?")) return;
+try {
+const {data:{session}} = await supabaseClient.auth.getSession();
+ if (session?.user?.id !== ADMIN_UID) throw new Error("Admin login 
+zaroori hai.");
+const {error} = await bucket.remove([f.name]);
+if (error) throw error;
+player.pause(); player.removeAttribute("src"); player.load();
+await load(session);
+status.textContent = "Audio delete ho gaya.";
+} catch(e) { status.textContent = "Error: " + e.message; }
+};
+row.append(del);
+}
+list.append(row);
+});
+}
+async function load(session) {
+const g = ++generation;
+admin = session?.user?.id === ADMIN_UID;
+el("audioAdmin").classList.toggle("hidden", !admin);
+files = []; render();
+if (!session) {
+++playVersion; player.pause(); player.removeAttribute("src"); player.load();
+status.textContent = "Pehle login karein."; return;
+}
+status.textContent = "Audio list load ho rahi hai...";
+try {
+let all = [], offset = 0;
+while (true) {
+ const {data, error} = await bucket.list("", {limit:100, offset, sortBy:
+{column:"name",order:"asc"}});
+if (error) throw error;
+if (g !== generation) return;
+all.push(...(data || []).filter(f => f.id));
+if (!data || data.length < 100) break;
+offset += 100;
+}
+files = all; render();
+status.textContent = files.length ? files.length + " audio available." : "Abhi 
+audio nahi hai.";
+ } catch(e) { if (g === generation) status.textContent = "Error: " + 
+e.message; }
+}
+el("audioSearch").oninput = render;
+el("audioUpload").onclick = async () => {
+const selected = Array.from(el("audioFiles").files);
+ if (!selected.length) { status.textContent = "Pehle audio select karein."; 
+return; }
+const btn = el("audioUpload"); btn.disabled = true;
+let count = 0;
+try {
+const {data:{session}} = await supabaseClient.auth.getSession();
+ if (session?.user?.id !== ADMIN_UID) throw new Error("Admin login zaroori 
+hai.");
+for (const f of selected) {
+ if (!f.type.startsWith("audio/") && !/\.(mp3|m4a|wav|ogg|aac|webm|flac)
+$/i.test(f.name))
+throw new Error("Sirf audio file select karein: " + f.name);
+ const name = Date.now() + "-" + Math.random().toString(36).slice(2,9) + 
+"-" + f.name.replace(/[\/\\]/g, "_");
+status.textContent = "Upload " + (count+1) + "/" + selected.length;
+ const {error} = await bucket.upload(name, f, {contentType:f.type || "audio/
+mpeg", upsert:false});
+if (error) throw error;
+count++;
+}
+el("audioFiles").value = "";
+await load(session);
+status.textContent = count + " audio successfully upload ho gaye!";
+} catch(e) {
+const {data:{session}} = await supabaseClient.auth.getSession();
+await load(session);
+status.textContent = count + " upload hue. Error: " + e.message;
+} finally { btn.disabled = false; }
+};
+supabaseClient.auth.onAuthStateChange((event, session) => {
+setTimeout(() => load(session), 0);
+});
+supabaseClient.auth.getSession().then(({data}) => load(data.session));
+})();
 </script>
 </body></html>
