@@ -84,7 +84,15 @@ footer{font-size:12px;color:#65766a;text-align:center}
 
 .mini span{display:block;background:linear-gradient(145deg,#043d2a,#08764e);color:#f5d786;font-size:32px;text-align:center;border-radius:8px;padding:15px}
 
-.stars button{background:transparent;color:#a87500;font-size:26px;padding:3px;min-height:36px}
+.stars{display:flex;gap:8px;justify-content:center;align-items:center;padding:14px 6px;background:linear-gradient(135deg,#073e2d,#126044);border:2px solid #d7b45a;border-radius:18px;margin:12px 0;box-shadow:0 4px 14px #123b2525}
+.stars button.star-choice{background:#164f3b;color:#e6c879;font-size:32px;line-height:1;padding:5px;min-height:46px;min-width:42px;border:1px solid #a68b48;border-radius:10px;touch-action:manipulation}
+.stars button.star-choice.selected{background:#f5d36c;color:#8a5100;border-color:#ffe6a1;box-shadow:0 0 9px #f5d36c88}
+.stars button:focus-visible{outline:3px solid #fff0b4;outline-offset:2px}
+.comment-panel{display:grid;gap:10px;background:linear-gradient(145deg,#fffdf5,#f6edcf);color:#173b2c;border:1px solid #c7a44c;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 4px 12px #123b2515}
+.comment-panel textarea{margin:0;min-height:92px;resize:vertical;background:#fffef9;border:1px solid #b99a4c;border-radius:12px;padding:12px}
+.comment-panel button{justify-self:start;background:#075b3d;color:#ffe4a0;border:1px solid #d7b45a}
+.comment-panel p{margin:0;font-size:13px;color:#46604f}
+@media(max-width:360px){.stars{gap:4px}.stars button.star-choice{min-width:36px;font-size:27px}}
 
 .menuitem{display:block;width:100%;text-align:left;margin:8px 0;background:#fffdf6;color:#16432f;border:1px solid #d7b45a}
 
@@ -93,6 +101,20 @@ footer{font-size:12px;color:#65766a;text-align:center}
 .dark .card{background:#203c2d;color:white}
 
 .dark h2,.dark h3{color:#e6c76e}
+/* Mobile spacing and authentication layout */
+#auth {max-width:440px;margin:20px auto;padding:20px}
+#authForm {display:grid;gap:8px}
+#authForm label {display:block;line-height:1.5}
+#authForm input {display:block;margin:4px 0 8px}
+#auth #submit {width:100%;margin-top:4px}
+#auth > .row {display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:10px}
+#auth > .row button {width:100%;margin:0}
+#auth #forgot {background:transparent;border:0;color:#075b3d;text-decoration:underline;min-height:36px;padding:6px}
+#auth #msg {overflow-wrap:anywhere;margin:8px 0 0}
+.stars {gap:6px;flex-wrap:wrap}
+.stars button.star-choice {min-width:36px;min-height:38px;font-size:26px;padding:3px;background:#164f3b;color:#d7b45a}
+.stars button.star-choice.selected {background:#f5d36c;color:#875000}
+@media(max-width:380px){main{padding-left:10px;padding-right:10px}#auth{padding:14px}.card{padding:14px}.grid{gap:8px}}
 </style>
 </head>
 <body>
@@ -625,24 +647,26 @@ function record(type, path) {
     write('history', a.slice(0, 100));
 }
 function renderStars(id, key, app = false) {
-    let el = $(id);
-    if (!el)
-        return;
+    const el = $(id);
+    if (!el) return;
+    const value = read('ratings').find(x => x.key === key)?.value || 0;
     el.replaceChildren();
-    let ratings = read('ratings');
-    let value = ratings.find(x => x.key === key)?.value || 0;
+    el.setAttribute('role', 'group');
+    el.setAttribute('aria-label', 'Choose a star rating');
     for (let i = 1; i <= 5; i++) {
-        let b = btn(i <= value ? '★' : '☆', () => {
-            let a = read('ratings').filter(x => x.key !== key);
-            a.push({
-                key, value: i
-            });
-            write('ratings', a);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'star-choice' + (i <= value ? ' selected' : '');
+        b.textContent = i <= value ? '★' : '☆';
+        b.setAttribute('aria-label', i + ' out of 5 stars');
+        b.setAttribute('aria-pressed', String(i === value));
+        b.onclick = () => {
+            const ratings = read('ratings').filter(x => x.key !== key);
+            ratings.push({key, value: i});
+            write('ratings', ratings);
             renderStars(id, key, app);
-            if (app)
-                $('ratingMsg').textContent = 'Rating saved on this device.';
-        });
-        b.setAttribute('aria-label', i + ' stars');
+            if (app) $('ratingMsg').textContent = i + '/5 stars selected · saved on this device';
+        };
         el.append(b);
     }
 }
@@ -773,9 +797,14 @@ function commentBox(anchor, key) {
         old.remove();
     const box = document.createElement('div');
     box.id = anchor + '-comment';
+    box.className = 'comment-panel';
     const input = document.createElement('textarea');
     const status = document.createElement('p');
-    input.placeholder = 'Write a comment';
+    input.placeholder = 'Write your comment here…';
+    input.setAttribute('aria-label', 'Your comment');
+    const label = document.createElement('strong');
+    label.textContent = 'Your comment';
+    box.append(label);
     input.value = read('comments').find(x => x.key === key)?.text || '';
     box.append(input, btn('Save Comment', () => {
         const items = read('comments').filter(x => x.key !== key);
