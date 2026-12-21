@@ -1,864 +1,698 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#075b3d">
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#043d2a">
 <title>Noor-e-Bakshish</title>
+<link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f8f6ed;color:#173b2c;font:16px system-ui,sans-serif}
-header{background:linear-gradient(145deg,#043d2a,#08764e);color:#f5d786;padding:24px 16px;text-align:center;border-bottom:3px solid #d7b45a}
-h1{font: bold 30px Georgia;margin:8px 0}
-h2,h3{color:#075b3d}
-main{max-width:680px;margin:auto;padding:16px 16px 90px}
-.card{background:#fffdf6;border:1px solid #d8c58c;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 3px 12px #123b2510}
-button,input,select,textarea{font:inherit}
-button{background:#075b3d;color:white;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;min-height:44px}
-button.alt{background:#f3e8c8;color:#16432f;border:1px solid #d7b45a}
-input,select,textarea{width:100%;padding:12px;border:1px solid #b7c9bc;border-radius:10px;margin:6px 0 12px;background:white;color:#173b2c}
-label{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{min-height:100px;text-align:center}
-.tile b{display:block;font-size:25px;margin-bottom:6px}
-.muted{color:#607267;font-size:14px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#043d2a;display:flex;justify-content:center;border-top:2px solid #d7b45a;z-index:5}
-nav button{background:transparent;color:#fff;flex:1;max-width:150px;font-size:12px;padding:8px 2px;border-radius:0}
-nav button.active{color:#f5d786;background:#126343}
-nav b{display:block;font-size:21px}
-[hidden]{display:none!important}
-.cover{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#e6ecdf}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#reader{position:fixed;inset:0;background:#f6f4eb;z-index:10;display:flex;flex-direction:column}
-#reader iframe{flex:1;width:100%;border:0}
-#reader .row{padding:8px;justify-content:center;background:#043d2a}
-#reader button{font-size:13px}
-#msg{color:#9b3d20;white-space:pre-wrap}
-.brand{font-size:32px;color:#d7b45a}
-.center{text-align:center}
-footer{font-size:12px;color:#65766a;text-align:center}
-#home .card:first-child{background:linear-gradient(145deg,#043d2a,#08764e);color:#f5d786;border:2px solid #d7b45a}
-#home .card:first-child h2{color:#f5d786}
-#home .card:first-child .brand{font-size:44px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sectionhead button{font-size:13px;padding:6px 12px}
-.minirow{display:flex;gap:12px;overflow-x:auto;padding:8px 0}
-.mini{min-width:130px;max-width:150px;background:#fffdf6;border:1px solid #d7b45a;color:#16432f;text-align:left}
-.mini span{display:block;background:linear-gradient(145deg,#043d2a,#08764e);color:#f5d786;font-size:32px;text-align:center;border-radius:8px;padding:15px}
-.stars{display:flex;gap:8px;justify-content:center;align-items:center;padding:14px 6px;background:linear-gradient(135deg,#073e2d,#126044);border:2px solid #d7b45a;border-radius:18px;margin:12px 0;box-shadow:0 4px 14px #123b2525}
-.stars button.star-choice{background:#164f3b;color:#e6c879;font-size:32px;line-height:1;padding:5px;min-height:46px;min-width:42px;border:1px solid #a68b48;border-radius:10px;touch-action:manipulation}
-.stars button.star-choice.selected{background:#f5d36c;color:#8a5100;border-color:#ffe6a1;box-shadow:0 0 9px #f5d36c88}
-.stars button:focus-visible{outline:3px solid #fff0b4;outline-offset:2px}
-.comment-panel{display:grid;gap:10px;background:linear-gradient(145deg,#fffdf5,#f6edcf);color:#173b2c;border:1px solid #c7a44c;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 4px 12px #123b2515}
-.comment-panel textarea{margin:0;min-height:92px;resize:vertical;background:#fffef9;border:1px solid #b99a4c;border-radius:12px;padding:12px}
-.comment-panel button{justify-self:start;background:#075b3d;color:#ffe4a0;border:1px solid #d7b45a}
-.comment-panel p{margin:0;font-size:13px;color:#46604f}
-@media(max-width:360px){.stars{gap:4px}.stars button.star-choice{min-width:36px;font-size:27px}}
-.menuitem{display:block;width:100%;text-align:left;margin:8px 0;background:#fffdf6;color:#16432f;border:1px solid #d7b45a}
-.dark{background:#13251c;color:#fff}
-.dark .card{background:#203c2d;color:white}
-.dark h2,.dark h3{color:#e6c76e}
-/* Mobile spacing and authentication layout */
-#auth {max-width:440px;margin:20px auto;padding:20px}
-#authForm {display:grid;gap:8px}
-#authForm label {display:block;line-height:1.5}
-#authForm input {display:block;margin:4px 0 8px}
-#auth #submit {width:100%;margin-top:4px}
-#auth > .row {display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:10px}
-#auth > .row button {width:100%;margin:0}
-#auth #forgot {background:transparent;border:0;color:#075b3d;text-decoration:underline;min-height:36px;padding:6px}
-#auth #msg {overflow-wrap:anywhere;margin:8px 0 0}
-.stars {gap:6px;flex-wrap:wrap}
-.stars button.star-choice {min-width:36px;min-height:38px;font-size:26px;padding:3px;background:#164f3b;color:#d7b45a}
-.stars button.star-choice.selected {background:#f5d36c;color:#875000}
-@media(max-width:380px){main{padding-left:10px;padding-right:10px}#auth{padding:14px}.card{padding:14px}.grid{gap:8px}}
-/* Readable spacing: keep existing button sizes */
-body { overflow-wrap: anywhere; }
-h1, h2, h3, p, label, small, button { line-height: 1.5; }
-h2, h3 { margin: 0 0 12px; }
-p { margin: 8px 0 12px; }
-.card { padding: 16px; }
-.card > * + * { margin-top: 10px; }
-.grid { gap: 12px; }
-.grid > *, .row > * { min-width: 0; }
-button { white-space: normal; overflow-wrap: anywhere; }
-.tile { height: auto; }
-.row { gap: 10px; }
-#authForm { gap: 10px; }
-#authForm label { display: flex; flex-direction: column; gap: 5px; }
-#authForm input { margin: 0; }
-#auth > .row { gap: 8px; }
-#profile .menuitem { margin: 8px 0; }
-.mini { white-space: normal; overflow-wrap: anywhere; flex-shrink: 0; }
-.comment-panel { gap: 10px; }
-.comment-panel textarea { width: 100%; }
-.stars { gap: 6px; }
-nav button { line-height: 1.3; overflow-wrap: anywhere; }
-@media(max-width: 380px) {
-  .card { padding: 12px; }
-  .grid { gap: 8px; }
+:root{
+--green:#075b3d;
+--dark:#043d2a;
+--gold:#d7b45a;
+--cream:#fff8e7;
 }
-/* Consistent spacing across every screen */
-main section { min-width: 0; }
-main section > * { min-width: 0; }
-.card { padding: 16px; }
-.card > * + * { margin-top: 10px; }
-.card > h2, .card > h3 { margin: 0 0 12px; }
-.card > p { margin: 8px 0 12px; }
-label { display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
-label input, label select, label textarea { margin: 0; }
-#settingsPage label { flex-direction: row; align-items: center; gap: 10px; }
-#settingsPage label input { width: auto; }
-.grid { gap: 12px; }
-.grid > button { min-width: 0; }
-.row { gap: 10px; }
-button { line-height: 1.4; overflow-wrap: break-word; }
-.menuitem { margin: 8px 0; }
-#profile > button { display: block; width: 100%; margin: 10px 0; }
-#profile > button[hidden] { display: none; }
-#profileLang, #settingsLang, #langs { margin: 12px 0; }
-#authForm { display: grid; gap: 12px; }
-#auth > .row { gap: 10px; margin-top: 12px; }
-#auth #msg, #adminMsg, #resetMsg { margin: 10px 0 0; }
-#detailContent { display: grid; gap: 12px; }
-#detailContent > * { margin: 0; }
-#detailContent .stars { margin: 0; }
-.sectionhead { gap: 12px; margin: 18px 0 10px; }
-.sectionhead h2 { margin: 0; }
-.minirow { gap: 12px; padding: 8px 0; }
-.mini { padding: 10px; }
-.mini span { margin-bottom: 8px; }
-#books .card, #audios .card, #savedList .card, #historyList .card, #downloadList .card { display: grid; gap: 10px; }
-#books .card > *, #audios .card > *, #savedList .card > *, #historyList .card > *, #downloadList .card > * { margin: 0; }
-#home > button { margin: 8px 6px 8px 0; }
-.comment-panel { gap: 12px; margin: 12px 0; padding: 14px; }
-.comment-panel > * { margin: 0; }
-.stars { gap: 6px; }
-.stars button.star-choice { color: #f5d36c; }
-.stars button.star-choice.selected { color: #875000; }
-nav button { line-height: 1.3; }
-@media(max-width: 380px) {
-  .card { padding: 12px; }
-  .grid { gap: 8px; }
-  .sectionhead { flex-wrap: wrap; }
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--cream);
+color:var(--dark);
+font-family:Arial,sans-serif;
+}
+.hidden{display:none!important}
+.screen{min-height:100vh}
+.green{
+background:linear-gradient(150deg,
+#032c1d,#075b3d,#043d2a);
+color:white;
+}
+h1,h2,h3{font-family:Georgia,serif}
+h1,h2{text-align:center}
+h1{color:var(--gold)}
+button,input,select{font-size:16px}
+button{
+cursor:pointer;
+font-weight:bold;
+border:1px solid var(--gold);
+border-radius:14px;
+padding:13px;
+}
+.btn{
+width:100%;
+background:var(--green);
+color:white;
+margin:7px 0;
+}
+.outline{
+background:var(--cream);
+color:var(--dark);
+}
+.center{text-align:center}
+.card{
+background:var(--cream);
+border:1px solid var(--gold);
+border-radius:18px;
+padding:18px;
+margin:12px 0;
+}
+.pad{padding:18px}
+input{
+width:100%;
+padding:14px;
+margin:7px 0;
+border:1px solid var(--gold);
+border-radius:12px;
+}
+.brand{
+font-family:Georgia,serif;
+font-size:32px;
+font-weight:bold;
+color:var(--gold);
+text-align:center;
+}
+.lang-option{
+display:block;
+width:100%;
+margin:10px 0;
+background:var(--cream);
+color:var(--dark);
+}
+.selected{
+background:var(--green)!important;
+color:white!important;
+}
+.topbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:15px;
+background:var(--dark);
+color:white;
+border-bottom:2px solid var(--gold);
+}
+.tiles{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+.tile{
+min-height:100px;
+background:var(--green);
+color:white;
+font-size:18px;
+}
+.content{padding:14px 14px 90px}
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-around;
+background:var(--dark);
+border-top:2px solid var(--gold);
+z-index:20;
+}
+.bottom-nav button{
+background:none;
+border:0;
+color:white;
+font-size:12px;
+padding:10px 3px;
+}
+.avatar{
+width:86px;
+height:86px;
+border:3px solid var(--gold);
+border-radius:50%;
+object-fit:cover;
+background:#e1eee8;
+}
+.profile-item{
+width:100%;
+text-align:left;
+background:var(--cream);
+color:var(--dark);
+border:0;
+border-bottom:1px solid #d7c89c;
+border-radius:0;
+}
+.decor{
+text-align:center;
+font-size:34px;
+color:var(--gold);
+padding:12px;
+}
+.hero{
+background:var(--dark);
+color:var(--gold);
+padding:25px 12px;
+text-align:center;
+border:2px solid var(--gold);
+border-radius:18px;
+}
+#reader{
+height:65vh;
+overflow:auto;
+background:#ddd;
+}
+#reader canvas{
+display:block;
+max-width:100%;
+margin:8px auto;
 }
 </style>
 </head>
 <body>
-<header>
-<div class="brand">۞</div>
+<!-- SPLASH -->
+<section id="splash" class="screen green center pad">
+<div class="decor">☪ ✦ ☪</div>
 <h1>Noor-e-Bakshish</h1>
-<div>Naat-o-Manqabat Digital Library</div>
-<small>By Mohammed Farhan Raza Qadri</small>
+<h2>Naat-o-Manqabat<br>Digital Library</h2>
+<p>Read • Learn • Feel the Peace</p>
+</section>
+
+<!-- WELCOME -->
+<section id="welcome" class="screen green pad hidden">
+<div class="brand">Noor-e-Bakshish</div>
+<div class="decor">☪</div>
+<h2 data-t="welcome">Welcome</h2>
+<p class="center">Naat, Manqabat, Hamd and
+Islamic Audio Library</p>
+<div class="card">
+<p>📖 Read Naat Books</p>
+<p>🎧 Listen to Audio</p>
+<p>⭐ Explore Manqabat</p>
+</div>
+<button class="btn" onclick="go('language')"
+data-t="start">Get Started →</button>
+</section>
+<!-- LANGUAGE -->
+<section id="language" class="screen green pad hidden">
+<div class="brand">Noor-e-Bakshish</div>
+<div class="card">
+<h2 data-t="language">Select Language</h2>
+<button class="lang-option" data-lang="en">
+🇬🇧 English</button>
+<button class="lang-option" data-lang="hi">
+🇮🇳 Hindi</button>
+<button class="lang-option" data-lang="ur">
+☪ اردو</button>
+<button class="lang-option" data-lang="hinglish">
+✦ Hinglish</button>
+<button class="btn" id="continueLang"
+data-t="continue">Continue →</button>
+</div>
+<div class="decor">☪ ✦ ☪</div>
+</section>
+<!-- LOGIN -->
+<section id="auth" class="screen green pad hidden">
+<div class="brand">Noor-e-Bakshish</div>
+<h2 id="authTitle" data-t="login">Log In</h2>
+<input id="readerEmail" type="email"
+placeholder="Email address">
+<input id="readerPassword" type="password"
+placeholder="Password">
+<button class="btn" id="readerLoginBtn"
+data-t="login">Log In</button>
+<button class="btn outline" id="signupBtn"
+data-t="signup">Sign Up</button>
+<button class="btn" id="forgotPasswordBtn"
+data-t="forgot">Forgot Password?</button>
+<button class="btn outline" id="guestBtn"
+data-t="guest">Continue as Guest</button>
+<p id="authMessage"></p>
+</section>
+<section id="resetCard" class="screen pad hidden">
+<h2 data-t="newpass">New Password</h2>
+<input id="newPassword" type="password">
+<button class="btn" id="resetPasswordBtn"
+data-t="save">Save</button>
+<p id="resetMessage"></p>
+</section>
+<!-- MAIN APP -->
+<section id="app" class="screen hidden">
+<header class="topbar">
+<b>Noor-e-Bakshish</b>
+<button onclick="showPage('profile')">👤</button>
 </header>
-<main>
-<section id="welcome" class="card center">
-<h2>Welcome</h2>
-<p>Select Language / भाषा चुनें / زبان منتخب کریں</p>
-<div class="grid" id="langs">
+<main class="content">
+<section id="home">
+<div class="hero">
+<h1>Naat</h1>
+<h2>Dil Se... Rooh Tak...</h2>
 </div>
-<button id="continue" style="margin-top:16px">Continue</button>
-</section>
-<section id="auth" hidden class="card">
-<h2 id="authTitle">Login</h2>
-<form id="authForm">
-<label>Email<input id="email" type="email" required>
-</label>
-<label>Password<input id="pass" type="password" minlength="6" required>
-</label>
-<button id="submit">Login</button>
-</form>
-<div class="row">
-<button class="alt" id="toggle">Sign Up</button>
-<button class="alt" id="forgot">Forgot Password</button>
+<div class="tiles">
+<button class="tile" onclick="openLibrary('Naat')">
+📖<br>Naat Books</button>
+<button class="tile" onclick="showPage('audio')">
+🎧<br>Audio Collection</button>
+<button class="tile" onclick="openLibrary('Manqabat')">
+⭐<br>Manqabat</button>
+<button class="tile" onclick="openLibrary('Hamd')">
+☪<br>Hamd</button>
 </div>
-<p id="msg" role="status">
-</p>
-</section>
-<section id="home" hidden>
-<div class="card center">
-<div class="brand">۞</div>
-<h2>Noor-e-Bakshish</h2>
-<p id="intro">Naat aur Manqabat padhein aur sunein.</p>
-</div>
-<div class="grid" id="tiles">
+<div class="card">
+<h3 data-t="recent">Recently Added Books</h3>
+<button class="btn" onclick="openLibrary('All')"
+data-t="seeall">See All</button>
 </div>
 </section>
-<section id="library" hidden>
-<h2 id="libTitle">Book Library</h2>
-<input id="search" placeholder="Search books">
-<div id="books">
+<section id="library" class="hidden">
+<h2 data-t="books">Naat Books</h2>
+<select id="category">
+<option>All</option>
+<option>Naat</option>
+<option>Hamd</option>
+<option>Manqabat</option>
+</select>
+<div class="card">
+<h3>Noor-e-Bakshish</h3>
+<p>Mohammed Farhan Raza Qadri</p>
+<p id="bookStatus"></p>
+<button class="btn" id="readBtn"
+data-t="read">Read Book</button>
+<button class="btn outline" id="downloadBtn"
+data-t="save">Save</button>
 </div>
 </section>
-<section id="audio" hidden>
-<h2 id="audioTitle">Audio Library</h2>
-<input id="audioSearch" placeholder="Search audio">
-<audio id="player" controls style="width:100%">
-</audio>
-<div id="audios">
-</div>
+<section id="readerCard" class="hidden">
+<button onclick="showPage('library')">← Back</button>
+<h2>PDF Reader</h2>
+<input id="pdfSearchInput" placeholder="Search">
+<button id="pdfSearchBtn">Search</button>
+<p id="pdfSearchStatus"></p>
+<div id="pdfSearchResults"></div>
+<div id="reader"></div>
+<button class="btn" id="bookmarkBtn">🔖 Bookmark</button>
 </section>
-<section id="saved" hidden>
-<h2 id="savedTitle">Bookmarks</h2>
-<div id="savedList">
-</div>
+<section id="audio" class="hidden">
+<h2 data-t="audio">Audio Collection</h2>
+<p data-t="noaudio">No audio available yet.</p>
 </section>
-<section id="profile" hidden class="card">
-<h2 id="profileTitle">Profile</h2>
-<p id="userEmail">
-</p>
-<label id="langLabel">Language</label>
-<div class="grid" id="profileLang">
-</div>
-<p id="chosen">
-</p>
-<button id="adminOpen" hidden>Admin Panel</button>
-<button class="alt" id="logout">Logout</button>
+<section id="bookmarks" class="hidden">
+<h2 data-t="bookmarks">My Bookmarks</h2>
+<div id="bookmarkList"></div>
 </section>
-<section id="admin" hidden class="card">
+<section id="downloads" class="hidden">
+<h2 data-t="downloads">Downloads</h2>
+<div id="downloadList"></div>
+</section>
+<section id="history" class="hidden">
+<h2 data-t="history">Reading History</h2>
+<div id="historyList"></div>
+</section>
+<!-- PROFILE -->
+<section id="profile" class="hidden">
+<h2 data-t="profile">Profile</h2>
+<div class="card center green">
+<img id="avatar" class="avatar"
+src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/user-round.svg"
+alt="Profile">
+<h3 id="profileName">Guest</h3>
+<p id="profileEmail"></p>
+</div>
+<div class="card">
+<button class="profile-item"
+onclick="showPage('bookmarks')">🔖
+<span data-t="bookmarks">My Bookmarks</span> ›</button>
+<button class="profile-item"
+onclick="showPage('downloads')">⬇
+<span data-t="downloads">Downloads</span> ›</button>
+<button class="profile-item"
+onclick="showPage('history')">◷
+<span data-t="history">Reading History</span> ›</button>
+<button class="profile-item"
+onclick="changeLang()">🌐
+<span data-t="language">Select Language</span> ›</button>
+<button class="profile-item"
+onclick="showPage('about')">ⓘ
+<span data-t="about">About App</span> ›</button>
+<button class="profile-item"
+onclick="showPage('contact')">✉
+<span data-t="contact">Contact Us</span> ›</button>
+</div>
+<button class="btn" id="readerLogoutBtn"
+data-t="logout">Log Out</button>
+</section>
+<section id="about" class="hidden">
+<h2>About App</h2>
+<p>Noor-e-Bakshish — Naat-o-Manqabat
+Digital Library</p>
+<p>By Mohammed Farhan Raza Qadri</p>
+</section>
+<section id="contact" class="hidden">
+<h2>Contact Us</h2>
+<p>Mohammed Farhan Raza Qadri</p>
+</section>
+<section id="adminCard" class="hidden">
 <h2>Admin Panel</h2>
-<p class="muted">Upload PDF to books folder. Existing main.pdf remains available.</p>
-<label>Book name<input id="bookName" placeholder="Book name">
-</label>
-<label>PDF file<input id="pdfFile" type="file" accept="application/pdf">
-</label>
-<button id="uploadBook">Upload Book</button>
-<hr>
-<label>Audio files<input id="audioFiles" type="file" accept="audio/*" multiple>
-</label>
-<button id="uploadAudio">Upload Audio</button>
-<p id="adminMsg" role="status">
-</p>
+<input id="pdfFile" type="file" accept="application/pdf">
+<button class="btn" id="uploadBtn">Upload PDF</button>
+<button class="btn outline" id="removeBtn">Remove PDF</button>
+<p id="adminMessage"></p>
 </section>
-<section id="reset" hidden class="card">
-<h2>New Password</h2>
-<input id="newPass" type="password" minlength="6">
-<button id="savePass">Save Password</button>
-<p id="resetMsg">
-</p>
-</section>
-<section id="historyPage" hidden>
-<h2>Reading & Audio History</h2>
-<div id="historyList">
-</div>
-<button id="clearHistory">Clear History</button>
-</section>
-<section id="ratingPage" hidden class="card">
-<h2>App Rating</h2>
-<p>Rate Noor-e-Bakshish</p>
-<div class="stars" id="appStars">
-</div>
-<p id="ratingMsg">
-</p>
-<button class="alt" onclick="show('profile')">Back to Profile</button>
-</section>
-<section id="settingsPage" hidden class="card">
-<h2>Settings</h2>
-<h3>App Language</h3>
-<div id="settingsLang" class="grid">
-</div>
-<label>Dark Mode<input id="darkMode" type="checkbox" style="width:auto">
-</label>
-<button onclick="show('profile')">Back</button>
-</section>
-<section id="downloadsPage" hidden>
-<h2>Downloads</h2>
-<div id="downloadList">
-</div>
-<p class="muted">Saved list on this device. Browser downloads are in your phone Downloads folder.</p>
-</section>
-<section id="detailPage" hidden class="card">
-<div id="detailContent">
-</div>
-</section>
-<footer>Green & Gold Edition</footer>
 </main>
-<nav id="nav" hidden>
+<nav class="bottom-nav">
+<button onclick="showPage('home')">⌂<br>Home</button>
+<button onclick="openLibrary('All')">📚<br>Library</button>
+<button onclick="showPage('audio')">🎧<br>Audio</button>
+<button onclick="showPage('bookmarks')">🔖<br>Bookmarks</button>
+<button onclick="showPage('profile')">👤<br>Profile</button>
 </nav>
-<div id="reader" hidden>
-<iframe id="pdfFrame" title="Book reader">
-</iframe>
-<div class="row">
-<button id="closeReader">Back</button>
-<button id="bookmark">Bookmark</button>
-<button id="savePdf">Save</button>
-</div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-</script>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
+const SUPABASE_URL =
+"https://dqzwxhqgqhczavdqoxis.supabase.co";
+const SUPABASE_KEY =
+"sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
+const ADMIN_UID =
+"25f5c57c-8652-4ab6-ad54-d769038d75e0";
+const sb = supabase.createClient(
+SUPABASE_URL,SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-const db = window.supabase.createClient('https://dqzwxhqgqhczavdqoxis.supabase.co', 'sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2');
-const ADMIN = '25f5c57c-8652-4ab6-ad54-d769038d75e0';
-let session = null, lang = localStorage.getItem('lang') || 'hinglish', signup = false, selected = null, books = [], audios = [], active = 'home', url = '', bookPath = '';
-const languages = {
-    en: 'English', hi: 'हिन्दी', ur: 'اردو', hinglish: 'Hinglish'
+let user=null;
+let guest=false;
+let lang=localStorage.getItem("appLanguage")||"en";
+let pdf=null;
+let currentPage=1;
+let langReturn="auth";
+const words={
+en:{
+welcome:"Welcome",start:"Get Started →",
+language:"Select Language",continue:"Continue →",
+login:"Log In",signup:"Sign Up",
+forgot:"Forgot Password?",guest:"Continue as Guest",
+profile:"Profile",bookmarks:"My Bookmarks",
+downloads:"Downloads",history:"Reading History",
+about:"About App",contact:"Contact Us",
+logout:"Log Out",books:"Naat Books",
+read:"Read Book",save:"Save",audio:"Audio Collection",
+recent:"Recently Added Books",seeall:"See All",
+newpass:"New Password",noaudio:"No audio available yet."
+},
+hi:{
+welcome:"स्वागत है",start:"शुरू करें →",
+language:"भाषा चुनें",continue:"आगे बढ़ें →",
+login:"लॉग इन",signup:"खाता बनाएं",
+forgot:"पासवर्ड भूल गए?",guest:"अतिथि के रूप में जारी रखें",
+profile:"प्रोफ़ाइल",bookmarks:"मेरे बुकमार्क",
+downloads:"डाउनलोड",history:"पढ़ने का इतिहास",
+about:"ऐप के बारे में",contact:"संपर्क करें",
+logout:"लॉग आउट",books:"नात की किताबें",
+read:"किताब पढ़ें",save:"सेव करें",audio:"ऑडियो संग्रह",
+recent:"नई किताबें",seeall:"सभी देखें",
+newpass:"नया पासवर्ड",noaudio:"अभी कोई ऑडियो नहीं है।"
+},
+ur:{
+welcome:"خوش آمدید",start:"شروع کریں →",
+language:"زبان منتخب کریں",continue:"آگے بڑھیں →",
+login:"لاگ ان",signup:"اکاؤنٹ بنائیں",
+forgot:"پاس ورڈ بھول گئے؟",guest:"مہمان کے طور پر جاری رکھیں",
+profile:"پروفائل",bookmarks:"میرے بک مارکس",
+downloads:"ڈاؤن لوڈز",history:"مطالعے کی تاریخ",
+about:"ایپ کے بارے میں",contact:"رابطہ کریں",
+logout:"لاگ آؤٹ",books:"نعت کی کتابیں",
+read:"کتاب پڑھیں",save:"محفوظ کریں",audio:"آڈیو کلیکشن",
+recent:"نئی کتابیں",seeall:"سب دیکھیں",
+newpass:"نیا پاس ورڈ",noaudio:"ابھی کوئی آڈیو نہیں۔"
+},
+hinglish:{
+welcome:"Khush Aamdeed",start:"Shuru Karein →",
+language:"Zabaan Chunein",continue:"Aage Badhein →",
+login:"Login",signup:"Account Banayein",
+forgot:"Password Bhool Gaye?",guest:"Guest Banein",
+profile:"Profile",bookmarks:"Mere Bookmarks",
+downloads:"Downloads",history:"Reading History",
+about:"App Ke Baare Mein",contact:"Contact Karein",
+logout:"Logout",books:"Naat Ki Kitabein",
+read:"Kitab Padhein",save:"Save",audio:"Audio Collection",
+recent:"Nayi Kitabein",seeall:"Sab Dekhein",
+newpass:"Naya Password",noaudio:"Abhi audio nahi hai."
+}
 };
-const words = {
-    en: ['Home', 'Book Library', 'Audio Library', 'Bookmarks', 'Profile', 'Language', 'Login', 'Sign Up', 'Logout', 'Read', 'Save', 'Welcome'], hi: ['होम', 'किताब लाइब्रेरी', 'ऑडियो लाइब्रेरी', 'बुकमार्क', 'प्रोफाइल', 'भाषा', 'लॉगिन', 'खाता बनाएं', 'लॉगआउट', 'पढ़ें', 'सेव', 'स्वागत है'], ur: ['ہوم', 'کتاب لائبریری', 'آڈیو لائبریری', 'بک مارک', 'پروفائل', 'زبان', 'لاگ ان', 'اکاؤنٹ بنائیں', 'لاگ آؤٹ', 'پڑھیں', 'محفوظ', 'خوش آمدید'], hinglish: ['Home', 'Kitab Library', 'Audio Library', 'Bookmarks', 'Profile', 'Language', 'Login', 'Sign Up', 'Logout', 'Padhein', 'Save', 'Welcome']
-};
-const w = () => words[lang] || words.en;
-const pages = ['welcome', 'auth', 'home', 'library', 'audio', 'saved', 'profile', 'admin', 'reset', 'historyPage', 'ratingPage', 'settingsPage', 'detailPage', 'downloadsPage'];
-function show(id) {
-    active = id;
-    pages.forEach(p => $(p).hidden = p !== id);
-    $('nav').hidden = !session || ['welcome', 'auth', 'reset'].includes(id);
-    renderNav();
-    window.scrollTo(0, 0);
-    if (id === 'library')
-        loadBooks();
-    if (id === 'audio')
-        loadAudio();
-    if (id === 'saved')
-        renderSaved();
-    if (id === 'home')
-        refreshHome();
-    if (id === 'historyPage')
-        renderHistory();
-    if (id === 'ratingPage') {
-        renderStars('appStars', 'app', true);
-        commentBox('appStars', 'app');
-    }
-    if (id === 'settingsPage')
-        settings();
-    if (id === 'downloadsPage')
-        renderDownloads();
+function go(id){
+["splash","welcome","language","auth","resetCard","app"]
+.forEach(x=>$(x).classList.toggle("hidden",x!==id));
+window.scrollTo(0,0);
 }
-function btn(label, fn, cls = '') {
-    let b = document.createElement('button');
-    b.textContent = label;
-    b.className = cls;
-    b.onclick = fn;
-    return b;
+function showPage(id){
+["home","library","audio","profile","bookmarks",
+"downloads","history","about","contact","readerCard"]
+.forEach(x=>$(x).classList.toggle("hidden",x!==id));
+go("app");
+$("adminCard").classList.toggle("hidden",
+!(id==="profile" && user?.id===ADMIN_UID));
+if(id==="profile") updateProfile();
+if(id==="bookmarks") renderBookmarks();
+if(id==="downloads") renderDownloads();
+if(id==="history") renderHistory();
+window.scrollTo(0,0);
 }
-function languageUI() {
-    for (const id of ['langs', 'profileLang']) {
-        $(id).replaceChildren();
-        for (const [k, v] of Object.entries(languages))
-            $(id).append(btn(v, () => {
-                lang = k;
-                localStorage.setItem('lang', k);
-                translate();
-            }, k === lang ? '' : 'alt'));
-    }
-    $('chosen').textContent = languages[lang];
-}
-function translate() {
-    document.documentElement.lang = lang === 'hinglish' ? 'en' : lang;
-    document.body.dir = lang === 'ur' ? 'rtl' : 'ltr';
-    let a = w();
-    $('libTitle').textContent = a[1];
-    $('audioTitle').textContent = a[2];
-    $('savedTitle').textContent = a[3];
-    $('profileTitle').textContent = a[4];
-    $('langLabel').textContent = a[5];
-    $('logout').textContent = a[8];
-    $('authTitle').textContent = signup ? a[7] : a[6];
-    $('submit').textContent = signup ? a[7] : a[6];
-    $('toggle').textContent = signup ? a[6] : a[7];
-    $('welcome').querySelector('h2').textContent = a[11];
-    $('intro').textContent = ({
-        en: 'Read and listen to Naat and Manqabat.', hi: 'नात और मनक़बत पढ़ें और सुनें।', ur: 'نعت اور منقبت پڑھیں اور سنیں۔', hinglish: 'Naat aur Manqabat padhein aur sunein.'
-    })[lang];
-    languageUI();
-    renderNav();
-    renderTiles();
-    if (active === 'library')
-        renderBooks();
-}
-const destinations = ['home', 'library', 'audio', 'saved', 'profile'], symbols = ['⌂', '▤', '♫', '☆', '♙'];
-function renderNav() {
-    $('nav').replaceChildren();
-    destinations.forEach((p, i) => {
-        let b = btn(symbols[i] + ' ' + w()[i], () => show(p));
-        if (p === active)
-            b.className = 'active';
-        $('nav').append(b);
-    });
-}
-function renderTiles() {
-    $('tiles').replaceChildren();
-    destinations.slice(1).forEach((p, j) => {
-        let i = j + 1, b = btn('', () => show(p), 'tile');
-        let icon = document.createElement('b');
-        icon.textContent = symbols[i];
-        b.append(icon, w()[i]);
-        $('tiles').append(b);
-    });
-}
-$('continue').onclick = () => show(session ? 'home' : 'auth');
-$('toggle').onclick = () => {
-    signup = !signup;
-    $('msg').textContent = '';
-    translate();
-};
-$('authForm').onsubmit = async (e) => {
-    e.preventDefault();
-    $('submit').disabled = true;
-    $('msg').textContent = '...';
-    try {
-        let args = {
-            email: $('email').value.trim(), password: $('pass').value
-        };
-        let r = signup ? await db.auth.signUp(args) : await db.auth.signInWithPassword(args);
-        if (r.error)
-            throw r.error;
-        if (r.data.session) {
-            session = r.data.session;
-            enter();
-        }
-        else
-            $('msg').textContent = 'Email verification link check karein.';
-    }
-    catch (e) {
-        $('msg').textContent = e.message;
-    }
-    finally {
-        $('submit').disabled = false;
-    }
-};
-$('forgot').onclick = async () => {
-    let email = $('email').value.trim();
-    if (!email) {
-        $('msg').textContent = 'Pehle email likhein.';
-        return;
-    }
-    let { error } = await db.auth.resetPasswordForEmail(email, {
-        redirectTo: location.origin + location.pathname
-    });
-    $('msg').textContent = error ? error.message : 'Reset email check karein.';
-};
-function enter() {
-    $('userEmail').textContent = session.user.email;
-    $('adminOpen').hidden = session.user.id !== ADMIN;
-    show('home');
-}
-$('logout').onclick = async () => {
-    await db.auth.signOut();
-    session = null;
-    show('welcome');
-};
-$('adminOpen').onclick = () => show('admin');
-$('savePass').onclick = async () => {
-    let { error } = await db.auth.updateUser({
-        password: $('newPass').value
-    });
-    $('resetMsg').textContent = error ? error.message : 'Password updated';
-    if (!error && session)
-        enter();
-};
-function message(id, s) {
-    $(id).textContent = s;
-}
-async function list(bucket, prefix = '') {
-    let all = [];
-    for (let offset = 0;; offset += 100) {
-        let { data, error } = await db.storage.from(bucket).list(prefix, {
-            limit: 100, offset, sortBy: {
-                column: 'name', order: 'asc'
-            }
-        });
-        if (error)
-            throw error;
-        all.push(...data.filter(x => x.id));
-        if (data.length < 100)
-            break;
-    }
-    return all;
-}
-function label(path) {
-    return path.split('/').pop().replace(/^[0-9]+-/, '').replace(/\.pdf$/i, '').replace(/\.(mp3|m4a|wav|ogg|aac|flac)$/i, '').replace(/_/g, ' ');
-}
-async function loadBooks() {
-    message('books', 'Loading...');
-    try {
-        books = (await list('naat-books', 'books')).map(f => 'books/' + f.name);
-        renderBooks();
-    }
-    catch (e) {
-        message('books', e.message);
-    }
-}
-function renderBooks() {
-    let box = $('books');
-    box.replaceChildren();
-    let q = $('search').value.toLowerCase();
-    let filtered = books.filter(p => label(p).toLowerCase().includes(q));
-    if (!filtered.length)
-        box.textContent = 'No books found.';
-    filtered.forEach(p => {
-        let c = document.createElement('div');
-        c.className = 'card';
-        let h = document.createElement('h3');
-        h.textContent = label(p);
-        c.append(h, btn('Book Details', () => details(p)));
-        box.append(c);
-    });
-}
-$('search').oninput = renderBooks;
-async function signed(bucket, path) {
-    let { data, error } = await db.storage.from(bucket).createSignedUrl(path, 3600);
-    if (error)
-        throw error;
-    return data.signedUrl;
-}
-async function openBook(p) {
-    try {
-        record('book', p);
-        bookPath = p;
-        url = await signed('naat-books', p);
-        $('pdfFrame').src = url;
-        $('reader').hidden = false;
-    }
-    catch (e) {
-        alert(e.message);
-    }
-}
-$('closeReader').onclick = () => {
-    $('reader').hidden = true;
-    $('pdfFrame').src = 'about:blank';
-};
-$('bookmark').onclick = () => {
-    let a = read('bookmarks');
-    if (!a.includes(bookPath))
-        a.push(bookPath);
-    write('bookmarks', a);
-    alert('Book bookmarked');
-};
-async function saveBook(p) {
-    try {
-        let u = await signed('naat-books', p);
-        let d = read('downloads').filter(x => x !== p);
-        d.unshift(p);
-        write('downloads', d);
-        let a = document.createElement('a');
-        a.href = u + '&download=' + encodeURIComponent(p.split('/').pop());
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.click();
-    }
-    catch (e) {
-        alert(e.message);
-    }
-}
-$('savePdf').onclick = () => saveBook(bookPath);
-function renderSaved() {
-    let b = $('savedList');
-    b.replaceChildren();
-    let a = read('bookmarks');
-    if (!a.length)
-        b.textContent = 'No bookmarks yet.';
-    a.forEach(p => {
-        let c = document.createElement('div');
-        c.className = 'card';
-        c.append(btn(label(p), () => openBook(p)), btn('Remove', () => {
-            write('bookmarks', a.filter(x => x !== p));
-            renderSaved();
-        }, 'alt'));
-        b.append(c);
-    });
-}
-async function loadAudio() {
-    message('audios', 'Loading...');
-    try {
-        audios = (await list('naat-audio')).map(f => f.name);
-        renderAudio();
-    }
-    catch (e) {
-        message('audios', e.message);
-    }
-}
-function renderAudio() {
-    let b = $('audios');
-    b.replaceChildren();
-    let a = audios.filter(p => label(p).toLowerCase().includes($('audioSearch').value.toLowerCase()));
-    if (!a.length)
-        b.textContent = 'No audio found.';
-    a.forEach(p => {
-        let c = document.createElement('div');
-        c.className = 'card';
-        c.append(btn('▶ ' + label(p), async () => {
-            try {
-                record('audio', p);
-                $('player').src = await signed('naat-audio', p);
-                await $('player').play();
-            }
-            catch (e) {
-                alert(e.message);
-            }
-        }));
-        b.append(c);
-    });
-}
-$('audioSearch').oninput = renderAudio;
-async function adminCheck() {
-    let { data: { session: s } } = await db.auth.getSession();
-    if (s?.user.id !== ADMIN)
-        throw Error('Admin login required');
-}
-$('uploadBook').onclick = async () => {
-    try {
-        await adminCheck();
-        let f = $('pdfFile').files[0], name = $('bookName').value.trim();
-        if (!f || !name)
-            throw Error('Name aur PDF select karein.');
-        let path = 'books/' + Date.now() + '-' + name.replace(/[^\p{L}\p{N} _-]/gu, '_') + '.pdf';
-        let { error } = await db.storage.from('naat-books').upload(path, f, {
-            contentType: 'application/pdf'
-        });
-        if (error)
-            throw error;
-        message('adminMsg', 'Book uploaded successfully.');
-    }
-    catch (e) {
-        message('adminMsg', e.message);
-    }
-};
-$('uploadAudio').onclick = async () => {
-    try {
-        await adminCheck();
-        let files = [...$('audioFiles').files];
-        if (!files.length)
-            throw Error('Audio select karein.');
-        for (let f of files) {
-            let path = Date.now() + '-' + f.name.replace(/[^\p{L}\p{N} ._-]/gu, '_');
-            let { error } = await db.storage.from('naat-audio').upload(path, f);
-            if (error)
-                throw error;
-        }
-        message('adminMsg', 'Audio uploaded.');
-    }
-    catch (e) {
-        message('adminMsg', e.message);
-    }
-};
-let recovery = false;
-let authUserId = null;
-let authInitialized = false;
-db.auth.onAuthStateChange((event, s) => {
-    const previousId = authUserId;
-    session = s;
-    authUserId = s?.user?.id || null;
-    if (event === 'PASSWORD_RECOVERY') {
-        recovery = true;
-        setTimeout(() => show('reset'), 0);
-    } else if (event === 'SIGNED_OUT') {
-        recovery = false;
-        setTimeout(() => show('welcome'), 0);
-    } else if (s && !recovery &&
-        (!authInitialized || previousId !== authUserId)) {
-        setTimeout(() => {
-            if (session?.user?.id === authUserId && !recovery)
-                enter();
-        }, 0);
-    }
-    authInitialized = true;
+function applyLang(){
+document.querySelectorAll("[data-t]").forEach(el=>{
+const key=el.dataset.t;
+if(words[lang]?.[key]) el.textContent=words[lang][key];
 });
-translate();
-show('welcome');
-db.auth.getSession().then(({ data, error }) => {
-    if (error) throw error;
-    if (!authInitialized) {
-        session = data.session;
-        authUserId = session?.user?.id || null;
-        authInitialized = true;
-        if (session && !recovery) enter();
-    }
-}).catch(e => message('msg', e.message));
-function storeKey(k) {
-    return k + '_' + (session?.user.id || 'local');
+document.documentElement.lang=lang==="hinglish"?"hi-Latn":lang;
+document.querySelectorAll("[data-lang]").forEach(el=>{
+el.classList.toggle("selected",el.dataset.lang===lang);
+});
+localStorage.setItem("appLanguage",lang);
 }
-function read(k) {
-    try {
-        return JSON.parse(localStorage.getItem(storeKey(k)) || '[]');
-    }
-    catch {
-        return [];
-    }
+document.querySelectorAll("[data-lang]").forEach(el=>{
+el.onclick=()=>{lang=el.dataset.lang;applyLang();};
+});
+function changeLang(){
+langReturn="profile";
+go("language");
 }
-function write(k, v) {
-    localStorage.setItem(storeKey(k), JSON.stringify(v));
+$("continueLang").onclick=()=>{
+if(langReturn==="profile") showPage("profile");
+else go("auth");
+langReturn="auth";
+};
+function openLibrary(category){
+$("category").value=category;
+showPage("library");
 }
-function record(type, path) {
-    let a = read('history').filter(x => x.type !== type || x.path !== path);
-    a.unshift({
-        type, path, date: new Date().toISOString()
-    });
-    write('history', a.slice(0, 100));
+function updateProfile(){
+$("profileName").textContent=
+user?.user_metadata?.full_name||
+user?.email?.split("@")[0]||"Guest";
+$("profileEmail").textContent=user?.email||"Guest account";
+const photo=user?.user_metadata?.avatar_url;
+if(photo) $("avatar").src=photo;
+$("readerLogoutBtn").textContent=
+guest?"Log In":words[lang].logout;
 }
-function renderStars(id, key, app = false) {
-    const el = $(id);
-    if (!el) return;
-    const value = read('ratings').find(x => x.key === key)?.value || 0;
-    el.replaceChildren();
-    el.setAttribute('role', 'group');
-    el.setAttribute('aria-label', 'Choose a star rating');
-    for (let i = 1; i <= 5; i++) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'star-choice' + (i <= value ? ' selected' : '');
-        b.textContent = i <= value ? '★' : '☆';
-        b.setAttribute('aria-label', i + ' out of 5 stars');
-        b.setAttribute('aria-pressed', String(i === value));
-        b.onclick = () => {
-            const ratings = read('ratings').filter(x => x.key !== key);
-            ratings.push({key, value: i});
-            write('ratings', ratings);
-            renderStars(id, key, app);
-            if (app) $('ratingMsg').textContent = i + '/5 stars selected · saved on this device';
-        };
-        el.append(b);
-    }
+$("signupBtn").onclick=async()=>{
+const email=$("readerEmail").value.trim();
+const password=$("readerPassword").value;
+if(!email||!password){
+$("authMessage").textContent="Email aur password likho.";
+return;
 }
-function details(p) {
-    show('detailPage');
-    let el = $('detailContent');
-    el.replaceChildren();
-    let h = document.createElement('h2');
-    h.textContent = label(p);
-    let cover = document.createElement('div');
-    cover.className = 'center brand';
-    cover.textContent = '۞';
-    let sub = document.createElement('p');
-    sub.textContent = 'Book • Naat-o-Manqabat';
-    let stars = document.createElement('div');
-    stars.className = 'stars';
-    stars.id = 'bookStars';
-    el.append(cover, h, sub, stars, btn('Read Book', () => openBook(p)), btn('Save', () => saveBook(p), 'alt'), btn('Back', () => show('library'), 'alt'));
-    renderStars('bookStars', p);
-    commentBox('bookStars', p);
+const {data,error}=await sb.auth.signUp({email,password});
+$("authMessage").textContent=error?error.message:
+"Account ban gaya. Email check karein.";
+if(data?.session){guest=false;showPage("home");}
+};
+$("readerLoginBtn").onclick=async()=>{
+$("authMessage").textContent="Login ho raha hai...";
+const {data,error}=await sb.auth.signInWithPassword({
+email:$("readerEmail").value.trim(),
+password:$("readerPassword").value
+});
+if(error){$("authMessage").textContent=error.message;return;}
+user=data.user;guest=false;
+$("authMessage").textContent="";
+showPage("home");
+};
+$("guestBtn").onclick=()=>{
+guest=true;user=null;showPage("home");
+};
+$("forgotPasswordBtn").onclick=async()=>{
+const email=$("readerEmail").value.trim();
+if(!email){$("authMessage").textContent="Pehle email likho.";return;}
+const {error}=await sb.auth.resetPasswordForEmail(email,{
+redirectTo:location.origin+location.pathname
+});
+$("authMessage").textContent=error?error.message:
+"Reset link ke liye email check karein.";
+};
+$("resetPasswordBtn").onclick=async()=>{
+const {error}=await sb.auth.updateUser({
+password:$("newPassword").value
+});
+$("resetMessage").textContent=error?error.message:
+"Password change ho gaya.";
+if(!error) showPage("home");
+};
+$("readerLogoutBtn").onclick=async()=>{
+if(guest){guest=false;go("auth");return;}
+const {error}=await sb.auth.signOut();
+if(error){alert(error.message);return;}
+user=null;go("auth");
+};
+
+sb.auth.onAuthStateChange((event,session)=>{
+user=session?.user||null;
+if(event==="PASSWORD_RECOVERY"){
+go("resetCard");return;
 }
-function heading(parent, title, action) {
-    let row = document.createElement('div');
-    row.className = 'sectionhead';
-    let h = document.createElement('h3');
-    h.textContent = title;
-    row.append(h, btn('See All', action, 'alt'));
-    parent.append(row);
+if(event==="SIGNED_OUT"){
+guest=false;go("auth");
 }
-async function refreshHome() {
-    let el = $('recent');
-    if (!el)
-        return;
-    el.replaceChildren();
-    try {
-        let [bs, as] = await Promise.all([list('naat-books', 'books'), list('naat-audio')]);
-        if (active !== 'home')
-            return;
-        books = bs.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '')).map(f => 'books/' + f.name);
-        audios = as.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '')).map(f => f.name);
-        for (let [title, items, type] of [['Recently Added Books', books, 'book'], ['Recently Added Audio', audios, 'audio']]) {
-            heading(el, title, () => show(type === 'book' ? 'library' : 'audio'));
-            let row = document.createElement('div');
-            row.className = 'minirow';
-            if (!items.length)
-                row.textContent = 'Abhi kuch upload nahi hua.';
-            items.slice(0, 10).forEach(p => {
-                let b = btn(label(p), () => type === 'book' ? details(p) : show('audio'), 'mini');
-                let icon = document.createElement('span');
-                icon.textContent = type === 'book' ? '▤' : '♫';
-                b.prepend(icon);
-                row.append(b);
-            });
-            el.append(row);
-        }
-    }
-    catch (e) {
-        el.textContent = e.message;
-    }
+});
+
+async function getPDF(){
+const {data:{session}}=await sb.auth.getSession();
+if(!session) throw Error("Pehle login karein.");
+const {data,error}=await sb.storage.from("naat-books")
+.createSignedUrl("books/main.pdf",3600);
+if(error) throw error;
+return data.signedUrl;
 }
-function renderHistory() {
-    let el = $('historyList');
-    el.replaceChildren();
-    let a = read('history');
-    if (!a.length)
-        el.textContent = 'No history yet.';
-    a.forEach(x => {
-        let c = document.createElement('div');
-        c.className = 'card';
-        c.append(btn(label(x.path) + ' • ' + new Date(x.date).toLocaleDateString(), () => x.type === 'book' ? openBook(x.path) : show('audio')));
-        el.append(c);
-    });
+
+pdfjsLib.GlobalWorkerOptions.workerSrc=
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+$("readBtn").onclick=async()=>{
+try{
+const url=await getPDF();
+$("bookStatus").textContent="PDF loading...";
+pdf=await pdfjsLib.getDocument(url).promise;
+showPage("readerCard");
+$("reader").replaceChildren();
+currentPage=1;
+await renderPage(1);
+localStorage.setItem("lastRead","1");
+$("bookStatus").textContent="";
+}catch(e){$("bookStatus").textContent=e.message;}
+};
+
+async function renderPage(n){
+const page=await pdf.getPage(n);
+const base=page.getViewport({scale:1});
+const viewport=page.getViewport({
+scale:Math.max(0.5,$("reader").clientWidth/base.width)
+});
+const canvas=document.createElement("canvas");
+canvas.width=viewport.width;
+canvas.height=viewport.height;
+$("reader").appendChild(canvas);
+await page.render({
+canvasContext:canvas.getContext("2d"),viewport
+}).promise;
 }
-function settings() {
-    let el = $('settingsLang');
-    el.replaceChildren();
-    for (let [k, v] of Object.entries(languages))
-        el.append(btn(v, () => {
-            lang = k;
-            localStorage.setItem('lang', k);
-            translate();
-            settings();
-        }, k === lang ? '' : 'alt'));
+
+$("downloadBtn").onclick=async()=>{
+try{
+const url=await getPDF();
+const response=await fetch(url);
+if(!response.ok) throw Error("Download failed");
+const blob=await response.blob();
+const db=await openDB();
+const tx=db.transaction("books","readwrite");
+tx.objectStore("books").put(blob,"main");
+tx.oncomplete=()=>alert("PDF device mein save ho gayi.");
+}catch(e){alert(e.message);}
+};
+function openDB(){
+return new Promise((resolve,reject)=>{
+const req=indexedDB.open("NoorLibrary",1);
+req.onupgradeneeded=()=>req.result.createObjectStore("books");
+req.onsuccess=()=>resolve(req.result);
+req.onerror=()=>reject(req.error);
+});
 }
-function renderDownloads() {
-    let el = $('downloadList');
-    el.replaceChildren();
-    let a = read('downloads');
-    if (!a.length)
-        el.textContent = 'No saved download links yet.';
-    a.forEach(p => {
-        let c = document.createElement('div');
-        c.className = 'card';
-        c.append(btn(label(p), () => saveBook(p)), btn('Remove', () => {
-            write('downloads', a.filter(x => x !== p));
-            renderDownloads();
-        }, 'alt'));
-        el.append(c);
-    });
+async function renderDownloads(){
+const db=await openDB();
+const req=db.transaction("books").objectStore("books").get("main");
+req.onsuccess=()=>{
+$("downloadList").replaceChildren();
+if(!req.result){$("downloadList").textContent="No saved PDF";return;}
+const b=document.createElement("button");
+b.className="btn";b.textContent="Open saved PDF";
+b.onclick=async()=>{
+pdf=await pdfjsLib.getDocument({
+data:await req.result.arrayBuffer()
+}).promise;
+showPage("readerCard");
+$("reader").replaceChildren();
+await renderPage(1);
+};
+$("downloadList").appendChild(b);
+};
 }
-function setupExtras() {
-    let recent = document.createElement('div');
-    recent.id = 'recent';
-    $('home').append(recent, btn('History', () => show('historyPage'), 'alt'), btn('App Rating', () => show('ratingPage'), 'alt'));
-    let profile = $('profile');
-    for (let [name, page] of [['My Bookmarks', 'saved'], ['Downloads', 'saved'], ['Reading History', 'historyPage'], ['Settings', 'settingsPage'], ['App Rating', 'ratingPage']]) {
-        if (name === 'Downloads')
-            page = 'downloadsPage';
-        let b = btn(name, () => show(page), 'menuitem');
-        profile.insertBefore(b, $('langLabel'));
-    }
-    $('clearHistory').onclick = () => {
-        write('history', []);
-        renderHistory();
-    };
-    $('darkMode').checked = localStorage.getItem('dark') === '1';
-    document.body.classList.toggle('dark', $('darkMode').checked);
-    $('darkMode').onchange = () => {
-        document.body.classList.toggle('dark', $('darkMode').checked);
-        localStorage.setItem('dark', $('darkMode').checked ? '1' : '0');
-    };
+
+$("bookmarkBtn").onclick=()=>{
+localStorage.setItem("bookmarked","1");
+alert("Bookmark save ho gaya.");
+};
+function renderBookmarks(){
+$("bookmarkList").textContent=localStorage.getItem("bookmarked")?
+"Noor-e-Bakshish — Book saved":"No bookmarks yet";
 }
-// Comments are stored on this device, per signed-in user.
-function commentBox(anchor, key) {
-    const target = $(anchor);
-    const old = document.getElementById(anchor + '-comment');
-    if (old)
-        old.remove();
-    const box = document.createElement('div');
-    box.id = anchor + '-comment';
-    box.className = 'comment-panel';
-    const input = document.createElement('textarea');
-    const status = document.createElement('p');
-    input.placeholder = 'Write your comment here…';
-    input.setAttribute('aria-label', 'Your comment');
-    const label = document.createElement('strong');
-    label.textContent = 'Your comment';
-    box.append(label);
-    input.value = read('comments').find(x => x.key === key)?.text || '';
-    box.append(input, btn('Save Comment', () => {
-        const items = read('comments').filter(x => x.key !== key);
-        if (input.value.trim())
-            items.push({
-                key, text: input.value.trim()
-            });
-        write('comments', items);
-        status.textContent = 'Comment saved on this device.';
-    }), status);
-    target.after(box);
+function renderHistory(){
+$("historyList").textContent=localStorage.getItem("lastRead")?
+"Noor-e-Bakshish — Last read":"No reading history";
 }
-setupExtras();
-refreshHome();
+
+$("pdfSearchBtn").onclick=async()=>{
+const q=$("pdfSearchInput").value.trim().toLowerCase();
+$("pdfSearchResults").replaceChildren();
+if(!q||!pdf)return;
+$("pdfSearchStatus").textContent="Searching...";
+for(let n=1;n<=pdf.numPages;n++){
+const page=await pdf.getPage(n);
+const text=await page.getTextContent();
+if(text.items.map(x=>x.str).join(" ").toLowerCase().includes(q)){
+const b=document.createElement("button");
+b.textContent="Page "+n;
+b.onclick=async()=>{
+$("reader").replaceChildren();
+currentPage=n;await renderPage(n);
+};
+$("pdfSearchResults").appendChild(b);
+}
+}
+$("pdfSearchStatus").textContent="Search complete.";
+};
+$("uploadBtn").onclick=async()=>{
+const {data:{session}}=await sb.auth.getSession();
+if(session?.user.id!==ADMIN_UID)return;
+const file=$("pdfFile").files[0];
+if(!file||!file.name.toLowerCase().endsWith(".pdf")){
+$("adminMessage").textContent="PDF select karein.";return;
+}
+const {error}=await sb.storage.from("naat-books")
+.upload("books/main.pdf",file,{
+upsert:true,contentType:"application/pdf"
+});
+$("adminMessage").textContent=error?error.message:"PDF successfully save ho gayi!";
+};
+
+$("removeBtn").onclick=async()=>{
+const {data:{session}}=await sb.auth.getSession();
+if(session?.user.id!==ADMIN_UID)return;
+if(!confirm("PDF remove karni hai?"))return;
+const {error}=await sb.storage.from("naat-books")
+.remove(["books/main.pdf"]);
+$("adminMessage").textContent=error?error.message:"PDF removed.";
+};
+applyLang();
+go("splash");
+setTimeout(async()=>{
+const {data:{session}}=await sb.auth.getSession();
+if(session){user=session.user;showPage("home");}
+else go("welcome");
+},1800);
 </script>
 </body>
 </html>
