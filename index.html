@@ -776,4 +776,62 @@ await loadReviews();
 
 })();
 </script>
+<section class="card">
+  <h2>🎵 Naat Audio</h2>
+  <p>Munawar Meri Aankhon Ko</p>
+
+  <button id="playNaatBtn">Play Naat</button>
+
+  <audio id="naatPlayer" controls
+    style="width:100%;margin-top:15px">
+  </audio>
+
+  <p id="naatStatus" class="muted"></p>
+</section>
+
+<script>
+document.getElementById("playNaatBtn").onclick = async () => {
+  const status = document.getElementById("naatStatus");
+  const player = document.getElementById("naatPlayer");
+
+  try {
+    const { data: session } =
+      await supabaseClient.auth.getSession();
+
+    if (!session.session) {
+      status.textContent = "Pehle login karein.";
+      return;
+    }
+
+    status.textContent = "Naat loading...";
+
+    const { data: files, error } = await supabaseClient
+      .storage.from("naat-audio")
+      .list("", { limit: 100 });
+
+    if (error) throw error;
+
+    const file = files.find(f =>
+      f.name.toLowerCase().startsWith(
+        "munawar meri aankhon ko naat by mohammad farhan ahmed qadri"
+      )
+    );
+
+    if (!file) throw new Error("Audio file nahi mili.");
+
+    const { data, error: err } = await supabaseClient
+      .storage.from("naat-audio")
+      .createSignedUrl(file.name, 3600);
+
+    if (err) throw err;
+
+    player.src = data.signedUrl;
+    status.textContent = "Naat ready! Play karein.";
+    await player.play();
+
+  } catch (e) {
+    status.textContent = e.message;
+  }
+};
+</script>
 </body></html>
