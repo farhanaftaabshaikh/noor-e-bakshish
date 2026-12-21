@@ -577,7 +577,7 @@ pdfSearchInput.value = "";
 pdfSearchStatus.textContent = "";
 };
 </script>
-<section style="padding:20px;background:#075b3d;color:white;border-radius:15px;margin:15px;">
+<section hidden style="display:none!important">
 <h2 style="color:#d7b45a;"> Book Review</h2>
 <div id="starPicker" role="group" aria-label="Choose rating" style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
 <button type="button" class="rateStar" data-value="1" aria-label="1 stars" aria-pressed="false">★</button>
@@ -862,21 +862,30 @@ for(const [id,els] of Object.entries(pages)){
  const el=document.createElement("div");el.className="app-page";el.id="page-"+id;el.hidden=true;main.append(el);containers[id]=el;
  els.forEach(x=>el.append(x));
 }
-containers.home.append(langSec,author);
+containers.account.append(langSec,author);
+const categoryLabel=document.createElement("p");categoryLabel.id="categoryLabel";book.prepend(categoryLabel);
+const profileInfo=document.createElement("div");profileInfo.className="profile-info";containers.account.prepend(profileInfo);
+const adminLink=document.createElement("button");adminLink.textContent="Admin Panel";adminLink.onclick=()=>show("admin");containers.account.append(adminLink);
+const settingsLink=document.createElement("button");settingsLink.textContent="Language / भाषा / زبان";settingsLink.onclick=()=>langSec.scrollIntoView();containers.account.prepend(settingsLink);
 const hero=document.createElement("div");hero.className="home-hero";
-hero.innerHTML='<h2>Noor-e-Bakshish</h2><p id="homeIntro"></p>';
+hero.innerHTML='<div class="mosque-art" aria-hidden="true">☾</div><h2>Noor-e-Bakshish</h2><p id="homeIntro"></p>';
 containers.home.prepend(hero);
 const links=document.createElement("div");links.className="home-links";containers.home.insertBefore(links,langSec);
 const nav=document.createElement("nav");nav.className="app-nav";nav.setAttribute("aria-label","App navigation");document.body.append(nav);
 const words={
-en:{home:"Home",books:"Book Library",audio:"Audio Library",account:"Account",admin:"Admin",reviews:"Rating & Reviews",intro:"Read Naat and Manqabat or listen to audio.",review:"Book Review",public:"Public Reviews",submit:"Submit Review",reviewph:"Write your review...",audioTitle:"Naat Audio Library",audioIntro:"Log in to listen to Naat.",search:"Search Naat...",upload:"Upload Audio",audioAdmin:"Admin – Audio Upload",multi:"Select multiple audio files.",count:"Uploaded audio",save:"Save",play:"Play",del:"Delete",edit:"Edit Review",delReview:"Delete Review"},
-hi:{home:"होम",books:"किताब लाइब्रेरी",audio:"ऑडियो लाइब्रेरी",account:"खाता",admin:"एडमिन",reviews:"रेटिंग और समीक्षा",intro:"नात और मनक़बत पढ़ें या ऑडियो सुनें।",review:"किताब की समीक्षा",public:"सार्वजनिक समीक्षाएं",submit:"समीक्षा भेजें",reviewph:"अपनी समीक्षा लिखें...",audioTitle:"नात ऑडियो लाइब्रेरी",audioIntro:"नात सुनने के लिए लॉगिन करें।",search:"नात खोजें...",upload:"ऑडियो अपलोड करें",audioAdmin:"एडमिन – ऑडियो अपलोड",multi:"कई ऑडियो फ़ाइलें चुनें।",count:"अपलोड किए गए ऑडियो",save:"सेव करें",play:"चलाएं",del:"हटाएं",edit:"समीक्षा बदलें",delReview:"समीक्षा हटाएं"},
-ur:{home:"ہوم",books:"کتاب لائبریری",audio:"آڈیو لائبریری",account:"اکاؤنٹ",admin:"ایڈمن",reviews:"ریٹنگ اور تبصرے",intro:"نعت اور منقبت پڑھیں یا آڈیو سنیں۔",review:"کتاب پر تبصرہ",public:"عوامی تبصرے",submit:"تبصرہ بھیجیں",reviewph:"اپنا تبصرہ لکھیں...",audioTitle:"نعت آڈیو لائبریری",audioIntro:"نعت سننے کے لیے لاگ ان کریں۔",search:"نعت تلاش کریں...",upload:"آڈیو اپ لوڈ کریں",audioAdmin:"ایڈمن – آڈیو اپ لوڈ",multi:"کئی آڈیو فائلیں منتخب کریں۔",count:"اپ لوڈ شدہ آڈیو",save:"محفوظ کریں",play:"چلائیں",del:"ہٹائیں",edit:"تبصرہ بدلیں",delReview:"تبصرہ حذف کریں"},
-hinglish:{home:"Home",books:"Kitab Library",audio:"Audio Library",account:"Account",admin:"Admin",reviews:"Rating & Reviews",intro:"Naat aur Manqabat padhein ya audio sunein.",review:"Book Review",public:"Public Reviews",submit:"Review Submit Karein",reviewph:"Apna review likhein...",audioTitle:"Naat Audio Library",audioIntro:"Naat sunne ke liye login karein.",search:"Naat search karein...",upload:"Audio Upload Karein",audioAdmin:"Admin – Audio Upload",multi:"Ek saath kai audio select karein.",count:"Uploaded Audio",save:"Save",play:"Play",del:"Delete",edit:"Review Edit Karein",delReview:"Review Delete Karein"}
+en:{home:"Home",books:"Book Library",audio:"Audio Library",account:"Profile",admin:"Admin",reviews:"Rating & Reviews",intro:"Read Naat and Manqabat or listen to audio.",review:"Book Review",public:"Public Reviews",submit:"Submit Review",reviewph:"Write your review...",audioTitle:"Naat Audio Library",audioIntro:"Log in to listen to Naat.",search:"Search Naat...",upload:"Upload Audio",audioAdmin:"Admin – Audio Upload",multi:"Select multiple audio files.",count:"Uploaded audio",save:"Save",play:"Play",del:"Delete",edit:"Edit Review",delReview:"Delete Review"},
+hi:{home:"होम",books:"किताब लाइब्रेरी",audio:"ऑडियो लाइब्रेरी",account:"प्रोफाइल",admin:"एडमिन",reviews:"रेटिंग और समीक्षा",intro:"नात और मनक़बत पढ़ें या ऑडियो सुनें।",review:"किताब की समीक्षा",public:"सार्वजनिक समीक्षाएं",submit:"समीक्षा भेजें",reviewph:"अपनी समीक्षा लिखें...",audioTitle:"नात ऑडियो लाइब्रेरी",audioIntro:"नात सुनने के लिए लॉगिन करें।",search:"नात खोजें...",upload:"ऑडियो अपलोड करें",audioAdmin:"एडमिन – ऑडियो अपलोड",multi:"कई ऑडियो फ़ाइलें चुनें।",count:"अपलोड किए गए ऑडियो",save:"सेव करें",play:"चलाएं",del:"हटाएं",edit:"समीक्षा बदलें",delReview:"समीक्षा हटाएं"},
+ur:{home:"ہوم",books:"کتاب لائبریری",audio:"آڈیو لائبریری",account:"پروفائل",admin:"ایڈمن",reviews:"ریٹنگ اور تبصرے",intro:"نعت اور منقبت پڑھیں یا آڈیو سنیں۔",review:"کتاب پر تبصرہ",public:"عوامی تبصرے",submit:"تبصرہ بھیجیں",reviewph:"اپنا تبصرہ لکھیں...",audioTitle:"نعت آڈیو لائبریری",audioIntro:"نعت سننے کے لیے لاگ ان کریں۔",search:"نعت تلاش کریں...",upload:"آڈیو اپ لوڈ کریں",audioAdmin:"ایڈمن – آڈیو اپ لوڈ",multi:"کئی آڈیو فائلیں منتخب کریں۔",count:"اپ لوڈ شدہ آڈیو",save:"محفوظ کریں",play:"چلائیں",del:"ہٹائیں",edit:"تبصرہ بدلیں",delReview:"تبصرہ حذف کریں"},
+hinglish:{home:"Home",books:"Kitab Library",audio:"Audio Library",account:"Profile",admin:"Admin",reviews:"Rating & Reviews",intro:"Naat aur Manqabat padhein ya audio sunein.",review:"Book Review",public:"Public Reviews",submit:"Review Submit Karein",reviewph:"Apna review likhein...",audioTitle:"Naat Audio Library",audioIntro:"Naat sunne ke liye login karein.",search:"Naat search karein...",upload:"Audio Upload Karein",audioAdmin:"Admin – Audio Upload",multi:"Ek saath kai audio select karein.",count:"Uploaded Audio",save:"Save",play:"Play",del:"Delete",edit:"Review Edit Karein",delReview:"Review Delete Karein"}
 };
 let lang=localStorage.getItem("appLanguage")||"en", current="home", isAdmin=false;
 const icons={home:"⌂",books:"▤",audio:"♫",account:"♙",admin:"⚙",reviews:"★"};
 const w=()=>words[lang]||words.en;
+words.en.manqabat="Manqabat"; words.en.hamd="Hamd";
+words.hi.manqabat="मनक़बत"; words.hi.hamd="हम्द";
+words.ur.manqabat="منقبت"; words.ur.hamd="حمد";
+words.hinglish.manqabat="Manqabat"; words.hinglish.hamd="Hamd";
+icons.manqabat="★"; icons.hamd="✧";
 function show(id){
  if(id==="admin"&&!isAdmin) id="account";
  current=id;Object.entries(containers).forEach(([k,v])=>v.hidden=k!==id);
@@ -886,12 +895,12 @@ function show(id){
 function makeButton(id,navMode){
  const b=document.createElement("button");b.type="button";b.dataset.page=id;
  if(navMode){const icon=document.createElement("span");icon.className="symbol";icon.textContent=icons[id];b.append(icon);}
- const label=document.createElement("span");label.textContent=w()[id];b.append(label);b.onclick=()=>show(id);return b;
+ const label=document.createElement("span");label.textContent=w()[id];b.append(label);b.onclick=()=>{if(id==="manqabat"||id==="hamd"){show("books"); document.getElementById("categoryLabel").textContent=w()[id]+" · "+(lang==="hi"?"अभी कोई किताब नहीं":lang==="ur"?"ابھی کوئی کتاب نہیں":"No separate books added yet");}else show(id);};return b;
 }
 function navRender(){
  nav.replaceChildren();
- ["home","books","audio","account",...(isAdmin?["admin"]:[]),"reviews"].forEach(id=>nav.append(makeButton(id,true)));
- links.replaceChildren();["books","audio","account","reviews"].forEach(id=>links.append(makeButton(id,false)));
+ ["home","books","audio","account"].forEach(id=>nav.append(makeButton(id,true)));
+ links.replaceChildren();["books","audio","manqabat","hamd"].forEach(id=>links.append(makeButton(id,false)));
  nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.page===current));
 }
 
@@ -940,34 +949,48 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
  setTimeout(()=>{navRender();if(!isAdmin&&current==="admin")show("account");},0);
 });
 changeLanguage(lang);show("home");
+const gate=document.createElement("div");gate.id="gate";document.body.append(gate);
+let stage="splash", sessionNow=null, started=false;
+const names={en:"English",hi:"हिन्दी",ur:"اردو",hinglish:"Hinglish"};
+function gateRender(){
+ gate.hidden=false;nav.hidden=true;document.body.classList.add("gated");
+ gate.replaceChildren();
+ const panel=document.createElement("div");panel.className="gate-panel";gate.append(panel);
+ const art=document.createElement("div");art.className="mosque-art";art.textContent="☾";panel.append(art);
+ const title=document.createElement("h1");title.textContent="Noor-e-Bakshish";panel.append(title);
+ const p=document.createElement("p");panel.append(p);
+ const add=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=fn;panel.append(b);return b;};
+ if(stage==="splash"){p.textContent="Naat-o-Manqabat Digital Library";p.className="splash-sub";setTimeout(()=>{if(stage==="splash"){stage="welcome";gateRender();}},1600);}
+ else if(stage==="welcome"){p.textContent="Welcome to Noor-e-Bakshish";add("Get Started →",()=>{stage="language";gateRender();});}
+ else if(stage==="language"){p.textContent="Select Language";for(const [k,v] of Object.entries(names))add(v,()=>{lang=k;localStorage.setItem("appLanguage",k);changeLanguage(k);stage="login";gateRender();});}
+ else if(stage==="login"){p.textContent="Log In to continue";const email=document.createElement("input");email.type="email";email.placeholder="Email";panel.append(email);const pass=document.createElement("input");pass.type="password";pass.placeholder="Password";panel.append(pass);const msg=document.createElement("p");
+ add("Log In",async()=>{const {error}=await supabaseClient.auth.signInWithPassword({email:email.value.trim(),password:pass.value});if(error)msg.textContent=error.message;});
+ add("Sign Up",async()=>{const {error}=await supabaseClient.auth.signUp({email:email.value.trim(),password:pass.value});msg.textContent=error?error.message:"Email check karein.";});
+ add("Forgot Password?",async()=>{const {error}=await supabaseClient.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:location.origin+location.pathname});msg.textContent=error?error.message:"Email check karein.";});panel.append(msg);}
+}
+function applySession(session){sessionNow=session;isAdmin=session?.user?.id===ADMIN_UID;
+ profileInfo.textContent=session?.user?.email||"";adminLink.hidden=!isAdmin;
+ account.querySelector("h2").textContent=({en:"Profile",hi:"प्रोफाइल",ur:"پروفائل",hinglish:"Profile"})[lang]||"Profile";
+ account.querySelectorAll("input,#signupBtn,#readerLoginBtn,#forgotPasswordBtn, .muted").forEach(e=>e.hidden=!!session);
+ document.getElementById("readerLogoutBtn").classList.toggle("hidden",!session);
+ if(session){gate.hidden=true;nav.hidden=false;document.body.classList.remove("gated");if(!started){started=true;show("home");} }
+ else if(started){started=false;stage="login";gateRender();}
+ navRender();
+}
+gateRender();
+supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==="PASSWORD_RECOVERY"){gate.hidden=true;nav.hidden=false;document.body.classList.remove("gated");show("account");document.getElementById("resetCard").classList.remove("hidden");}else applySession(session);},0);});
+supabaseClient.auth.getSession().then(({data})=>{if(data.session)applySession(data.session);});
+
 })();
 </script>
 <style>
-#entryGate{position:fixed;inset:0;z-index:1000;overflow:auto;background:radial-gradient(ellipse at top,#14754f,#043d2a 70%);color:#fff;padding:24px 14px;display:flex;align-items:center;flex-direction:column;gap:10px}
-#entryGate[hidden]{display:none!important}#entryGate .entryBrand{text-align:center;color:#f5d987;margin:18px 0}#entryGate .card{width:min(100%,460px);margin:4px 0;color:#183329}#entryGate button{border:1px solid #d7b45a}#entryGate .active{background:#d7b45a;color:#043d2a}body.entryLocked{overflow:hidden}
+[hidden]{display:none!important}body{background:#fff7df;color:#103e2b;font-family:Arial,sans-serif}header{padding:14px 10px}header .orn,header p{display:none}header h1{font-size:22px;margin:0}main{margin:12px auto}.card{background:#fff9e8;border:1px solid #d7b45a;box-shadow:0 3px 10px #173d2b18}.home-hero{padding:0 0 12px;overflow:hidden;background:#064b30}.home-hero h2{margin:8px;color:#ffe49a}.home-hero p{margin:8px}.home-links button{background:linear-gradient(145deg,#087143,#03432a);color:#fff4cb;border:2px solid #d7b45a;border-radius:14px;font-size:17px;min-height:84px}.app-nav{background:#043d2a}.app-nav button.active{background:#d7b45a}.profile-info{background:#075b3d;color:#fff4cf;border:2px solid #d7b45a;border-radius:18px;text-align:center;padding:22px;overflow-wrap:anywhere}.profile-info:before{content:"◉";display:block;font-size:42px;color:#f5d987}.mosque-art{height:150px;background:radial-gradient(ellipse at 50% 70%,#2d9863,#075b3d 55%,#032e20);color:#f5d987;display:grid;place-items:center;font-size:64px;border-bottom:2px solid #d7b45a}.mosque-art:after{content:"🕌";font-size:65px;line-height:1}.mosque-art{position:relative;padding-bottom:45px}.mosque-art:after{position:absolute;bottom:0;left:0;right:0}#gate{position:fixed;inset:0;z-index:999;background:radial-gradient(ellipse at top,#14754f,#043d2a 75%);overflow:auto;display:grid;place-items:center;padding:16px}#gate .gate-panel{width:min(100%,430px);text-align:center;border:2px solid #d7b45a;border-radius:24px;background:#fff7df;overflow:hidden;padding:0 16px 22px;box-shadow:0 8px 30px #001a1280}#gate .mosque-art{margin:0 -16px;height:180px}#gate h1{font-family:Georgia,serif;color:#075b3d;font-size:30px}#gate p{font-weight:600}#gate button{display:block;width:100%;margin:9px 0;border:1px solid #d7b45a;border-radius:22px;background:#075b3d;color:#fff4ce}#gate input{width:100%;padding:12px;border:1px solid #c8b474;border-radius:12px;margin:5px 0}#languageBoxes{grid-template-columns:1fr!important}.gated{overflow:hidden}
 </style>
-<script>
-(()=>{
-const gate=document.createElement('div');gate.id='entryGate';gate.innerHTML='<div class="entryBrand"><div style="font-size:36px">۞</div><h1>Noor-e-Bakshish</h1><p>Naat-o-Manqabat Digital Library</p></div>';document.body.append(gate);
-const language=document.getElementById('languageBoxes').closest('section');
-const account=document.getElementById('readerEmail').closest('section');
-const langPlace=document.createComment('language');language.before(langPlace);
-const accPlace=document.createComment('account');account.before(accPlace);
-let selected=false, signed=false;
-const next=document.createElement('button');next.type='button';next.textContent='Continue';language.append(next);
-const labels={en:'Continue',hi:'आगे बढ़ें',ur:'آگے بڑھیں',hinglish:'Aage Badhein'};
-function loginStep(){selected=true;language.hidden=true;account.hidden=false;gate.append(account);}
-next.onclick=loginStep;
-const back=document.createElement('button');back.type='button';back.textContent='←';back.setAttribute('aria-label','Change language');account.append(back);back.onclick=()=>{selected=false;account.hidden=true;language.hidden=false;};
-document.querySelectorAll('#languageBoxes button').forEach(b=>b.addEventListener('click',()=>{next.textContent=labels[b.dataset.lang];}));
-function lock(){signed=false;gate.hidden=false;document.body.classList.add('entryLocked');language.hidden=false;account.hidden=true;gate.append(language,account);selected=false;}
-function unlock(){signed=true;gate.hidden=true;document.body.classList.remove('entryLocked');langPlace.after(language);accPlace.after(account);language.hidden=false;account.hidden=false;}
-lock();
-if(typeof supabaseClient!=='undefined'){
- supabaseClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='PASSWORD_RECOVERY'){gate.hidden=true;document.body.classList.remove('entryLocked');langPlace.after(language);accPlace.after(account);language.hidden=false;account.hidden=false;return;}if(session){unlock();}else if(signed){lock();}},0);});
- supabaseClient.auth.getSession().then(({data})=>{if(data.session)unlock();}).catch(()=>{});
-}
-})();
-</script>
-
-</body></html>
+<style>
+.mosque-art{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23053e29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238fb68a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22d%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2386bd64%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23168144%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23034629%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%23fff2a2%22%20stop-opacity%3D%22.8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f8d578%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url%28%23sky%29%22%20d%3D%22M0%200h600v260H0z%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22115%22%20r%3D%22150%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M315%2022a23%2023%200%201%200%2024%2031%2021%2021%200%200%201-24-31%22%20fill%3D%22%23ffe8a0%22%2F%3E%3Cg%20fill%3D%22%23f7e6b4%22%20stroke%3D%22%23b58e40%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M70%20184h460v76H70z%22%2F%3E%3Cpath%20d%3D%22M110%20165h380v95H110z%22%2F%3E%3Cpath%20d%3D%22M80%20185V70h18v115zm422%200V70h18v115z%22%2F%3E%3Cpath%20d%3D%22M74%2070l15-25%2015%2025zm422%200%2015-25%2015%2025z%22%2F%3E%3Cpath%20d%3D%22M145%20177v-57h13v57zm297%200v-57h13v57z%22%2F%3E%3Cpath%20d%3D%22M139%20120l12-20%2013%2020zm297%200%2012-20%2013%2020z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M205%20173c-3-50%2044-69%2095-94%2051%2025%2098%2044%2095%2094z%22%20fill%3D%22url%28%23d%29%22%20stroke%3D%22%23e0bf63%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M300%2079v-20m-5%205%205-9%205%209%22%20fill%3D%22none%22%20stroke%3D%22%23f5d987%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M201%20173h198v15H201z%22%20fill%3D%22%23e9d29a%22%20stroke%3D%22%23a7843e%22%20stroke-width%3D%222%22%2F%3E%3Cg%20fill%3D%22%23446b4d%22%3E%3Cpath%20d%3D%22M275%20260v-39q25-37%2050%200v39z%22%2F%3E%3Cpath%20d%3D%22M125%20240v-25q13-20%2026%200v25zm45%200v-25q13-20%2026%200v25zm234%200v-25q13-20%2026%200v25zm45%200v-25q13-20%2026%200v25z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20245q50-40%20100%200t100%200v15H0zm400%200q50-40%20100%200t100%200v15H400z%22%20fill%3D%22%23064b30%22%2F%3E%3Cpath%20d%3D%22M6%208h588v244H6z%22%20fill%3D%22none%22%20stroke%3D%22%23d7b45a%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E");background-size:cover;background-position:center;color:transparent;padding:0;display:block}
+.mosque-art:after{content:none}
+#gate .gate-panel{background:#fff8e4;border:3px double #d7b45a}
+#gate .gate-panel h1{color:#075b3d}
+#gate .gate-panel p{color:#143d2b}
+#gate .gate-panel .splash-sub{padding-bottom:28px}
+</style></body></html>
