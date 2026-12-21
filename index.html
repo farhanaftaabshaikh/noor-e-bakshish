@@ -13,30 +13,50 @@ body{margin:0;background:#f5f7f4;color:#183329;font-family:Georgia,serif}
 header{background:linear-gradient(140deg,var(--deep),var(--
 green));color:white;padding:30px 20px 26px;text-align:center;border-
 bottom:4px solid var(--gold)}
-header .orn{color:var(--gold);font-size:24px;letter-spacing:7px}h1{margin:9px 
-0 5px;font-size:29px;color:#f5d987}header p{margin:5px 
+header .orn{color:var(--gold);font-size:24px;letter-spacing:7px}h1{margin:9px
+0 5px;font-size:29px;color:#f5d987}header p{margin:5px
 0;color:#e5eee9;font:14px Arial,sans-serif}
-main{max-width:760px;margin:22px auto;padding:0 
+main{max-width:760px;margin:22px auto;padding:0
 15px}.card{background:white;border:1px solid #e2e9e3;border-
 radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 14px #173d2b0d}
 h2{color:var(--green);margin:0 0 12px;font-
 size:20px}.muted{color:#66756c;font:13px Arial,sans-serif;line-height:1.5}
 button,.filebtn{background:var(--green);color:white;border:0;border-
-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font: bold 14px 
+radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font: bold 14px
 Arial,sans-serif}
-button.secondary{background:#f4edda;color:#5b4612;border:1px solid 
+button.secondary{background:#f4edda;color:#5b4612;border:1px solid
 #e4d29c}
 button:disabled{opacity:.45;cursor:not-
 allowed}.actions{display:flex;gap:10px;flex-wrap:wrap}
-input[type=password],input[type=text],input[type=file]{width:100%;margin:8px 
+input[type=password],input[type=text],input[type=file]{width:100%;margin:8px
 0 12px;padding:11px;border:1px solid #cbd8ce;border-radius:9px}
 #reader{width:100%;height:70vh;border:1px solid #d6dfd8;border-
 radius:10px;background:#fafafa}
 .hidden{display:none!important}.tag{display:inline-
-block;background:#f4edda;color:#705817;border-radius:30px;padding:5px 
+block;background:#f4edda;color:#705817;border-radius:30px;padding:5px
 10px;font:12px Arial,sans-serif}
 footer{text-align:center;color:#78857d;font:12px Arial,sans-
 serif;padding:22px}
+/* Green and gold library theme */
+body{background:linear-gradient(180deg,#e8f1e9 0,#faf8ef 420px,#f5f7f4 
+100%);min-height:100vh}
+header{position:relative;overflow:hidden;padding:34px 16px 
+28px;background:radial-gradient(ellipse at 50% 0%,#14754f,#043d2a 
+75%);border-bottom:4px solid #d7b45a}
+header:before,header:after{content:" ";position:absolute;top:20px;color:#d7b
+45a;opacity:.65;font-size:24px}header:before{left:9%}header:after{right:9%} header .orn{font-size:34px;letter-spacing:4px}h1{font-
+size:clamp(28px,7vw,42px);letter-spacing:.5px}
+main{margin:18px auto;max-width:760px}.card{border:1px solid 
+#d6c794;border-radius:18px;background:#fffef9;box-shadow:0 5px 18px 
+#163c2812;padding:18px;margin:14px 0}
+button{min-height:44px;transition:background .15s}button:active{opacity:.8}
+button.secondary{background:#f7edcf}
+#languageBoxes button{border:1px solid 
+#d7b45a;background:#f8f1dc;color:#075b3d;font-size:16px}#languageBoxes 
+button.active{background:#075b3d;color:white}
+input,textarea,select{font:16px Arial,sans-serif}
+#audioCard,#audioAdmin{border-radius:16px}#audioList>div{padding:12px!
+important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/
 pdf.min.js"></script>
@@ -55,18 +75,18 @@ ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 <main>
 <section class="card">
 <h2 style="text-align:center">Select Language</h2>
- <div id="languageBoxes" style="display:grid;grid-template-columns:1fr 
+<div id="languageBoxes" style="display:grid;grid-template-columns:1fr
 1fr;gap:12px;">
-<button data-lang="hi">हद</button>
+<button data-lang="hi">हन्द</button>
 <button data-lang="en">English</button>
- <button data-lang="ur"> ودرا> /button>
+<button data-lang="ur"> ودرا> /button>
 <button data-lang="hinglish">Hinglish</button>
 </div>
 </section>
 <section class="card">
 <span class="tag">Digital Kitaab</span>
 <h2 style="margin-top:12px">Kitab Padhein</h2>
- <p id="bookStatus" class="muted">Abhi kitab upload nahi hui hai. Admin 
+<p id="bookStatus" class="muted">Abhi kitab upload nahi hui hai. Admin
 PDF upload karega to yahan nazar aayegi.</p>
 <div class="actions">
 <button id="readBtn" disabled>Read Book</button>
@@ -81,7 +101,7 @@ items:center">
 button>
 </div>
 <div class="actions" style="gap:8px;margin-bottom:12px">
- <input id="pdfSearchInput" type="text" placeholder="Naat ya lafz search 
+<input id="pdfSearchInput" type="text" placeholder="Naat ya lafz search
 karein..." style="flex:1;min-width:180px;margin:0">
 <button type="button" id="pdfSearchBtn">Search</button>
 </div>
@@ -89,12 +109,12 @@ karein..." style="flex:1;min-width:180px;margin:0">
 <div id="pdfSearchResults" class="muted"></div>
 <div id="reader" style="overflow:auto;height:70vh;">
 </div>
- <p class="muted">Offline reading ke liye PDF is browser/device par save 
+<p class="muted">Offline reading ke liye PDF is browser/device par save
 rahegi.</p>
 </section>
 <section class="card">
 <h2>Reader Account</h2>
-<p class="muted">Kitab padhne ke liye apna account banayein ya login 
+<p class="muted">Kitab padhne ke liye apna account banayein ya login
 karein.</p>
 <input id="readerEmail" type="text" placeholder="Email address">
 <input id="readerPassword" type="password" placeholder="Password">
@@ -116,7 +136,7 @@ button>
 <section class="card">
 <h2>About Author</h2>
 <p><b>Mohammed Farhan Raza Qadri</b></p>
- <p class="muted">Noor-e-Bakshish — Naat aur Manqabat padhne ke liye ek 
+<p class="muted">Noor-e-Bakshish — Naat aur Manqabat padhne ke liye ek
 digital library.</p>
 </section>
 <section class="card hidden" id="adminCard">
@@ -133,21 +153,13 @@ digital library.</p>
 </section>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></
 script>
- <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/
-pdf.min.js"></script>
 <script>
 const SUPABASE_URL = "https://dqzwxhqgqhczavdqoxis.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lEmTGImcOX3P2NbL6-
 FWOg_6qeYBgx2";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, 
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,
 SUPABASE_KEY);
 console.log("Supabase connected");
- document.querySelectorAll("#languageBoxes button").forEach(btn => {
-btn.onclick = () => {
-localStorage.setItem("appLanguage", btn.dataset.lang);
-alert("Language selected!");
-};
-});
 document.getElementById("forgotPasswordBtn").onclick = async () => {
 const email = document.getElementById("readerEmail").value.trim();
 const msg = document.getElementById("authMessage");
@@ -222,8 +234,7 @@ login: "Login",
 logout: "Logout",
 forgot: "Forgot Password",
 pdf: "PDF Reader",
-close: "Close",
-author: "About Author",
+close: "Close", author: "About Author",
 bio: "A digital library for reading Naat and Manqabat.",
 admin: "Admin Panel",
 adminPass: "Admin password",
@@ -234,65 +245,31 @@ save: "Save Password",
 status: "No book has been uploaded yet."
 },
 hi: {
-language: "भाषा चुन",
- book: "
-डजटल 
-कताब",
-heading: "
-कताब पढ़",
-read: "
-कताब पढ़",
-download: "PDF डाउनलोड कर",
-reader: "पाठक खाता",
-intro: "
-कताब पढ़नेकेलए खाता बनाएंया लॉ
-गन कर।",
-email: "ईमेल पता",
-password: "पासवड)",
-signup: "खाता बनाएं",
-login: "लॉ
-गन",
-logout: "लॉगआउट",
-forgot: "पासवड)भूल गए?",
-pdf: "PDF रीडर",
-close: "बंद कर",
-author: "लेखक केबारेम",
-bio: "नात और मनक़बत पढ़नेकेलए एक 
-डजटल लाइ0ेरी।",
-admin: "एड1मन पैनल",
-adminPass: "एड1मन पासवड)",
-upload: "PDF सेव कर",
-remove: "PDF हटाएं",
-newPass: "नया पासवड)",
-save: "पासवड)सेव कर",
-status: "अभी कोई 
-कताब अपलोड नह4 5ई है।"
+language:"भाषा चुन", book:"डजटल कताब", heading:"कताब पढ़", read:"कताब पढ़", 
+download:"PDF सेव कर", reader:"पाठक खाता", intro:"कताब पढ़नेकेलए खाता बनाएंया
+लॉगन कर।", email:"ईमेल पत
+◌ा", password:"पासवड'", signup:"खाता बनाएं", login:"लॉगन", logout:"लॉगआउट", 
+forgot:"पासवड'भूल गए?
+", pdf:"PDF रीडर", close:"बंद कर", author:"लेखक केबारेम", bio:"नात और मनक़बत पढ़ने
+केलए एक ड
+ि◌जटल लाइ0ेरी।", admin:"एड1मन पैनल", adminPass:"एड1मन पासवड'", upload:"PDF 
+सेव कर", remove:"PDF
+हटाएं", newPass:"नया पासवड'", save:"पासवड'सेव कर", status:"अभी कोई कताब अपलोड
+नह5 6ई है।"
 },
 ur: {
-," نابز بختنم ںیرک " :language 
-," لٹیجیڈ باتک " :book 
-," باتک ںیھڑپ " :heading 
-," باتک ںیھڑپ " :read 
-," یپ یڈ فیا نؤاڈ ڈول ںیرک " :download 
-," یراق اک ٹنؤاکا " :reader 
-," باتک ےنھڑپ ےک ےیل ٹنؤاکا ںیئانب ای گلا نا ۔ںیرک " :intro 
-," یا لیم ہتپ " :email 
-," ساپ ڈرو " :password 
-," ٹنؤاکا ںیئانب " :signup 
-," گلا نا " :login 
-," گلا ٹؤآ " :logout 
-," ساپ ڈرو لوھب ؟ےئگ " :forgot 
-," یپ یڈ فیا رڈیر " :pdf 
-," دنب ںیرک " :close 
-," فنصم ےک ےراب ںیم " :author 
-," تعن روا تبقنم ےنھڑپ ےک ےیل کیا لٹیجیڈ ۔یریربئلا " :bio 
-," نمڈیا لنیپ " :admin 
-," نمڈیا ساپ ڈرو " :adminPass 
-," یپ یڈ فیا ظوفحم ںیرک " :upload 
-," یپ یڈ فیا ںیئاٹہ " :remove 
-," این ساپ ڈرو " :newPass 
-," ساپ ڈرو ظوفحم ںیرک " :save
-" یھبا یئوک باتک پا ڈول ںیہن یئوہ ۔ےہ " :status 
+باتک ":read , "باتک ںیھڑپ ":heading , "لٹیجیڈ باتک ":book , "نابز بختنم ںیرک ":language
+ںیھڑپ ," PDF":download ظوفحم ںیرک ," reader" : یراق اک ٹنؤاکا ," intro" : باتک ےنھڑپ ےک ےیل
+ٹنؤاکا ںیئانب ای گلا نا ۔ںیرک ," em
+ ," گلا نا ":login , "ٹنؤاکا ںیئانب ":signup , "ساپ ڈرو ":password , "یا لیم ہتپ ":ail
+forg , "گلا ٹؤآ ":logout
+فنصم ےک ےراب ":author , "دنب ںیرک ":close , "یپ یڈ فیا رڈیر ":pdf , "ساپ ڈرو لوھب ؟ےئگ ":ot
+ںیم ," bio" : تعن
+روا تبقنم ےنھڑپ ےک ےیل کیا لٹیجیڈ ۔یریربئلا ," admin" : نمڈیا لنیپ ," adminPass" : نمڈیا
+ساپ ڈرو ," upload:
+ساپ ڈرو ":save , "این ساپ ڈرو ":newPass , "ںیئاٹہ PDF":remove , "ظوفحم ںیرک PDF"
+ظوفحم ںیرک ," status" : ھبا
+ی یئوک باتک پا ڈول ںیہن یئوہ ۔ےہ "
 },
 hinglish: {
 language: "Language Chunein",
@@ -323,6 +300,8 @@ status: "Abhi koi kitab upload nahi hui hai."
 };
 function changeLanguage(lang) {
 const t = translations[lang] || translations.en;
+ document.querySelectorAll("#languageBoxes 
+button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
 const setText = (selector, value) => {
 const el = document.querySelector(selector);
 if (el) el.textContent = value;
@@ -348,8 +327,7 @@ const intro = reader.querySelector("p");
 if (intro) intro.textContent = t.intro;
 }
 const labels = {
-readBtn: t.read,
-downloadBtn: t.download,
+readBtn: t.read, downloadBtn: t.download,
 signupBtn: t.signup,
 readerLoginBtn: t.login,
 readerLogoutBtn: t.logout,
@@ -368,7 +346,7 @@ setText("label[for='adminPass']", t.adminPass);
 document.querySelectorAll("main section").forEach(section => {
 const h = section.querySelector("h2");
 if (!h) return;
-if (section.querySelector("#adminPass")) {
+if (section.id === "adminCard") {
 h.textContent = t.admin;
 }
 if (section.querySelector("b") &&
@@ -444,8 +422,7 @@ const removeBtn = document.getElementById("removeBtn");
 if (!confirm("Kya aap PDF remove karna chahte hain?")) {
 return;
 }
-removeBtn.disabled = true;
-adminMessage.textContent = "PDF remove ho rahi hai...";
+removeBtn.disabled = true; adminMessage.textContent = "PDF remove ho rahi hai...";
 try {
 const { data: sessionData } =
 await supabaseClient.auth.getSession();
@@ -766,7 +743,7 @@ top:12px"></audio>
 <p id="naatStatus" class="muted" role="status"></p>
 <div id="audioAdmin" class="hidden">
 <h3>Admin – Audio Upload</h3>
- <input id="audioFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" 
+<input id="audioFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac"
 multiple>
 <button id="audioUpload">Upload Audio</button>
 <p class="muted">Ek saath kai audio select kar sakte hain.</p>
@@ -778,8 +755,8 @@ const el = id => document.getElementById(id);
 const bucket = supabaseClient.storage.from("naat-audio");
 const status = el("naatStatus"), list = el("audioList"), player = el("naatPlayer");
 let files = [], admin = false, generation = 0, playVersion = 0;
- const title = name => name.replace(/^[0-9]{13}-[a-z0-9]+-/, "").replace(/\.
-(mp3|m4a|wav|ogg|aac|webm|flac)$/i, "");
+ const title = name => name.replace(/^[0-9]{13}-[a-z0-9]+-/, "").replace(/\.(mp3|
+m4a|wav|ogg|aac|webm|flac)$/i, "");
 function render() {
 list.replaceChildren();
 const q = el("audioSearch").value.trim().toLowerCase();
@@ -800,10 +777,10 @@ if (version !== playVersion) return;
 player.src = data.signedUrl;
 status.textContent = title(f.name);
 try { await player.play(); } catch (_) {
- if (version === playVersion) status.textContent = "Play karne ke liye 
-audio player ka button dabayein.";
+ if (version === playVersion) status.textContent = "Play karne ke liye audio 
+player ka button dabayein.";
 }
- } catch (e) { if (version === playVersion) status.textContent = "Error: " +
+} catch (e) { if (version === playVersion) status.textContent = "Error: " +
 e.message; }
 };
 row.append(name, play);
@@ -816,8 +793,8 @@ del.onclick = async () => {
 if (!confirm("Ye audio delete karna hai?")) return;
 try {
 const {data:{session}} = await supabaseClient.auth.getSession();
- if (session?.user?.id !== ADMIN_UID) throw new Error("Admin login 
-zaroori hai.");
+ if (session?.user?.id !== ADMIN_UID) throw new Error("Admin login zaroori 
+hai.");
 const {error} = await bucket.remove([f.name]);
 if (error) throw error;
 player.pause(); player.removeAttribute("src"); player.load();
@@ -843,7 +820,7 @@ status.textContent = "Audio list load ho rahi hai...";
 try {
 let all = [], offset = 0;
 while (true) {
- const {data, error} = await bucket.list("", {limit:100, offset, sortBy:
+const {data, error} = await bucket.list("", {limit:100, offset, sortBy:
 {column:"name",order:"asc"}});
 if (error) throw error;
 if (g !== generation) return;
@@ -854,13 +831,13 @@ offset += 100;
 files = all; render();
 status.textContent = files.length ? files.length + " audio available." : "Abhi 
 audio nahi hai.";
- } catch(e) { if (g === generation) status.textContent = "Error: " + 
+} catch(e) { if (g === generation) status.textContent = "Error: " +
 e.message; }
 }
 el("audioSearch").oninput = render;
 el("audioUpload").onclick = async () => {
 const selected = Array.from(el("audioFiles").files);
- if (!selected.length) { status.textContent = "Pehle audio select karein."; 
+if (!selected.length) { status.textContent = "Pehle audio select karein.";
 return; }
 const btn = el("audioUpload"); btn.disabled = true;
 let count = 0;
@@ -869,13 +846,13 @@ const {data:{session}} = await supabaseClient.auth.getSession();
  if (session?.user?.id !== ADMIN_UID) throw new Error("Admin login zaroori 
 hai.");
 for (const f of selected) {
- if (!f.type.startsWith("audio/") && !/\.(mp3|m4a|wav|ogg|aac|webm|flac)
-$/i.test(f.name))
+ if (!f.type.startsWith("audio/") && !/\.(mp3|m4a|wav|ogg|aac|webm|flac)$/
+i.test(f.name))
 throw new Error("Sirf audio file select karein: " + f.name);
- const name = Date.now() + "-" + Math.random().toString(36).slice(2,9) + 
+const name = Date.now() + "-" + Math.random().toString(36).slice(2,9) +
 "-" + f.name.replace(/[\/\\]/g, "_");
 status.textContent = "Upload " + (count+1) + "/" + selected.length;
- const {error} = await bucket.upload(name, f, {contentType:f.type || "audio/
+ const {error} = await bucket.upload(name, f, {contentType:f.type || "audio/ 
 mpeg", upsert:false});
 if (error) throw error;
 count++;
