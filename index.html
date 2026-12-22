@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#043d2a">
 <title>Noor-e-Bakshish</title>
 <link rel="manifest" href="manifest.json">
@@ -15,448 +14,358 @@ content="width=device-width,initial-scale=1">
 --cream:#fff8e7;
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-background:var(--cream);
-color:var(--dark);
-font-family:Arial,sans-serif;
-}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,sans-serif}
 .hidden{display:none!important}
 .screen{min-height:100vh}
-.green{
-background:linear-gradient(150deg,
-#032c1d,#075b3d,#043d2a);
-color:white;
-}
+.green{background:linear-gradient(145deg,#032c1d,#075b3d,#043d2a);color:white}
+.pad{padding:20px}
+.center{text-align:center}
 h1,h2,h3{font-family:Georgia,serif}
 h1,h2{text-align:center}
 h1{color:var(--gold)}
-button,input,select{font-size:16px}
-button{
-cursor:pointer;
-font-weight:bold;
-border:1px solid var(--gold);
-border-radius:14px;
-padding:13px;
-}
-.btn{
-width:100%;
-background:var(--green);
-color:white;
-margin:7px 0;
-}
-.outline{
-background:var(--cream);
-color:var(--dark);
-}
-.center{text-align:center}
-.card{
-background:var(--cream);
-border:1px solid var(--gold);
-border-radius:18px;
-padding:18px;
-margin:12px 0;
-}
-.pad{padding:18px}
-input{
-width:100%;
-padding:14px;
-margin:7px 0;
-border:1px solid var(--gold);
-border-radius:12px;
-}
-.brand{
-font-family:Georgia,serif;
-font-size:32px;
-font-weight:bold;
-color:var(--gold);
-text-align:center;
-}
-.lang-option{
-display:block;
-width:100%;
-margin:10px 0;
-background:var(--cream);
-color:var(--dark);
-}
-.selected{
-background:var(--green)!important;
-color:white!important;
-}
-.topbar{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:15px;
-background:var(--dark);
-color:white;
-border-bottom:2px solid var(--gold);
-}
-.tiles{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-.tile{
-min-height:100px;
-background:var(--green);
-color:white;
-font-size:18px;
-}
-.content{padding:14px 14px 90px}
-.bottom-nav{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-display:flex;
-justify-content:space-around;
-background:var(--dark);
-border-top:2px solid var(--gold);
-z-index:20;
-}
-.bottom-nav button{
-background:none;
-border:0;
-color:white;
-font-size:12px;
-padding:10px 3px;
-}
-.avatar{
-width:86px;
-height:86px;
-border:3px solid var(--gold);
-border-radius:50%;
-object-fit:cover;
-background:#e1eee8;
-}
-.profile-item{
-width:100%;
-text-align:left;
-background:var(--cream);
-color:var(--dark);
-border:0;
-border-bottom:1px solid #d7c89c;
-border-radius:0;
-}
-.decor{
-text-align:center;
-font-size:34px;
-color:var(--gold);
-padding:12px;
-}
-.hero{
-background:var(--dark);
-color:var(--gold);
-padding:25px 12px;
-text-align:center;
-border:2px solid var(--gold);
-border-radius:18px;
-}
-#reader{
-height:65vh;
-overflow:auto;
-background:#ddd;
-}
-#reader canvas{
-display:block;
-max-width:100%;
-margin:8px auto;
-}
+button,input,select,textarea{font-size:16px;font-family:inherit}
+button{cursor:pointer;border:1px solid var(--gold);border-radius:14px;padding:13px;font-weight:bold}
+.btn{width:100%;background:var(--green);color:white;margin:7px 0}
+.outline{background:var(--cream);color:var(--dark)}
+input,select,textarea{width:100%;padding:14px;margin:7px 0;border:1px solid var(--gold);border-radius:12px;background:white;color:var(--dark)}
+.card{background:var(--cream);color:var(--dark);border:1px solid var(--gold);border-radius:20px;padding:18px;margin:14px 0}
+.brand{font: bold 30px Georgia,serif;color:var(--gold);text-align:center}
+.hero{background:var(--dark);color:var(--gold);padding:24px 12px;text-align:center;border:2px solid var(--gold);border-radius:20px}
+.mosque{width:100%;max-width:360px;display:block;margin:20px auto}
+.decor{text-align:center;font-size:34px;color:var(--gold);padding:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--dark);color:white;border-bottom:2px solid var(--gold)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{min-height:110px;background:var(--green);color:white;font-size:18px}
+.content{padding:16px 14px 90px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:space-around;background:var(--dark);border-top:2px solid var(--gold);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.bottom-nav button{background:none;border:0;color:white;font-size:13px;padding:10px}
+.avatar{width:86px;height:86px;border:3px solid var(--gold);border-radius:50%;object-fit:cover;background:#e1eee8}
+.profile-item{width:100%;text-align:left;background:var(--cream);color:var(--dark);border:0;border-bottom:1px solid #d7c89c;border-radius:0}
+.lang-option{display:block;width:100%;margin:10px 0;background:var(--cream);color:var(--dark)}
+.selected{background:var(--green)!important;color:white!important}
+#reader{height:65vh;overflow:auto;background:#ddd}
+#reader canvas{display:block;max-width:100%;margin:8px auto}
+audio{width:100%;margin:10px 0}
+.stars{display:flex;justify-content:center;gap:4px}
+.stars button{font-size:27px;padding:8px;background:transparent;border:0;color:#a89a78}
+.stars button.active{color:#c28b00}
+.msg{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<!-- SPLASH -->
+
 <section id="splash" class="screen green center pad">
 <div class="decor">☪ ✦ ☪</div>
-<h1>Noor-e-Bakshish</h1>
-<h2>Naat-o-Manqabat<br>Digital Library</h2>
-<p>Read • Learn • Feel the Peace</p>
+<div class="brand">Noor-e-Bakshish</div>
+<h2>Naat Digital Library</h2>
+<p>By Mohammed Farhan Raza Qadri</p>
 </section>
 
-<!-- WELCOME -->
 <section id="welcome" class="screen green pad hidden">
 <div class="brand">Noor-e-Bakshish</div>
-<div class="decor">☪</div>
+<svg class="mosque" viewBox="0 0 360 180" aria-label="Mosque illustration">
+<g fill="#d7b45a">
+<path d="M20 155V55h12v100h12V55h12v100z"/>
+<path d="M17 55l9-18 9 18zm24 0l9-18 9 18z"/>
+<path d="M304 155V55h12v100h12V55h12v100z"/>
+<path d="M301 55l9-18 9 18zm24 0l9-18 9 18z"/>
+<path d="M70 155v-43h45v43h-5V96h140v59h-5v-43h45v43z"/>
+<path d="M118 94c0-29 36-37 62-65 26 28 62 36 62 65z"/>
+<path d="M178 29V17h4v12z"/>
+<path d="M0 155h360v8H0z"/>
+</g>
+<g fill="#043d2a">
+<path d="M163 155v-24q17-28 34 0v24z"/>
+<path d="M122 145v-19q8-13 16 0v19z"/>
+<path d="M222 145v-19q8-13 16 0v19z"/>
+</g>
+</svg>
 <h2 data-t="welcome">Welcome</h2>
-<p class="center">Naat, Manqabat, Hamd and
-Islamic Audio Library</p>
-<div class="card">
-<p>📖 Read Naat Books</p>
-<p>🎧 Listen to Audio</p>
-<p>⭐ Explore Manqabat</p>
-</div>
-<button class="btn" onclick="go('language')"
-data-t="start">Get Started →</button>
+<p class="center">Naat Digital Library</p>
+<p class="center">By Mohammed Farhan Raza Qadri</p>
+<button class="btn" onclick="go('language')" data-t="start">Get Started →</button>
 </section>
-<!-- LANGUAGE -->
+
 <section id="language" class="screen green pad hidden">
 <div class="brand">Noor-e-Bakshish</div>
 <div class="card">
 <h2 data-t="language">Select Language</h2>
-<button class="lang-option" data-lang="en">
-🇬🇧 English</button>
-<button class="lang-option" data-lang="hi">
-🇮🇳 Hindi</button>
-<button class="lang-option" data-lang="ur">
-☪ اردو</button>
-<button class="lang-option" data-lang="hinglish">
-✦ Hinglish</button>
-<button class="btn" id="continueLang"
-data-t="continue">Continue →</button>
+<button class="lang-option" data-lang="en">English</button>
+<button class="lang-option" data-lang="hi">Hindi</button>
+<button class="lang-option" data-lang="ur">اردو</button>
+<button class="lang-option" data-lang="hinglish">Hinglish</button>
+<button class="btn" id="continueLang" data-t="continue">Continue →</button>
 </div>
-<div class="decor">☪ ✦ ☪</div>
 </section>
-<!-- LOGIN -->
+
 <section id="auth" class="screen green pad hidden">
 <div class="brand">Noor-e-Bakshish</div>
-<h2 id="authTitle" data-t="login">Log In</h2>
-<input id="readerEmail" type="email"
-placeholder="Email address">
-<input id="readerPassword" type="password"
-placeholder="Password">
-<button class="btn" id="readerLoginBtn"
-data-t="login">Log In</button>
-<button class="btn outline" id="signupBtn"
-data-t="signup">Sign Up</button>
-<button class="btn" id="forgotPasswordBtn"
-data-t="forgot">Forgot Password?</button>
-<button class="btn outline" id="guestBtn"
-data-t="guest">Continue as Guest</button>
-<p id="authMessage"></p>
+<div class="decor">☪</div>
+<h2 data-t="login">Log In</h2>
+<input id="readerEmail" type="email" placeholder="Email address" autocomplete="email">
+<input id="readerPassword" type="password" placeholder="Password" autocomplete="current-password">
+<button class="btn" id="readerLoginBtn" data-t="login">Log In</button>
+<button class="btn outline" id="forgotPasswordBtn" data-t="forgot">Forgot Password?</button>
+<p id="authMessage" class="msg"></p>
 </section>
+
 <section id="resetCard" class="screen pad hidden">
 <h2 data-t="newpass">New Password</h2>
-<input id="newPassword" type="password">
-<button class="btn" id="resetPasswordBtn"
-data-t="save">Save</button>
+<input id="newPassword" type="password" placeholder="New password">
+<button class="btn" id="resetPasswordBtn" data-t="save">Save</button>
 <p id="resetMessage"></p>
 </section>
-<!-- MAIN APP -->
 <section id="app" class="screen hidden">
 <header class="topbar">
 <b>Noor-e-Bakshish</b>
-<button onclick="showPage('profile')">👤</button>
+<button onclick="showPage('profile')" data-t="profile">Profile</button>
 </header>
+
 <main class="content">
+
 <section id="home">
 <div class="hero">
 <h1>Naat</h1>
 <h2>Dil Se... Rooh Tak...</h2>
+<p>Noor-e-Bakshish</p>
+<p>Mohammed Farhan Raza Qadri</p>
 </div>
+
 <div class="tiles">
-<button class="tile" onclick="openLibrary('Naat')">
-📖<br>Naat Books</button>
+<button class="tile" onclick="openLibrary()">
+📖<br><span data-t="books">Naat Books</span>
+</button>
 <button class="tile" onclick="showPage('audio')">
-🎧<br>Audio Collection</button>
-<button class="tile" onclick="openLibrary('Manqabat')">
-⭐<br>Manqabat</button>
-<button class="tile" onclick="openLibrary('Hamd')">
-☪<br>Hamd</button>
-</div>
-<div class="card">
-<h3 data-t="recent">Recently Added Books</h3>
-<button class="btn" onclick="openLibrary('All')"
-data-t="seeall">See All</button>
+🎧<br><span data-t="audio">Naat Audio</span>
+</button>
+<button class="tile" onclick="showPage('rating')">
+⭐<br><span data-t="rating">Rating & Reviews</span>
+</button>
 </div>
 </section>
+
 <section id="library" class="hidden">
 <h2 data-t="books">Naat Books</h2>
-<select id="category">
-<option>All</option>
-<option>Naat</option>
-<option>Hamd</option>
-<option>Manqabat</option>
-</select>
 <div class="card">
 <h3>Noor-e-Bakshish</h3>
 <p>Mohammed Farhan Raza Qadri</p>
-<p id="bookStatus"></p>
-<button class="btn" id="readBtn"
-data-t="read">Read Book</button>
-<button class="btn outline" id="downloadBtn"
-data-t="save">Save</button>
+<p id="bookStatus" class="msg"></p>
+<button class="btn" id="readBtn" data-t="read">Read Book</button>
+<button class="btn outline" id="downloadBtn" data-t="save">Save</button>
 </div>
 </section>
+
 <section id="readerCard" class="hidden">
 <button onclick="showPage('library')">← Back</button>
 <h2>PDF Reader</h2>
-<input id="pdfSearchInput" placeholder="Search">
+<input id="pdfSearchInput" placeholder="Search in book">
 <button id="pdfSearchBtn">Search</button>
 <p id="pdfSearchStatus"></p>
 <div id="pdfSearchResults"></div>
 <div id="reader"></div>
+<div class="tiles">
+<button onclick="movePage(-1)">← Previous</button>
+<button onclick="movePage(1)">Next →</button>
+</div>
+<p id="pageNumber" class="center"></p>
 <button class="btn" id="bookmarkBtn">🔖 Bookmark</button>
 </section>
+
 <section id="audio" class="hidden">
-<h2 data-t="audio">Audio Collection</h2>
-<p data-t="noaudio">No audio available yet.</p>
+<h2 data-t="audio">Naat Audio</h2>
+<div id="audioList"></div>
 </section>
+
+<section id="rating" class="hidden">
+<h2 data-t="rating">Rating & Reviews</h2>
+<div class="card center">
+<div class="stars" id="stars">
+<button data-star="1">★</button>
+<button data-star="2">★</button>
+<button data-star="3">★</button>
+<button data-star="4">★</button>
+<button data-star="5">★</button>
+</div>
+<textarea id="reviewText" rows="4" placeholder="Write your review"></textarea>
+<button class="btn" id="reviewBtn" data-t="submit">Submit Review</button>
+<p id="reviewMessage" class="msg"></p>
+</div>
+<div id="reviewList"></div>
+</section>
+
+<section id="profile" class="hidden">
+<h2 data-t="profile">Profile</h2>
+<div class="card center green">
+<div class="decor">👤</div>
+<h3 id="profileName"></h3>
+<p id="profileEmail"></p>
+</div>
+
+<div class="card">
+<button class="profile-item" onclick="showPage('editProfile')">
+✏️ <span data-t="edit">Edit Profile</span> ›
+</button>
+<button class="profile-item" onclick="changeLang()">
+🌐 <span data-t="language">Select Language</span> ›
+</button>
+<button class="profile-item" onclick="showPage('bookmarks')">
+🔖 <span data-t="bookmarks">Bookmarks</span> ›
+</button>
+<button class="profile-item" onclick="showPage('downloads')">
+⬇ <span data-t="downloads">Downloads</span> ›
+</button>
+<button class="profile-item" onclick="showPage('history')">
+◷ <span data-t="history">History</span> ›
+</button>
+<button class="profile-item" onclick="showPage('contact')">
+✉ <span data-t="contact">Help & Support</span> ›
+</button>
+<button class="profile-item hidden" id="adminLink" onclick="showPage('adminCard')">
+⚙ Admin Panel ›
+</button>
+</div>
+<button class="btn" id="readerLogoutBtn" data-t="logout">Log Out</button>
+</section>
+
+<section id="editProfile" class="hidden">
+<h2 data-t="edit">Edit Profile</h2>
+<input id="editName" placeholder="Full name">
+<button class="btn" id="saveProfile" data-t="save">Save</button>
+<p id="profileMessage"></p>
+<button onclick="showPage('profile')">← Back</button>
+</section>
+
 <section id="bookmarks" class="hidden">
-<h2 data-t="bookmarks">My Bookmarks</h2>
+<h2 data-t="bookmarks">Bookmarks</h2>
 <div id="bookmarkList"></div>
 </section>
+
 <section id="downloads" class="hidden">
 <h2 data-t="downloads">Downloads</h2>
 <div id="downloadList"></div>
 </section>
+
 <section id="history" class="hidden">
-<h2 data-t="history">Reading History</h2>
+<h2 data-t="history">History</h2>
 <div id="historyList"></div>
 </section>
-<!-- PROFILE -->
-<section id="profile" class="hidden">
-<h2 data-t="profile">Profile</h2>
-<div class="card center green">
-<img id="avatar" class="avatar"
-src="https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/user-round.svg"
-alt="Profile">
-<h3 id="profileName">Guest</h3>
-<p id="profileEmail"></p>
-</div>
-<div class="card">
-<button class="profile-item"
-onclick="showPage('bookmarks')">🔖
-<span data-t="bookmarks">My Bookmarks</span> ›</button>
-<button class="profile-item"
-onclick="showPage('downloads')">⬇
-<span data-t="downloads">Downloads</span> ›</button>
-<button class="profile-item"
-onclick="showPage('history')">◷
-<span data-t="history">Reading History</span> ›</button>
-<button class="profile-item"
-onclick="changeLang()">🌐
-<span data-t="language">Select Language</span> ›</button>
-<button class="profile-item"
-onclick="showPage('about')">ⓘ
-<span data-t="about">About App</span> ›</button>
-<button class="profile-item"
-onclick="showPage('contact')">✉
-<span data-t="contact">Contact Us</span> ›</button>
-</div>
-<button class="btn" id="readerLogoutBtn"
-data-t="logout">Log Out</button>
-</section>
-<section id="about" class="hidden">
-<h2>About App</h2>
-<p>Noor-e-Bakshish — Naat-o-Manqabat
-Digital Library</p>
+
+<section id="contact" class="hidden">
+<h2 data-t="contact">Help & Support</h2>
+<p>Noor-e-Bakshish</p>
 <p>By Mohammed Farhan Raza Qadri</p>
 </section>
-<section id="contact" class="hidden">
-<h2>Contact Us</h2>
-<p>Mohammed Farhan Raza Qadri</p>
-</section>
+
 <section id="adminCard" class="hidden">
 <h2>Admin Panel</h2>
+<div class="card">
+<h3>PDF Upload</h3>
 <input id="pdfFile" type="file" accept="application/pdf">
 <button class="btn" id="uploadBtn">Upload PDF</button>
 <button class="btn outline" id="removeBtn">Remove PDF</button>
-<p id="adminMessage"></p>
+</div>
+<div class="card">
+<h3>Naat Audio Upload</h3>
+<input id="audioTitle" placeholder="Naat title">
+<input id="audioFile" type="file" accept="audio/*">
+<button class="btn" id="audioUploadBtn">Upload Audio</button>
+</div>
+<p id="adminMessage" class="msg"></p>
+<button onclick="showPage('profile')">← Back</button>
 </section>
+
 </main>
+
 <nav class="bottom-nav">
-<button onclick="showPage('home')">⌂<br>Home</button>
-<button onclick="openLibrary('All')">📚<br>Library</button>
-<button onclick="showPage('audio')">🎧<br>Audio</button>
-<button onclick="showPage('bookmarks')">🔖<br>Bookmarks</button>
-<button onclick="showPage('profile')">👤<br>Profile</button>
+<button onclick="showPage('home')">⌂<br><span data-t="home">Home</span></button>
+<button onclick="showPage('profile')">👤<br><span data-t="profile">Profile</span></button>
 </nav>
 </section>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-const SUPABASE_URL =
-"https://dqzwxhqgqhczavdqoxis.supabase.co";
-const SUPABASE_KEY =
-"sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
-const ADMIN_UID =
-"25f5c57c-8652-4ab6-ad54-d769038d75e0";
-const sb = supabase.createClient(
-SUPABASE_URL,SUPABASE_KEY);
-const $ = id => document.getElementById(id);
+const SUPABASE_URL="https://dqzwxhqgqhczavdqoxis.supabase.co";
+const SUPABASE_KEY="sb_publishable_lEmTGImcOX3P2NbL6-FWOg_6qeYBgx2";
+const ADMIN_UID="25f5c57c-8652-4ab6-ad54-d769038d75e0";
+
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
 let user=null;
-let guest=false;
 let lang=localStorage.getItem("appLanguage")||"en";
+let langReturn="auth";
 let pdf=null;
 let currentPage=1;
-let langReturn="auth";
+let rating=0;
+
 const words={
 en:{
-welcome:"Welcome",start:"Get Started →",
-language:"Select Language",continue:"Continue →",
-login:"Log In",signup:"Sign Up",
-forgot:"Forgot Password?",guest:"Continue as Guest",
-profile:"Profile",bookmarks:"My Bookmarks",
-downloads:"Downloads",history:"Reading History",
-about:"About App",contact:"Contact Us",
-logout:"Log Out",books:"Naat Books",
-read:"Read Book",save:"Save",audio:"Audio Collection",
-recent:"Recently Added Books",seeall:"See All",
-newpass:"New Password",noaudio:"No audio available yet."
+welcome:"Welcome",start:"Get Started →",language:"Select Language",
+continue:"Continue →",login:"Log In",forgot:"Forgot Password?",
+profile:"Profile",edit:"Edit Profile",bookmarks:"Bookmarks",
+downloads:"Downloads",history:"History",contact:"Help & Support",
+logout:"Log Out",books:"Naat Books",read:"Read Book",save:"Save",
+audio:"Naat Audio",rating:"Rating & Reviews",home:"Home",
+newpass:"New Password",submit:"Submit Review"
 },
 hi:{
-welcome:"स्वागत है",start:"शुरू करें →",
-language:"भाषा चुनें",continue:"आगे बढ़ें →",
-login:"लॉग इन",signup:"खाता बनाएं",
-forgot:"पासवर्ड भूल गए?",guest:"अतिथि के रूप में जारी रखें",
-profile:"प्रोफ़ाइल",bookmarks:"मेरे बुकमार्क",
-downloads:"डाउनलोड",history:"पढ़ने का इतिहास",
-about:"ऐप के बारे में",contact:"संपर्क करें",
-logout:"लॉग आउट",books:"नात की किताबें",
-read:"किताब पढ़ें",save:"सेव करें",audio:"ऑडियो संग्रह",
-recent:"नई किताबें",seeall:"सभी देखें",
-newpass:"नया पासवर्ड",noaudio:"अभी कोई ऑडियो नहीं है।"
+welcome:"स्वागत है",start:"शुरू करें →",language:"भाषा चुनें",
+continue:"आगे बढ़ें →",login:"लॉग इन",forgot:"पासवर्ड भूल गए?",
+profile:"प्रोफ़ाइल",edit:"प्रोफ़ाइल बदलें",bookmarks:"बुकमार्क",
+downloads:"डाउनलोड",history:"इतिहास",contact:"सहायता",
+logout:"लॉग आउट",books:"नात की किताबें",read:"किताब पढ़ें",save:"सेव",
+audio:"नात ऑडियो",rating:"रेटिंग और समीक्षा",home:"होम",
+newpass:"नया पासवर्ड",submit:"समीक्षा भेजें"
 },
 ur:{
-welcome:"خوش آمدید",start:"شروع کریں →",
-language:"زبان منتخب کریں",continue:"آگے بڑھیں →",
-login:"لاگ ان",signup:"اکاؤنٹ بنائیں",
-forgot:"پاس ورڈ بھول گئے؟",guest:"مہمان کے طور پر جاری رکھیں",
-profile:"پروفائل",bookmarks:"میرے بک مارکس",
-downloads:"ڈاؤن لوڈز",history:"مطالعے کی تاریخ",
-about:"ایپ کے بارے میں",contact:"رابطہ کریں",
-logout:"لاگ آؤٹ",books:"نعت کی کتابیں",
-read:"کتاب پڑھیں",save:"محفوظ کریں",audio:"آڈیو کلیکشن",
-recent:"نئی کتابیں",seeall:"سب دیکھیں",
-newpass:"نیا پاس ورڈ",noaudio:"ابھی کوئی آڈیو نہیں۔"
+welcome:"خوش آمدید",start:"شروع کریں →",language:"زبان منتخب کریں",
+continue:"آگے بڑھیں →",login:"لاگ ان",forgot:"پاس ورڈ بھول گئے؟",
+profile:"پروفائل",edit:"پروفائل تبدیل کریں",bookmarks:"بک مارکس",
+downloads:"ڈاؤن لوڈز",history:"تاریخ",contact:"مدد",
+logout:"لاگ آؤٹ",books:"نعت کی کتابیں",read:"کتاب پڑھیں",save:"محفوظ کریں",
+audio:"نعت آڈیو",rating:"ریٹنگ اور جائزے",home:"ہوم",
+newpass:"نیا پاس ورڈ",submit:"جائزہ بھیجیں"
 },
 hinglish:{
-welcome:"Khush Aamdeed",start:"Shuru Karein →",
-language:"Zabaan Chunein",continue:"Aage Badhein →",
-login:"Login",signup:"Account Banayein",
-forgot:"Password Bhool Gaye?",guest:"Guest Banein",
-profile:"Profile",bookmarks:"Mere Bookmarks",
-downloads:"Downloads",history:"Reading History",
-about:"App Ke Baare Mein",contact:"Contact Karein",
-logout:"Logout",books:"Naat Ki Kitabein",
-read:"Kitab Padhein",save:"Save",audio:"Audio Collection",
-recent:"Nayi Kitabein",seeall:"Sab Dekhein",
-newpass:"Naya Password",noaudio:"Abhi audio nahi hai."
+welcome:"Khush Aamdeed",start:"Shuru Karein →",language:"Zabaan Chunein",
+continue:"Aage Badhein →",login:"Login",forgot:"Password Bhool Gaye?",
+profile:"Profile",edit:"Profile Badlein",bookmarks:"Bookmarks",
+downloads:"Downloads",history:"History",contact:"Madad",
+logout:"Logout",books:"Naat Ki Kitabein",read:"Kitab Padhein",save:"Save",
+audio:"Naat Audio",rating:"Rating & Reviews",home:"Home",
+newpass:"Naya Password",submit:"Review Bhejein"
 }
 };
+
 function go(id){
-["splash","welcome","language","auth","resetCard","app"]
-.forEach(x=>$(x).classList.toggle("hidden",x!==id));
+["splash","welcome","language","auth","resetCard","app"].forEach(x=>{
+$(x).classList.toggle("hidden",x!==id);
+});
 window.scrollTo(0,0);
 }
+
 function showPage(id){
-["home","library","audio","profile","bookmarks",
-"downloads","history","about","contact","readerCard"]
-.forEach(x=>$(x).classList.toggle("hidden",x!==id));
+if(!user){go("auth");return;}
+if(id==="adminCard"&&user.id!==ADMIN_UID)return;
+["home","library","readerCard","audio","rating","profile","editProfile",
+"bookmarks","downloads","history","contact","adminCard"].forEach(x=>{
+$(x).classList.toggle("hidden",x!==id);
+});
 go("app");
-$("adminCard").classList.toggle("hidden",
-!(id==="profile" && user?.id===ADMIN_UID));
-if(id==="profile") updateProfile();
-if(id==="bookmarks") renderBookmarks();
-if(id==="downloads") renderDownloads();
-if(id==="history") renderHistory();
+if(id==="profile")updateProfile();
+if(id==="audio")loadAudio();
+if(id==="rating")loadReviews();
+if(id==="bookmarks")renderBookmarks();
+if(id==="downloads")renderDownloads();
+if(id==="history")renderHistory();
 window.scrollTo(0,0);
 }
+
 function applyLang(){
 document.querySelectorAll("[data-t]").forEach(el=>{
-const key=el.dataset.t;
-if(words[lang]?.[key]) el.textContent=words[lang][key];
+const value=words[lang]?.[el.dataset.t];
+if(value)el.textContent=value;
 });
 document.documentElement.lang=lang==="hinglish"?"hi-Latn":lang;
 document.querySelectorAll("[data-lang]").forEach(el=>{
@@ -464,98 +373,91 @@ el.classList.toggle("selected",el.dataset.lang===lang);
 });
 localStorage.setItem("appLanguage",lang);
 }
+
 document.querySelectorAll("[data-lang]").forEach(el=>{
 el.onclick=()=>{lang=el.dataset.lang;applyLang();};
 });
+
 function changeLang(){
 langReturn="profile";
 go("language");
 }
+
 $("continueLang").onclick=()=>{
-if(langReturn==="profile") showPage("profile");
+if(langReturn==="profile")showPage("profile");
 else go("auth");
 langReturn="auth";
 };
-function openLibrary(category){
-$("category").value=category;
-showPage("library");
-}
+
+function openLibrary(){showPage("library");}
+
 function updateProfile(){
-$("profileName").textContent=
-user?.user_metadata?.full_name||
-user?.email?.split("@")[0]||"Guest";
-$("profileEmail").textContent=user?.email||"Guest account";
-const photo=user?.user_metadata?.avatar_url;
-if(photo) $("avatar").src=photo;
-$("readerLogoutBtn").textContent=
-guest?"Log In":words[lang].logout;
+$("profileName").textContent=user?.user_metadata?.full_name||
+user?.email?.split("@")[0]||"";
+$("profileEmail").textContent=user?.email||"";
+$("adminLink").classList.toggle("hidden",user?.id!==ADMIN_UID);
 }
-$("signupBtn").onclick=async()=>{
+
+$("saveProfile").onclick=async()=>{
+const name=$("editName").value.trim();
+if(!name){$("profileMessage").textContent="Name likho.";return;}
+const {data,error}=await sb.auth.updateUser({data:{full_name:name}});
+if(error){$("profileMessage").textContent=error.message;return;}
+user=data.user;
+showPage("profile");
+};
+
+$("readerLoginBtn").onclick=async()=>{
 const email=$("readerEmail").value.trim();
 const password=$("readerPassword").value;
 if(!email||!password){
-$("authMessage").textContent="Email aur password likho.";
-return;
+$("authMessage").textContent="Email aur password likho.";return;
 }
-const {data,error}=await sb.auth.signUp({email,password});
-$("authMessage").textContent=error?error.message:
-"Account ban gaya. Email check karein.";
-if(data?.session){guest=false;showPage("home");}
-};
-$("readerLoginBtn").onclick=async()=>{
-$("authMessage").textContent="Login ho raha hai...";
-const {data,error}=await sb.auth.signInWithPassword({
-email:$("readerEmail").value.trim(),
-password:$("readerPassword").value
-});
-if(error){$("authMessage").textContent=error.message;return;}
-user=data.user;guest=false;
+$("readerLoginBtn").disabled=true;
+$("authMessage").textContent="Login...";
+try{
+const {data,error}=await sb.auth.signInWithPassword({email,password});
+if(error)throw error;
+user=data.user;
 $("authMessage").textContent="";
+$("readerPassword").value="";
 showPage("home");
+}catch(e){$("authMessage").textContent=e.message;}
+finally{$("readerLoginBtn").disabled=false;}
 };
-$("guestBtn").onclick=()=>{
-guest=true;user=null;showPage("home");
-};
+
 $("forgotPasswordBtn").onclick=async()=>{
 const email=$("readerEmail").value.trim();
 if(!email){$("authMessage").textContent="Pehle email likho.";return;}
 const {error}=await sb.auth.resetPasswordForEmail(email,{
 redirectTo:location.origin+location.pathname
 });
-$("authMessage").textContent=error?error.message:
-"Reset link ke liye email check karein.";
+$("authMessage").textContent=error?error.message:"Reset link ke liye email check karein.";
 };
+
 $("resetPasswordBtn").onclick=async()=>{
-const {error}=await sb.auth.updateUser({
-password:$("newPassword").value
-});
-$("resetMessage").textContent=error?error.message:
-"Password change ho gaya.";
-if(!error) showPage("home");
+const {error}=await sb.auth.updateUser({password:$("newPassword").value});
+$("resetMessage").textContent=error?error.message:"Password change ho gaya.";
+if(!error)showPage("home");
 };
+
 $("readerLogoutBtn").onclick=async()=>{
-if(guest){guest=false;go("auth");return;}
 const {error}=await sb.auth.signOut();
 if(error){alert(error.message);return;}
-user=null;go("auth");
+user=null;
+go("auth");
 };
 
 sb.auth.onAuthStateChange((event,session)=>{
 user=session?.user||null;
-if(event==="PASSWORD_RECOVERY"){
-go("resetCard");return;
-}
-if(event==="SIGNED_OUT"){
-guest=false;go("auth");
-}
+if(event==="PASSWORD_RECOVERY"){go("resetCard");return;}
+if(event==="SIGNED_OUT")go("auth");
 });
 
 async function getPDF(){
-const {data:{session}}=await sb.auth.getSession();
-if(!session) throw Error("Pehle login karein.");
 const {data,error}=await sb.storage.from("naat-books")
 .createSignedUrl("books/main.pdf",3600);
-if(error) throw error;
+if(error)throw error;
 return data.signedUrl;
 }
 
@@ -564,19 +466,17 @@ pdfjsLib.GlobalWorkerOptions.workerSrc=
 
 $("readBtn").onclick=async()=>{
 try{
-const url=await getPDF();
 $("bookStatus").textContent="PDF loading...";
-pdf=await pdfjsLib.getDocument(url).promise;
+pdf=await pdfjsLib.getDocument(await getPDF()).promise;
 showPage("readerCard");
-$("reader").replaceChildren();
-currentPage=1;
 await renderPage(1);
-localStorage.setItem("lastRead","1");
 $("bookStatus").textContent="";
 }catch(e){$("bookStatus").textContent=e.message;}
 };
 
 async function renderPage(n){
+if(!pdf||n<1||n>pdf.numPages)return;
+currentPage=n;
 const page=await pdf.getPage(n);
 const base=page.getViewport({scale:1});
 const viewport=page.getViewport({
@@ -585,24 +485,14 @@ scale:Math.max(0.5,$("reader").clientWidth/base.width)
 const canvas=document.createElement("canvas");
 canvas.width=viewport.width;
 canvas.height=viewport.height;
-$("reader").appendChild(canvas);
-await page.render({
-canvasContext:canvas.getContext("2d"),viewport
-}).promise;
+$("reader").replaceChildren(canvas);
+await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+$("pageNumber").textContent=n+" / "+pdf.numPages;
+localStorage.setItem("lastRead",String(n));
 }
 
-$("downloadBtn").onclick=async()=>{
-try{
-const url=await getPDF();
-const response=await fetch(url);
-if(!response.ok) throw Error("Download failed");
-const blob=await response.blob();
-const db=await openDB();
-const tx=db.transaction("books","readwrite");
-tx.objectStore("books").put(blob,"main");
-tx.oncomplete=()=>alert("PDF device mein save ho gayi.");
-}catch(e){alert(e.message);}
-};
+function movePage(delta){renderPage(currentPage+delta);}
+
 function openDB(){
 return new Promise((resolve,reject)=>{
 const req=indexedDB.open("NoorLibrary",1);
@@ -611,6 +501,23 @@ req.onsuccess=()=>resolve(req.result);
 req.onerror=()=>reject(req.error);
 });
 }
+
+$("downloadBtn").onclick=async()=>{
+try{
+const response=await fetch(await getPDF());
+if(!response.ok)throw Error("Save failed");
+const blob=await response.blob();
+const db=await openDB();
+await new Promise((resolve,reject)=>{
+const tx=db.transaction("books","readwrite");
+tx.objectStore("books").put(blob,"main");
+tx.oncomplete=resolve;
+tx.onerror=()=>reject(tx.error);
+});
+$("bookStatus").textContent="PDF device mein save ho gayi.";
+}catch(e){$("bookStatus").textContent=e.message;}
+};
+
 async function renderDownloads(){
 const db=await openDB();
 const req=db.transaction("books").objectStore("books").get("main");
@@ -620,28 +527,36 @@ if(!req.result){$("downloadList").textContent="No saved PDF";return;}
 const b=document.createElement("button");
 b.className="btn";b.textContent="Open saved PDF";
 b.onclick=async()=>{
-pdf=await pdfjsLib.getDocument({
-data:await req.result.arrayBuffer()
-}).promise;
-showPage("readerCard");
-$("reader").replaceChildren();
-await renderPage(1);
+pdf=await pdfjsLib.getDocument({data:await req.result.arrayBuffer()}).promise;
+showPage("readerCard");await renderPage(1);
 };
 $("downloadList").appendChild(b);
 };
 }
 
 $("bookmarkBtn").onclick=()=>{
-localStorage.setItem("bookmarked","1");
+localStorage.setItem("bookmarked",String(currentPage));
 alert("Bookmark save ho gaya.");
 };
+
 function renderBookmarks(){
-$("bookmarkList").textContent=localStorage.getItem("bookmarked")?
-"Noor-e-Bakshish — Book saved":"No bookmarks yet";
+$("bookmarkList").replaceChildren();
+const n=Number(localStorage.getItem("bookmarked"));
+if(!n){$("bookmarkList").textContent="No bookmarks";return;}
+const b=document.createElement("button");
+b.className="btn";b.textContent="Noor-e-Bakshish — Page "+n;
+b.onclick=async()=>{
+try{
+pdf=await pdfjsLib.getDocument(await getPDF()).promise;
+showPage("readerCard");await renderPage(n);
+}catch(e){alert(e.message);}
+};
+$("bookmarkList").appendChild(b);
 }
+
 function renderHistory(){
 $("historyList").textContent=localStorage.getItem("lastRead")?
-"Noor-e-Bakshish — Last read":"No reading history";
+"Noor-e-Bakshish — Page "+localStorage.getItem("lastRead"):"No history";
 }
 
 $("pdfSearchBtn").onclick=async()=>{
@@ -651,46 +566,120 @@ if(!q||!pdf)return;
 $("pdfSearchStatus").textContent="Searching...";
 for(let n=1;n<=pdf.numPages;n++){
 const page=await pdf.getPage(n);
-const text=await page.getTextContent();
-if(text.items.map(x=>x.str).join(" ").toLowerCase().includes(q)){
+const content=await page.getTextContent();
+if(content.items.map(x=>x.str).join(" ").toLowerCase().includes(q)){
 const b=document.createElement("button");
 b.textContent="Page "+n;
-b.onclick=async()=>{
-$("reader").replaceChildren();
-currentPage=n;await renderPage(n);
-};
+b.onclick=()=>renderPage(n);
 $("pdfSearchResults").appendChild(b);
 }
 }
 $("pdfSearchStatus").textContent="Search complete.";
 };
+
+async function loadAudio(){
+const list=$("audioList");
+list.textContent="Loading...";
+const {data,error}=await sb.storage.from("naat-books").list("audio");
+list.replaceChildren();
+if(error){list.textContent=error.message;return;}
+if(!data?.length){list.textContent="No audio available yet.";return;}
+for(const item of data){
+if(!item.id)continue;
+const {data:link,error:e}=await sb.storage.from("naat-books")
+.createSignedUrl("audio/"+item.name,3600);
+if(e)continue;
+const card=document.createElement("div");
+card.className="card";
+const title=document.createElement("h3");
+title.textContent=item.name.replace(/^\d+_/,"").replace(/\.[^.]+$/,"").replace(/_/g," ");
+const player=document.createElement("audio");
+player.controls=true;
+player.preload="none";
+player.src=link.signedUrl;
+card.append(title,player);
+list.appendChild(card);
+}
+}
+
+document.querySelectorAll("[data-star]").forEach(b=>{
+b.onclick=()=>{
+rating=Number(b.dataset.star);
+document.querySelectorAll("[data-star]").forEach(x=>{
+x.classList.toggle("active",Number(x.dataset.star)<=rating);
+});
+};
+});
+
+$("reviewBtn").onclick=async()=>{
+if(!rating){$("reviewMessage").textContent="Pehle star select karein.";return;}
+const {error}=await sb.from("reviews").upsert({
+user_id:user.id,
+stars:rating,
+review:$("reviewText").value.trim()
+},{onConflict:"user_id"});
+$("reviewMessage").textContent=error?error.message:"Review saved!";
+if(!error)loadReviews();
+};
+
+async function loadReviews(){
+const list=$("reviewList");
+list.textContent="Loading...";
+const {data,error}=await sb.from("reviews").select("stars,review").limit(100);
+list.replaceChildren();
+if(error){list.textContent=error.message;return;}
+if(!data?.length){list.textContent="No reviews yet.";return;}
+const avg=data.reduce((s,r)=>s+r.stars,0)/data.length;
+const summary=document.createElement("h3");
+summary.textContent=avg.toFixed(1)+" / 5";
+list.appendChild(summary);
+for(const r of data){
+const card=document.createElement("div");
+card.className="card";
+card.textContent="★".repeat(r.stars)+" — "+(r.review||"");
+list.appendChild(card);
+}
+}
+
 $("uploadBtn").onclick=async()=>{
-const {data:{session}}=await sb.auth.getSession();
-if(session?.user.id!==ADMIN_UID)return;
+if(user?.id!==ADMIN_UID)return;
 const file=$("pdfFile").files[0];
 if(!file||!file.name.toLowerCase().endsWith(".pdf")){
 $("adminMessage").textContent="PDF select karein.";return;
 }
 const {error}=await sb.storage.from("naat-books")
-.upload("books/main.pdf",file,{
-upsert:true,contentType:"application/pdf"
-});
-$("adminMessage").textContent=error?error.message:"PDF successfully save ho gayi!";
+.upload("books/main.pdf",file,{upsert:true,contentType:"application/pdf"});
+$("adminMessage").textContent=error?error.message:"PDF uploaded successfully!";
 };
 
 $("removeBtn").onclick=async()=>{
-const {data:{session}}=await sb.auth.getSession();
-if(session?.user.id!==ADMIN_UID)return;
-if(!confirm("PDF remove karni hai?"))return;
-const {error}=await sb.storage.from("naat-books")
-.remove(["books/main.pdf"]);
+if(user?.id!==ADMIN_UID||!confirm("PDF remove karni hai?"))return;
+const {error}=await sb.storage.from("naat-books").remove(["books/main.pdf"]);
 $("adminMessage").textContent=error?error.message:"PDF removed.";
 };
+
+$("audioUploadBtn").onclick=async()=>{
+if(user?.id!==ADMIN_UID)return;
+const file=$("audioFile").files[0];
+const title=$("audioTitle").value.trim();
+if(!file||!title){$("adminMessage").textContent="Title aur audio select karein.";return;}
+const safe=title.replace(/[^a-zA-Z0-9_-]/g,"_")||"Naat";
+const ext=file.name.split(".").pop().toLowerCase();
+if(!["mp3","wav","m4a","ogg","aac","webm"].includes(ext)){
+$("adminMessage").textContent="Supported audio file select karein.";return;
+}
+const {error}=await sb.storage.from("naat-books")
+.upload("audio/"+Date.now()+"_"+safe+"."+ext,file,{
+contentType:file.type||"audio/mpeg"
+});
+$("adminMessage").textContent=error?error.message:"Audio uploaded successfully!";
+};
+
 applyLang();
 go("splash");
 setTimeout(async()=>{
-const {data:{session}}=await sb.auth.getSession();
-if(session){user=session.user;showPage("home");}
+const {data}=await sb.auth.getSession();
+if(data.session){user=data.session.user;showPage("home");}
 else go("welcome");
 },1800);
 </script>
