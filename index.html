@@ -797,8 +797,8 @@ showPage=function(id){oldShow(id);if(id==='library')$('categoryNotice').textCont
 };
 const pi=['edit','language','bookmark','download','history','help','admin'];
 document.querySelectorAll('#profile .profile-item').forEach((b,i)=>{
- const span=b.querySelector('span');if(span){b.replaceChildren();b.insertAdjacentHTML('beforeend',icon(pi[i]));b.appendChild(span);b.append(' â€º');}
- else {b.innerHTML=icon('admin')+' Admin Panel â€º';}
+ const span=b.querySelector('span');if(span){b.replaceChildren();b.insertAdjacentHTML('beforeend',icon(pi[i]));b.appendChild(span);b.append('>');}
+ else {b.innerHTML=icon('admin')+' Admin Panel >';}
 });
 $('profile').querySelector('.decor').innerHTML=icon('profile');
 $('bookmarkBtn').innerHTML=icon('bookmark')+' Bookmark';
