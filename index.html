@@ -184,16 +184,108 @@ html[lang="ur"] h3 {
 
 <div class="tiles">
 <button class="tile" onclick="openLibrary()">
-ðŸ“–<br><span data-t="books">Naat Books</span>
+&#128214;<br><span data-t="books">Naat Books</span>
 </button>
 <button class="tile" onclick="showPage('audio')">
-ðŸŽ§<br><span data-t="audio">Naat Audio</span>
+&#127911;<br><span data-t="audio">Naat Audio</span>
 </button>
 <button class="tile" onclick="showPage('rating')">
-â­<br><span data-t="rating">Rating & Reviews</span>
+&#11088;<br><span data-t="rating">Rating & Reviews</span>
 </button>
 </div>
 </section>
+
+<section id="library" class="hidden">
+<h2 data-t="books">Naat Books</h2>
+<div class="card">
+<h3>Noor-e-Bakshish</h3>
+<p>Mohammed Farhan Raza Qadri</p>
+<p id="bookStatus" class="msg"></p>
+<button class="btn" id="readBtn" data-t="read">Read Book</button>
+<button class="btn outline" id="downloadBtn" data-t="save">Save</button>
+</div>
+</section>
+
+<section id="readerCard" class="hidden">
+<button onclick="showPage('library')">&#8592; Back</button>
+<h2>PDF Reader</h2>
+<input id="pdfSearchInput" placeholder="Search in book">
+<button id="pdfSearchBtn">Search</button>
+<p id="pdfSearchStatus"></p>
+<div id="pdfSearchResults"></div>
+<div id="reader"></div>
+<div class="tiles">
+<button onclick="movePage(-1)">&#8592; Previous</button>
+<button onclick="movePage(1)">Next &#8594;</button>
+</div>
+<p id="pageNumber" class="center"></p>
+<button class="btn" id="bookmarkBtn">&#128278; Bookmark</button>
+</section>
+
+<section id="audio" class="hidden">
+<h2 data-t="audio">Naat Audio</h2>
+<div id="audioList"></div>
+</section>
+
+<section id="rating" class="hidden">
+<h2 data-t="rating">Rating & Reviews</h2>
+<div class="card center">
+<div class="stars" id="stars">
+<button data-star="1">&#9733;</button>
+<button data-star="2">&#9733;</button>
+<button data-star="3">&#9733;</button>
+<button data-star="4">&#9733;</button>
+<button data-star="5">&#9733;</button>
+</div>
+<textarea id="reviewText" rows="4" placeholder="Write your review"></textarea>
+<button class="btn" id="reviewBtn" data-t="submit">Submit Review</button>
+<p id="reviewMessage" class="msg"></p>
+</div>
+<div id="reviewList"></div>
+</section>
+
+<section id="profile" class="hidden">
+<h2 data-t="profile">Profile</h2>
+<div class="card center green">
+<div class="decor">&#128100;</div>
+<h3 id="profileName"></h3>
+<p id="profileEmail"></p>
+</div>
+
+<div class="card">
+<button class="profile-item" onclick="showPage('editProfile')">
+&#9999;&#65039; <span data-t="edit">Edit Profile</span> &#8250;
+</button>
+<button class="profile-item" onclick="changeLang()">
+&#127760; <span data-t="language">Select Language</span> &#8250;
+</button>
+<button class="profile-item" onclick="showPage('bookmarks')">
+&#128278; <span data-t="bookmarks">Bookmarks</span> &#8250;
+</button>
+<button class="profile-item" onclick="showPage('downloads')">
+&#11015; <span data-t="downloads">Downloads</span> &#8250;
+</button>
+<button class="profile-item" onclick="showPage('history')">
+&#9719; <span data-t="history">History</span> &#8250;
+</button>
+<button class="profile-item" onclick="showPage('contact')">
+&#9993; <span data-t="contact">Help & Support</span> &#8250;
+</button>
+<button class="profile-item hidden" id="adminLink" onclick="showPage('adminCard')">
+&#9881; Admin Panel &#8250;
+</button>
+</div>
+<button class="btn" id="readerLogoutBtn" data-t="logout">Log Out</button>
+</section>
+
+<section id="editProfile" class="hidden">
+<h2 data-t="edit">Edit Profile</h2>
+<input id="editName" placeholder="Full name">
+<button class="btn" id="saveProfile" data-t="save">Save</button>
+<p id="profileMessage"></p>
+<button onclick="showPage('profile')">&#8592; Back</button>
+</section>
+
 
 <section id="library" class="hidden">
 <h2 data-t="books">Naat Books</h2>
